@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Personal Income Spending Flowchart</title>
+	<style>
+		:root {
+			--bg: #ffffff;
+			--text: #1a1a1a;
+			--muted: #555555;
+			--surface: #f3f4f6;
+			--border: #c4c7cc;
+			--link: #0b57d0;
+			--focus: #0b57d0;
+			--phase-0: #44546a;
+			--phase-1: #e00000;
+			--phase-2: #e0a800;
+			--phase-3: #00a046;
+			--phase-4: #00a0dc;
+			--phase-5: #0070c0;
+			--phase-6: #7030a0;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg: #121212;
+				--text: #ececec;
+				--muted: #b0b0b0;
+				--surface: #1f1f1f;
+				--border: #444444;
+				--link: #8ab4f8;
+				--focus: #8ab4f8;
+				--phase-0: #8a9bb3;
+				--phase-1: #ff5c5c;
+				--phase-2: #ffc933;
+				--phase-3: #3ccf7a;
+				--phase-4: #4cc9f5;
+				--phase-5: #4d9fe0;
+				--phase-6: #b07ee0;
+			}
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			padding: 1.5rem 16px 3rem;
+			background: var(--bg);
+			color: var(--text);
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			line-height: 1.5;
+		}
+
+		main, footer {
+			max-width: 50rem;
+			margin: 0 auto;
+		}
+
+		h1 {
+			font-size: 1.75rem;
+			margin: 0 0 1rem;
+		}
+
+		a {
+			color: var(--link);
+		}
+
+		:focus-visible {
+			outline: 3px solid var(--focus);
+			outline-offset: 2px;
+		}
+
+		[tabindex="-1"]:focus {
+			outline: none;
+		}
+
+		.notice {
+			border: 2px solid var(--focus);
+			border-radius: 8px;
+			padding: 0.25rem 1rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.notice h2 {
+			font-size: 1.2rem;
+		}
+
+		fieldset {
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			margin: 0 0 1.5rem;
+			padding: 0.5rem 1rem 0.75rem;
+		}
+
+		fieldset label {
+			margin-right: 1.5rem;
+			white-space: nowrap;
+		}
+
+		button {
+			font: inherit;
+			padding: 0.5rem 1rem;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			background: var(--surface);
+			color: var(--text);
+			cursor: pointer;
+		}
+
+		button:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+
+		[role="tablist"] {
+			display: flex;
+			gap: 0.25rem;
+			border-bottom: 2px solid var(--border);
+		}
+
+		[role="tab"] {
+			border-radius: 6px 6px 0 0;
+			border-bottom: none;
+		}
+
+		[role="tab"][aria-selected="true"] {
+			background: var(--bg);
+			font-weight: 700;
+			border-color: var(--text);
+			border-width: 2px 2px 0;
+			margin-bottom: -2px;
+		}
+
+		[role="tabpanel"] {
+			padding-top: 1rem;
+		}
+
+		.box {
+			border: 1px solid var(--border);
+			border-left: 8px solid var(--phase-color);
+			border-radius: 8px;
+			padding: 0.75rem 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.box h2, .box h3 {
+			font-size: 1.15rem;
+			margin: 0 0 0.25rem;
+		}
+
+		.phase-label {
+			margin: 0 0 0.5rem;
+			color: var(--muted);
+			font-size: 0.9rem;
+		}
+
+		.choices, .controls {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			margin-top: 0.75rem;
+		}
+
+		.choices button {
+			font-weight: 700;
+			min-width: 6rem;
+		}
+
+		.phase-heading {
+			border-bottom: 4px solid var(--phase-color);
+			padding-bottom: 0.25rem;
+			font-size: 1.3rem;
+		}
+
+		.box ul {
+			margin: 0.5rem 0 0;
+			padding-left: 1.25rem;
+		}
+
+		[data-phase="0"] { --phase-color: var(--phase-0); }
+		[data-phase="1"] { --phase-color: var(--phase-1); }
+		[data-phase="2"] { --phase-color: var(--phase-2); }
+		[data-phase="3"] { --phase-color: var(--phase-3); }
+		[data-phase="4"] { --phase-color: var(--phase-4); }
+		[data-phase="5"] { --phase-color: var(--phase-5); }
+		[data-phase="6"] { --phase-color: var(--phase-6); }
+
+		details {
+			margin-top: 2rem;
+		}
+
+		summary {
+			cursor: pointer;
+			font-weight: 700;
+		}
+
+		details img {
+			display: block;
+			max-width: 100%;
+			height: auto;
+			margin-top: 1rem;
+			background: #ffffff;
+		}
+
+		footer {
+			margin-top: 2.5rem;
+			border-top: 1px solid var(--border);
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		footer h2 {
+			font-size: 1.15rem;
+			color: var(--text);
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Personal Income Spending Flowchart</h1>
+
+		<section class="notice" aria-labelledby="notice-heading">
+			<h2 id="notice-heading">About this page</h2>
+			<p>This page is a demonstration of how to make a flowchart accessible. It takes the Personal Income Spending Flowchart from the <a href="https://www.reddit.com/r/personalfinance/wiki/commontopics/">r/personalfinance wiki</a>, which exists only as an image, and turns it into two text views. Walk through it one box at a time, or read the full chart with links that follow each arrow.</p>
+			<p>Your data is not tracked or harvested in any form. Don't believe it? Download this page (control+s on Windows or command+s on MacOS), and run it yourself.</p>
+		</section>
+
+		<fieldset>
+			<legend>Country</legend>
+			<label><input type="radio" name="country" value="us"> United States</label>
+			<label><input type="radio" name="country" value="ca"> Canada</label>
+		</fieldset>
+
+		<div role="tablist" aria-label="View">
+			<button type="button" role="tab" id="tab-walk" aria-controls="panel-walk" aria-selected="true">Walk through</button>
+			<button type="button" role="tab" id="tab-chart" aria-controls="panel-chart" aria-selected="false" tabindex="-1">Full chart</button>
+		</div>
+
+		<div role="tabpanel" id="panel-walk" aria-labelledby="tab-walk" tabindex="0">
+			<div class="box" id="walk-box">
+				<h2 id="walk-title" tabindex="-1"></h2>
+				<p class="phase-label" id="walk-phase"></p>
+				<p id="walk-detail"></p>
+				<p id="walk-end">This is the end of this path.</p>
+				<div class="choices" id="walk-choices" role="group" aria-labelledby="walk-title"></div>
+			</div>
+			<div class="controls">
+				<button type="button" id="walk-back">Back</button>
+				<button type="button" id="walk-restart">Start over</button>
+			</div>
+			<h3>Your path so far</h3>
+			<p id="walk-path-empty">Nothing yet.</p>
+			<ol id="walk-path"></ol>
+		</div>
+
+		<div role="tabpanel" id="panel-chart" aria-labelledby="tab-chart" tabindex="0" hidden>
+			<div id="chart-phases"></div>
+			<details>
+				<summary>Original image</summary>
+				<img id="chart-image" src="" alt="" loading="lazy">
+			</details>
+		</div>
+	</main>
+
+	<footer>
+		<h2>Notes from the original chart</h2>
+		<div id="notes"></div>
+		<p id="credits"></p>
+	</footer>
+
+	<script src="data-us.js"></script>
+	<script src="data-ca.js"></script>
+	<script>
+		const STORAGE_KEY = "income-spending-country";
+		const DEFAULT_COUNTRY = "us";
+		const charts = window.FLOWCHARTS;
+		const $ = id => document.getElementById(id);
+
+		let chart;
+		let currentId;
+		let history = [];
+
+		function loadCountry() {
+			try {
+				return localStorage.getItem(STORAGE_KEY);
+			} catch {
+				return null;
+			}
+		}
+
+		function saveCountry(code) {
+			try {
+				localStorage.setItem(STORAGE_KEY, code);
+			} catch {}
+		}
+
+		function setCountry(code) {
+			chart = charts[code];
+			history = [];
+			currentId = chart.start;
+			renderWalk(false);
+			renderChart();
+			renderNotes();
+		}
+
+		function renderWalk(moveFocus) {
+			const node = chart.nodes[currentId];
+			$("walk-box").dataset.phase = node.phase;
+			$("walk-title").innerHTML = node.title;
+			$("walk-phase").textContent = chart.phases[node.phase];
+			$("walk-detail").textContent = node.detail;
+			$("walk-detail").hidden = !node.detail;
+			$("walk-end").hidden = node.links.length > 0;
+			$("walk-choices").replaceChildren(...node.links.map(link => {
+				const button = document.createElement("button");
+				button.type = "button";
+				button.textContent = link.label;
+				button.addEventListener("click", () => choose(link));
+				return button;
+			}));
+			$("walk-back").disabled = history.length === 0;
+			$("walk-path-empty").hidden = history.length > 0;
+			$("walk-path").replaceChildren(...history.map(step => {
+				const item = document.createElement("li");
+				item.innerHTML = `${chart.nodes[step.id].title} <strong>(${step.label})</strong>`;
+				return item;
+			}));
+			if (moveFocus) $("walk-title").focus();
+		}
+
+		function choose(link) {
+			history.push({ id: currentId, label: link.label });
+			currentId = link.to;
+			renderWalk(true);
+		}
+
+		function goBack() {
+			currentId = history.pop().id;
+			renderWalk(true);
+		}
+
+		function restart() {
+			history = [];
+			currentId = chart.start;
+			renderWalk(true);
+		}
+
+		function nodeLink(id) {
+			return `<a href="#node-${id}">${chart.nodes[id].title}</a>`;
+		}
+
+		function renderChart() {
+			const incoming = {};
+			for (const [id, node] of Object.entries(chart.nodes)) {
+				for (const link of node.links) {
+					(incoming[link.to] ||= []).push(id);
+				}
+			}
+			const entries = Object.entries(chart.nodes);
+			$("chart-phases").innerHTML = chart.phases.map((phase, index) => `
+				<section data-phase="${index}">
+					<h2 class="phase-heading">${phase}</h2>
+					${entries.filter(([, node]) => node.phase === index).map(([id, node]) => `
+						<div class="box" data-phase="${index}">
+							<h3 id="node-${id}" tabindex="-1">${node.title}</h3>
+							${node.detail ? `<p>${node.detail}</p>` : ""}
+							${id === chart.start ? "<p>This is where the chart starts.</p>" : ""}
+							<p><strong>Goes to:</strong></p>
+							${node.links.length
+								? `<ul>${node.links.map(link => `<li>${link.label}: ${nodeLink(link.to)}</li>`).join("")}</ul>`
+								: "<p>Nothing. This is the end of this path.</p>"}
+							${incoming[id] ? `<p><strong>Comes from:</strong></p><ul>${incoming[id].map(from => `<li>${nodeLink(from)}</li>`).join("")}</ul>` : ""}
+						</div>`).join("")}
+				</section>`).join("");
+			$("chart-image").src = encodeURI(chart.image);
+			$("chart-image").alt = `Original Personal Income Spending Flowchart for ${chart.name}. All of its text and arrows are in the full chart above.`;
+		}
+
+		function renderNotes() {
+			$("notes").replaceChildren(...chart.notes.map(note => {
+				const paragraph = document.createElement("p");
+				const title = document.createElement("strong");
+				title.textContent = note.title;
+				paragraph.append(title, " ", note.text);
+				return paragraph;
+			}));
+			$("credits").textContent = chart.credits;
+		}
+
+		function selectTab(tab) {
+			for (const other of document.querySelectorAll('[role="tab"]')) {
+				const selected = other === tab;
+				other.setAttribute("aria-selected", selected);
+				other.tabIndex = selected ? 0 : -1;
+				$(other.getAttribute("aria-controls")).hidden = !selected;
+			}
+			tab.focus();
+		}
+
+		document.querySelector('[role="tablist"]').addEventListener("keydown", event => {
+			const tabs = [...document.querySelectorAll('[role="tab"]')];
+			const index = tabs.indexOf(document.activeElement);
+			const moves = {
+				ArrowRight: (index + 1) % tabs.length,
+				ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+				Home: 0,
+				End: tabs.length - 1
+			};
+			if (!(event.key in moves)) return;
+			event.preventDefault();
+			selectTab(tabs[moves[event.key]]);
+		});
+
+		for (const tab of document.querySelectorAll('[role="tab"]')) {
+			tab.addEventListener("click", () => selectTab(tab));
+		}
+
+		$("chart-phases").addEventListener("click", event => {
+			const link = event.target.closest('a[href^="#node-"]');
+			if (!link) return;
+			event.preventDefault();
+			$(link.getAttribute("href").slice(1)).focus();
+		});
+
+		$("walk-back").addEventListener("click", goBack);
+		$("walk-restart").addEventListener("click", restart);
+
+		for (const radio of document.querySelectorAll('input[name="country"]')) {
+			radio.addEventListener("change", () => {
+				saveCountry(radio.value);
+				setCountry(radio.value);
+			});
+		}
+
+		const initialCountry = charts[loadCountry()] ? loadCountry() : DEFAULT_COUNTRY;
+		document.querySelector(`input[name="country"][value="${initialCountry}"]`).checked = true;
+		setCountry(initialCountry);
+	</script>
+</body>
+</html>
