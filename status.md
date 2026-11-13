@@ -10,6 +10,7 @@ This document tracks both the status of the things that I've built (OK fine my a
 - Family Feud. A screen reader first host assistant for playing Family Feud in person, with face-offs, steals, double and triple rounds, and Fast Money, using nearly 4,000 real survey questions.
 - Focus. Brainwave entrainment and soundscape sculpting. A single-file, zero-dependency web app inspired by papers on the impact of sonic frequencies on mood (creativity, focus and concentration, etc). Sounded better on paper than in reality, but sometimes you gotta try doing something to know that you're in way over your head.
 - Hello World. Welcome to Vibe Code Weekly!
+- Income Spending Flowchart. An accessible, interactive version of the r/personalfinance Personal Income Spending Flowchart for the US and Canada, and a demonstration of how to make a flowchart accessible.
 - Most Likely To. Electronic version of the "Most Likely To" card game, with both SFW and NSFW packs.
 - Onion or Not. Determine whether a headline is real or came from The Onion. Harder than it sounds.
 - Rhythmic Captcha. the captchas you know and hate, except the only way to solve it is by repeating the rhythm you hear.
