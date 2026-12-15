@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Edit Wars</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1>Edit Wars</h1>
+		<p class="intro">Wikipedia articles people are fighting over right now. Every revert (an edit that undoes someone else's edit) shows up here live.</p>
+	</header>
+	<main>
+		<div class="controls">
+			<label for="wiki">Wikipedia</label>
+			<select id="wiki"></select>
+			<button type="button" id="pause" aria-pressed="false">Pause updates</button>
+			<button type="button" id="announce" aria-pressed="true">Announce new wars</button>
+		</div>
+		<p id="status" class="status">Connecting…</p>
+		<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+		<section aria-labelledby="wars-heading">
+			<h2 id="wars-heading">Edit wars</h2>
+			<p class="section-note">Articles with 3 or more reverts from 2 or more people in the last hour.</p>
+			<p id="wars-empty" class="empty">No edit wars right now.</p>
+			<table id="wars-table" aria-labelledby="wars-heading" hidden>
+				<thead>
+					<tr>
+						<th scope="col">Article</th>
+						<th scope="col">Reverts</th>
+						<th scope="col">People</th>
+						<th scope="col">Last revert</th>
+						<th scope="col">Last summary</th>
+						<th scope="col">History</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</section>
+
+		<section aria-labelledby="skirmishes-heading">
+			<h2 id="skirmishes-heading">Skirmishes</h2>
+			<p class="section-note">Other articles with reverts in the last hour. Top 25.</p>
+			<p id="skirmishes-empty" class="empty">No reverts yet.</p>
+			<table id="skirmishes-table" aria-labelledby="skirmishes-heading" hidden>
+				<thead>
+					<tr>
+						<th scope="col">Article</th>
+						<th scope="col">Reverts</th>
+						<th scope="col">People</th>
+						<th scope="col">Last revert</th>
+						<th scope="col">Last summary</th>
+						<th scope="col">History</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</section>
+
+		<section aria-labelledby="how-heading" class="how">
+			<h2 id="how-heading">How it works</h2>
+			<p>Your browser connects straight to the public <a href="https://stream.wikimedia.org/">Wikimedia event stream</a>. No server sits in between. On load, it replays the last 15 minutes (about 50 MB), then keeps listening.</p>
+			<p>An edit counts as a revert when it puts an article back the way it was before a recent edit, or when its summary says so ("Undid revision", "Reverted edits by", "rv"). Bot edits and pages outside the main article space are left out.</p>
+			<p>The stream carries every edit on every Wikimedia wiki, so this page downloads about 60 KB per second while it is open.</p>
+		</section>
+	</main>
+	<script src="wars.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>
