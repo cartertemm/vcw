@@ -35,11 +35,10 @@ OpenSky does not accept connections from Cloudflare Workers, so run this on a se
 You need Node 22.9 or newer.
 
 1. Make a free account at [OpenSky Network](https://opensky-network.org/) and create an API client.
-2. In this folder, create a file named `.env` with your client ID and secret. Git ignores this file.
+2. In this folder, copy `.env.example` to `.env`, then put your client ID and secret in `.env`. Git ignores `.env`.
 
    ```
-   OPENSKY_CLIENT_ID=your-client-id
-   OPENSKY_CLIENT_SECRET=your-client-secret
+   cp .env.example .env
    ```
 
 3. Start the server:
