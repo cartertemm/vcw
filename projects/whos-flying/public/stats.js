@@ -195,7 +195,7 @@ const inUsAndCanada = flight => flight.lat >= US_AND_CANADA.minLat && flight.lat
 
 export const incidents = (flights, data) => codeRows(flights, data, INCIDENT_CODES);
 
-export const specialFlights = (flights, data) => codeRows(flights.filter(inUsAndCanada), data, SPECIAL_CODES);
+export const specialFlights = (flights, data) => codeRows(flights.filter(flight => inUsAndCanada(flight) && !flight.airline), data, SPECIAL_CODES);
 
 export function aboveYou(flights, lat, lon) {
 	return flights

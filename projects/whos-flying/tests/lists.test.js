@@ -59,6 +59,11 @@ test('specialFlights only counts special codes inside the US and Canada box', ()
 	assert.equal(rows[0].from, null);
 });
 
+test('specialFlights leaves out flights from a known airline', () => {
+	const flights = buildFlights([plane({ callsign: 'UAL1', squawk: '1277', lat: 41, lon: -100 })], data);
+	assert.deepEqual(specialFlights(flights, data), []);
+});
+
 test('aboveYou lists planes within 50 km, closest first', () => {
 	const flights = buildFlights([
 		plane({ lat: 40.9, lon: -74.0 }),
