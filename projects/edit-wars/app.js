@@ -92,7 +92,7 @@
 		source = new EventSource(`${STREAM_URL}?since=${encodeURIComponent(since)}`);
 		source.onmessage = handleMessage;
 		source.onerror = () => {
-			els.status.textContent = "Lost the connection to Wikipedia. Trying again…";
+			els.status.textContent = "Connection lost. Reconnecting…";
 		};
 		render();
 	}
@@ -118,13 +118,13 @@
 	function updateStatus() {
 		const { edits, reverts } = tracker.totals();
 		const minutes = Math.round(Math.min(WINDOW_MS, Date.now() - startedAt) / 60000);
-		const counts = `${edits.toLocaleString()} human article edits and ${reverts.toLocaleString()} reverts`;
+		const counts = `${edits.toLocaleString()} edits, ${reverts.toLocaleString()} reverts`;
 		if (!latestEventTime) {
-			els.status.textContent = `Connecting to ${wiki.name} Wikipedia…`;
+			els.status.textContent = "Connecting…";
 		} else if (!caughtUp) {
-			els.status.textContent = `Catching up on the last 15 minutes. Loaded up to ${formatTime(latestEventTime)}. ${counts} so far.`;
+			els.status.textContent = `Loading the last 15 minutes, up to ${formatTime(latestEventTime)}. ${counts}.`;
 		} else {
-			els.status.textContent = `Watching ${wiki.name} Wikipedia live. ${counts} in the last ${minutes} minutes.`;
+			els.status.textContent = `Live. ${counts} in the last ${minutes} minutes.`;
 		}
 	}
 
@@ -188,7 +188,7 @@
 	}
 
 	function describeWars(wars) {
-		return wars.map(w => `${displayTitle(w.title)}, ${w.reverts} reverts by ${w.people} people`).join(". ");
+		return wars.map(w => `${displayTitle(w.title)}, ${w.reverts} reverts, ${w.people} people`).join(". ");
 	}
 
 	function announceWars(wars) {
@@ -197,8 +197,8 @@
 		if (!caughtUp) return;
 		if (!announcedCatchUp) {
 			announcedCatchUp = true;
-			const count = `${wars.length} edit ${wars.length === 1 ? "war" : "wars"} right now`;
-			announce(wars.length ? `Caught up. ${count}: ${describeWars(wars)}.` : `Caught up. ${count}.`);
+			const count = `${wars.length} edit ${wars.length === 1 ? "war" : "wars"}`;
+			announce(wars.length ? `${count}: ${describeWars(wars)}.` : `${count}.`);
 		} else if (fresh.length) {
 			announce(`New edit war: ${describeWars(fresh)}.`);
 		}
@@ -222,7 +222,7 @@
 	els.pause.addEventListener("click", () => {
 		paused = !paused;
 		els.pause.setAttribute("aria-pressed", String(paused));
-		if (paused) els.status.textContent = "Updates paused. Still listening in the background.";
+		if (paused) els.status.textContent = "Paused.";
 		else render();
 	});
 	els.announce.addEventListener("click", () => {

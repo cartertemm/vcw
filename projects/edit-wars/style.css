@@ -96,7 +96,6 @@ button[aria-pressed="true"] {
 	min-height: 1.5em;
 }
 
-.section-note,
 .empty {
 	margin: 0 0 0.75rem;
 	color: var(--muted);
