@@ -1,8 +1,10 @@
 const STATES_URL = 'https://opensky-network.org/api/states/all';
+const FLIGHTS_URL = 'https://opensky-network.org/api/flights/all';
 const TOKEN_URL = 'https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token';
 const TOKEN_MARGIN_MS = 60_000;
 const MS_PER_SECOND = 1000;
 const UNAUTHORIZED = 401;
+const NOT_FOUND = 404;
 const FIELD = { id: 0, callsign: 1, lon: 5, lat: 6, baroAlt: 7, onGround: 8, speed: 9, track: 10, geoAlt: 13, squawk: 14 };
 
 let token = null;
@@ -49,4 +51,12 @@ export async function fetchSnapshot(env) {
 	if (response.status === UNAUTHORIZED) token = null;
 	if (!response.ok) throw new Error(`OpenSky states request failed: ${response.status}`);
 	return trimStates(await response.json());
+}
+
+export async function fetchFlights(env, begin, end) {
+	const response = await fetch(`${FLIGHTS_URL}?begin=${begin}&end=${end}`, { headers: await authHeaders(env) });
+	if (response.status === NOT_FOUND) return [];
+	if (response.status === UNAUTHORIZED) token = null;
+	if (!response.ok) throw new Error(`OpenSky flights request failed: ${response.status}`);
+	return response.json();
 }

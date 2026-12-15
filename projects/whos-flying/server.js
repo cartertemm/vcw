@@ -1,16 +1,51 @@
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { addModels, loadAircraftModels } from './aircraft-models.js';
 import { createAppServer } from './app-server.js';
-import { fetchSnapshot } from './opensky.js';
+import { addObservedRoutes, createObservedRouteStore, msUntilUtcHour } from './observed-routes.js';
+import { fetchFlights, fetchSnapshot } from './opensky.js';
 import { createPlaneCache } from './plane-cache.js';
 
 const HOST = '127.0.0.1';
 const DEFAULT_PORT = 8126;
 const REFRESH_MS = 90_000;
+const OBSERVED_ROUTES_HOUR_UTC = 6;
 const PORT = Number(process.env.PORT) || DEFAULT_PORT;
+const CACHE_FILE = fileURLToPath(new URL('./cache/observed-routes.json', import.meta.url));
 
-const models = await loadAircraftModels().catch(error => {
-	console.error(error);
-	return new Map();
+const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+
+const [routes, allAirports, models] = await Promise.all([
+	readJson('./public/data/routes.json'),
+	readJson('./data/all-airports.json'),
+	loadAircraftModels().catch(error => {
+		console.error(error);
+		return new Map();
+	}),
+]);
+
+const observedRoutes = createObservedRouteStore({
+	fetchFlights: (begin, end) => fetchFlights(process.env, begin, end),
+	cacheFile: CACHE_FILE,
 });
-const planeCache = createPlaneCache(async () => addModels(await fetchSnapshot(process.env), models), REFRESH_MS);
+await observedRoutes.load();
+
+function scheduleObservedRoutes() {
+	setTimeout(async () => {
+		await observedRoutes.refreshIfStale();
+		scheduleObservedRoutes();
+	}, msUntilUtcHour(Date.now(), OBSERVED_ROUTES_HOUR_UTC));
+}
+
+if (process.env.OPENSKY_CLIENT_ID) {
+	observedRoutes.refreshIfStale();
+	scheduleObservedRoutes();
+} else {
+	console.log('No OpenSky account is set, so routes from yesterday\'s flights are off.');
+}
+
+const planeCache = createPlaneCache(async () => {
+	const snapshot = addModels(await fetchSnapshot(process.env), models);
+	return addObservedRoutes(snapshot, observedRoutes.legs(), allAirports, routes);
+}, REFRESH_MS);
 createAppServer(planeCache).listen(PORT, HOST, () => console.log(`Serving on http://localhost:${PORT}`));

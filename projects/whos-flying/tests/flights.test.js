@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildFlights, cityLabel, peopleOnPlane, routeForPlane } from '../public/stats.js';
+import { buildFlights, cityLabel, peopleOnPlane, routeForPlane, scheduledRouteCodes } from '../public/stats.js';
 import { data, plane } from './fixture.js';
 
 test('peopleOnPlane is seats times the load factor', () => {
@@ -56,4 +56,28 @@ test('buildFlights leaves unknown fields as null', () => {
 
 test('cityLabel joins city and country', () => {
 	assert.equal(cityLabel(routeForPlane(plane(), data).to), 'New York, United States');
+});
+
+const observed = {
+	codes: 'KSFO-EGLL',
+	airports: { EGLL: ['London Heathrow Airport', 'London', 'United Kingdom', 51.4706, -0.4619] },
+};
+
+test('routeForPlane uses a route the server attached when the schedule has none', () => {
+	const route = routeForPlane(plane({ callsign: 'XYZ9', lat: 60, lon: -95, observedRoute: observed }), data);
+	assert.equal(route.from.code, 'KSFO');
+	assert.equal(route.to.city, 'London');
+});
+
+test('routeForPlane still sanity checks an attached route', () => {
+	assert.equal(routeForPlane(plane({ callsign: 'XYZ9', lat: -30, lon: 150, observedRoute: observed }), data), null);
+});
+
+test('routeForPlane prefers the schedule over an attached route', () => {
+	assert.equal(routeForPlane(plane({ observedRoute: observed }), data).to.code, 'KJFK');
+});
+
+test('scheduledRouteCodes looks up a callsign in the schedule data', () => {
+	assert.equal(scheduledRouteCodes(data.routes, 'UAL1'), 'KSFO-KJFK');
+	assert.equal(scheduledRouteCodes(data.routes, 'XYZ9'), undefined);
 });

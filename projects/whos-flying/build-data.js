@@ -18,6 +18,7 @@ const COORDINATE_DECIMALS = 4;
 const BYTES_PER_MB = 1_000_000;
 const PLACE_SUFFIX = / (city|town|village|municipality|metropolitan government|metro government|urban county|consolidated government|unified government)$/;
 const OUT_DIR = new URL('./public/data/', import.meta.url);
+const SERVER_DATA_DIR = new URL('./data/', import.meta.url);
 
 function readCsvFiles(dir) {
 	return readdirSync(dir, { recursive: true })
@@ -43,17 +44,10 @@ function buildRoutes(standingData) {
 	return routes;
 }
 
-function buildAirports(standingData, routes) {
-	const used = new Set();
-	for (const flights of Object.values(routes)) {
-		for (const codes of Object.values(flights)) {
-			for (const code of codes.split('-')) used.add(code);
-		}
-	}
+function buildAllAirports(standingData) {
 	const countries = Object.fromEntries(readCsvFiles(join(standingData, 'countries/schema-01')).map(row => [row.ISO, row.Name]));
 	const airports = {};
 	for (const row of readCsvFiles(join(standingData, 'airports/schema-01'))) {
-		if (!used.has(row.Code)) continue;
 		airports[row.Code] = [
 			row.Name,
 			row.Location || row.Name,
@@ -63,6 +57,16 @@ function buildAirports(standingData, routes) {
 		];
 	}
 	return airports;
+}
+
+function airportsInRoutes(allAirports, routes) {
+	const used = new Set();
+	for (const flights of Object.values(routes)) {
+		for (const codes of Object.values(flights)) {
+			for (const code of codes.split('-')) used.add(code);
+		}
+	}
+	return Object.fromEntries(Object.entries(allAirports).filter(([code]) => used.has(code)));
 }
 
 function buildAirlines(standingData) {
@@ -100,21 +104,24 @@ function buildPopulations(csvText) {
 	return [...states, ...places];
 }
 
-function write(name, value) {
+function write(name, value, dir = OUT_DIR) {
 	const text = JSON.stringify(value);
-	writeFileSync(new URL(`${name}.json`, OUT_DIR), text);
+	writeFileSync(new URL(`${name}.json`, dir), text);
 	console.log(`${name}.json: ${Object.keys(value).length} entries, ${(text.length / BYTES_PER_MB).toFixed(1)} MB`);
 }
 
 async function main() {
 	mkdirSync(OUT_DIR, { recursive: true });
+	mkdirSync(SERVER_DATA_DIR, { recursive: true });
 	const workDir = mkdtempSync(join(tmpdir(), 'whos-flying-'));
 	try {
 		const standingData = join(workDir, 'standing-data');
 		execFileSync('git', ['clone', '--depth', '1', '--quiet', STANDING_DATA_REPO, standingData], { stdio: 'inherit' });
 		const routes = buildRoutes(standingData);
 		write('routes', routes);
-		write('airports', buildAirports(standingData, routes));
+		const allAirports = buildAllAirports(standingData);
+		write('all-airports', allAirports, SERVER_DATA_DIR);
+		write('airports', airportsInRoutes(allAirports, routes));
 		write('airlines', buildAirlines(standingData));
 		write('planes', buildPlanes(await download(AIRCRAFT_DB_URL)));
 		write('populations', buildPopulations((await download(CENSUS_URL)).toString('utf8')));

@@ -47,14 +47,14 @@ export function solarHour(timeMs, lon) {
 
 const airlineCode = callsign => callsign.slice(0, AIRLINE_CODE_LENGTH);
 
-function airport(data, code) {
-	const row = data.airports[code];
+function airport(data, code, extraAirports = {}) {
+	const row = data.airports[code] ?? extraAirports[code];
 	if (!row) return null;
 	const [name, city, country, lat, lon] = row;
 	return { code, name, city, country, lat, lon };
 }
 
-function detourKm(from, plane, to) {
+export function detourKm(from, plane, to) {
 	return distanceKm(from.lat, from.lon, plane.lat, plane.lon)
 		+ distanceKm(plane.lat, plane.lon, to.lat, to.lon)
 		- distanceKm(from.lat, from.lon, to.lat, to.lon);
@@ -64,10 +64,14 @@ export function cityLabel(place) {
 	return `${place.city}, ${place.country}`;
 }
 
+export function scheduledRouteCodes(routes, callsign) {
+	return routes[airlineCode(callsign)]?.[callsign.slice(AIRLINE_CODE_LENGTH)];
+}
+
 export function routeForPlane(plane, data) {
-	const codes = data.routes[airlineCode(plane.callsign)]?.[plane.callsign.slice(AIRLINE_CODE_LENGTH)];
+	const codes = scheduledRouteCodes(data.routes, plane.callsign) ?? plane.observedRoute?.codes;
 	if (!codes) return null;
-	const stops = codes.split('-').map(code => airport(data, code));
+	const stops = codes.split('-').map(code => airport(data, code, plane.observedRoute?.airports));
 	if (stops.some(stop => !stop)) return null;
 	let best = null;
 	for (let i = 0; i < stops.length - 1; i++) {
