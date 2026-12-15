@@ -29,6 +29,7 @@ OpenSky does not accept connections from Cloudflare Workers, so run this on a se
 
 - Live positions: [OpenSky Network](https://opensky-network.org/).
 - Routes, airports, airlines, and countries: [Virtual Radar Server standing data](https://github.com/vradarserver/standing-data) (CC0).
+- Operator names for flight codes: the FAA's list of three-letter designators ([JO 7340.2, chapter 3](https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html)). Airlines that fly scheduled routes keep their brand name from the standing data.
 - Plane types: the [Mictronics aircraft database](https://www.mictronics.de/), through [tar1090-db](https://github.com/wiedehopf/tar1090-db).
 - Populations: US Census Bureau, Vintage 2025 population estimates.
 

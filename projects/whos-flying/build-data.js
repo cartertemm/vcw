@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { AIRCRAFT_DB_URL } from './aircraft-models.js';
 import { readCsv } from './csv.js';
+import { FAA_DESIGNATORS_URL, mergeAirlineNames, parseDesignators } from './faa-designators.js';
 import { PLANE_TYPES } from './public/seats.js';
 
 const STANDING_DATA_REPO = 'https://github.com/vradarserver/standing-data.git';
@@ -69,12 +70,12 @@ function airportsInRoutes(allAirports, routes) {
 	return Object.fromEntries(Object.entries(allAirports).filter(([code]) => used.has(code)));
 }
 
-function buildAirlines(standingData) {
+function buildAirlines(standingData, faaHtml, routes) {
 	const airlines = {};
 	for (const row of readCsvFiles(join(standingData, 'airlines/schema-01'))) {
 		if (row.ICAO.length === AIRLINE_CODE_LENGTH) airlines[row.ICAO] = row.Name;
 	}
-	return airlines;
+	return mergeAirlineNames(airlines, parseDesignators(faaHtml), routes);
 }
 
 function buildPlanes(gzipped) {
@@ -122,7 +123,7 @@ async function main() {
 		const allAirports = buildAllAirports(standingData);
 		write('all-airports', allAirports, SERVER_DATA_DIR);
 		write('airports', airportsInRoutes(allAirports, routes));
-		write('airlines', buildAirlines(standingData));
+		write('airlines', buildAirlines(standingData, (await download(FAA_DESIGNATORS_URL)).toString('utf8'), routes));
 		write('planes', buildPlanes(await download(AIRCRAFT_DB_URL)));
 		write('populations', buildPopulations((await download(CENSUS_URL)).toString('utf8')));
 	} finally {

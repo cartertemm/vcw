@@ -11,16 +11,22 @@ const COMPANY_WORD = /\b(INC|LLC|CORP|CORPORATION|CO|COMPANY|LTD|LIMITED|LP|LLP|
 const NOT_A_COMPANY = /\b(TRUST|TRUSTEE|DBA|REPORTED|PENDING|EXPIRED)\b/;
 const N_NUMBER = /\bN\d[0-9A-Z]{0,4}\b/;
 const NUMBER_ONLY = /^[\d\s]+(INC|LLC|CORP|CO|LTD|LP)$/;
-const UPPER_WORD = /\b[A-Z]{3,}\b/g;
+const LETTER_WORD = /\b[A-Z]+\b/g;
 const KEEP_UPPER = new Set(['LLC', 'LLP', 'PLC', 'USA']);
+const MINOR_WORDS = new Set(['OF', 'AND', 'THE', 'FOR', 'DE', 'DEL', 'DU', 'LA', 'Y']);
+const MIN_TITLE_LENGTH = 3;
 const MIN_REGISTRATION_MATCH = 3;
 
 export function formatModel(description) {
 	return description.replace(ALL_CAPS_WORD, word => word[0] + word.slice(1).toLowerCase());
 }
 
-function titleCase(name) {
-	return name.replace(UPPER_WORD, word => (KEEP_UPPER.has(word) ? word : word[0] + word.slice(1).toLowerCase()));
+export function titleCase(name) {
+	return name.replace(LETTER_WORD, (word, offset) => {
+		if (offset > 0 && MINOR_WORDS.has(word)) return word.toLowerCase();
+		if (word.length < MIN_TITLE_LENGTH || KEEP_UPPER.has(word)) return word;
+		return word[0] + word.slice(1).toLowerCase();
+	});
 }
 
 export function companyName(owner, registration, flags) {
