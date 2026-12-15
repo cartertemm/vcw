@@ -32,6 +32,7 @@ test('incidents lists planes with emergency codes and the nearest airport', () =
 	assert.deepEqual(incidents(flights, data), [{
 		callsign: 'UAL1',
 		airline: 'United Airlines',
+		operator: null,
 		plane: 'Boeing 737-800',
 		isPrivate: false,
 		isCargo: false,
@@ -99,6 +100,11 @@ test('rows name the plane model when the plane is not an airliner', () => {
 	const [row] = aboveYou(flights, 40.7, -74.0);
 	assert.equal(row.plane, 'Cessna 172 Skyhawk');
 	assert.equal(row.isPrivate, true);
+});
+
+test('rows carry the operator company', () => {
+	const flights = buildFlights([plane({ id: 'zzz999', callsign: 'N123AB', operator: 'Acme Aviation LLC', lat: 40.71, lon: -74.0 })], data);
+	assert.equal(aboveYou(flights, 40.7, -74.0)[0].operator, 'Acme Aviation LLC');
 });
 
 test('rows prefer the airliner name over the model', () => {

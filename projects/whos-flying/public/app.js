@@ -18,8 +18,8 @@ const PRIVATE = 'Private';
 const NOT_PUBLISHED = 'Not published';
 const CARGO = 'Cargo';
 const NOT_COUNTED = 'Not counted';
-const CODE_HEADERS = ['Flight', 'Airline', 'Plane', 'Code', 'Meaning', 'From', 'To', 'Near'];
-const ABOVE_HEADERS = ['Flight', 'Airline', 'Plane', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
+const CODE_HEADERS = ['Flight', 'Operator', 'Plane', 'Code', 'Meaning', 'From', 'To', 'Near'];
+const ABOVE_HEADERS = ['Flight', 'Operator', 'Plane', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
 
 const element = id => document.getElementById(id);
 
@@ -33,7 +33,7 @@ const formatNumber = value => Math.round(value).toLocaleString();
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const withArticle = name => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 const orUnknown = value => value || UNKNOWN;
-const airlineCell = row => row.airline || (row.isPrivate ? PRIVATE : UNKNOWN);
+const operatorCell = row => row.airline || row.operator || (row.isPrivate ? PRIVATE : UNKNOWN);
 const placeCell = (row, place) => place || (row.isPrivate ? NOT_PUBLISHED : UNKNOWN);
 const peopleCell = row => (row.people ? formatNumber(row.people) : row.isCargo ? CARGO : NOT_COUNTED);
 
@@ -83,7 +83,7 @@ function renderPlaceTable(containerId, caption, places) {
 
 function renderCodeTable(containerId, caption, rows) {
 	renderTable(containerId, caption, CODE_HEADERS, rows.map(row => [
-		orUnknown(row.callsign), airlineCell(row), orUnknown(row.plane), row.squawk, row.meaning, placeCell(row, row.from), placeCell(row, row.to), row.near,
+		orUnknown(row.callsign), operatorCell(row), orUnknown(row.plane), row.squawk, row.meaning, placeCell(row, row.from), placeCell(row, row.to), row.near,
 	]));
 }
 
@@ -91,7 +91,7 @@ function renderAbove() {
 	const rows = aboveYou(flights, userPosition.lat, userPosition.lon);
 	renderTable('above', `${plural(rows.length, 'plane')} within ${ABOVE_YOU_RADIUS_KM} km of you`, ABOVE_HEADERS, rows.map(row => [
 		orUnknown(row.callsign),
-		airlineCell(row),
+		operatorCell(row),
 		orUnknown(row.plane),
 		placeCell(row, row.from),
 		placeCell(row, row.to),

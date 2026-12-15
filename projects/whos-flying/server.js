@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { addModels, loadAircraftModels } from './aircraft-models.js';
+import { addPlaneDetails, loadAircraftDetails } from './aircraft-models.js';
 import { createAppServer } from './app-server.js';
 import { addObservedRoutes, createObservedRouteStore, msUntilUtcHour } from './observed-routes.js';
 import { fetchFlights, fetchSnapshot } from './opensky.js';
@@ -15,10 +15,10 @@ const CACHE_FILE = fileURLToPath(new URL('./cache/observed-routes.json', import.
 
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
-const [routes, allAirports, models] = await Promise.all([
+const [routes, allAirports, planeDetails] = await Promise.all([
 	readJson('./public/data/routes.json'),
 	readJson('./data/all-airports.json'),
-	loadAircraftModels().catch(error => {
+	loadAircraftDetails().catch(error => {
 		console.error(error);
 		return new Map();
 	}),
@@ -45,7 +45,7 @@ if (process.env.OPENSKY_CLIENT_ID) {
 }
 
 const planeCache = createPlaneCache(async () => {
-	const snapshot = addModels(await fetchSnapshot(process.env), models);
+	const snapshot = addPlaneDetails(await fetchSnapshot(process.env), planeDetails);
 	return addObservedRoutes(snapshot, observedRoutes.legs(), allAirports, routes);
 }, REFRESH_MS);
 createAppServer(planeCache).listen(PORT, HOST, () => console.log(`Serving on http://localhost:${PORT}`));
