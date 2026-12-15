@@ -9,7 +9,7 @@ export const data = {
 		KORD: ['Chicago O\'Hare International Airport', 'Chicago', 'United States', 41.9786, -87.9048],
 		EGLL: ['London Heathrow Airport', 'London', 'United Kingdom', 51.4706, -0.4619],
 	},
-	airlines: { UAL: 'United Airlines', FDX: 'FedEx' },
+	airlines: { UAL: 'United Airlines', FDX: 'FedEx', CFR: 'Cal Fire' },
 	planes: { aaa001: 'B738', aaa002: 'B77W', aaa003: 'B763' },
 	populations: [
 		{ name: 'Smallville', kind: 'city', population: 500_000 },

@@ -62,9 +62,16 @@ test('specialFlights only counts special codes inside the US and Canada box', ()
 	assert.equal(rows[0].isPrivate, true);
 });
 
-test('specialFlights leaves out flights from a known airline', () => {
+test('specialFlights leaves out flights from airlines with scheduled routes', () => {
 	const flights = buildFlights([plane({ callsign: 'UAL1', squawk: '1277', lat: 41, lon: -100 })], data);
 	assert.deepEqual(specialFlights(flights, data), []);
+});
+
+test('specialFlights keeps named operators that fly no scheduled routes', () => {
+	const flights = buildFlights([plane({ callsign: 'CFR603', squawk: '1255', lat: 34, lon: -118 })], data);
+	const [row] = specialFlights(flights, data);
+	assert.equal(row.airline, 'Cal Fire');
+	assert.equal(row.meaning, 'Firefighting');
 });
 
 test('aboveYou lists planes within 50 km, closest first', () => {

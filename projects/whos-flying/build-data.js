@@ -65,10 +65,10 @@ function buildAirports(standingData, routes) {
 	return airports;
 }
 
-function buildAirlines(standingData, routes) {
+function buildAirlines(standingData) {
 	const airlines = {};
 	for (const row of readCsvFiles(join(standingData, 'airlines/schema-01'))) {
-		if (routes[row.ICAO]) airlines[row.ICAO] = row.Name;
+		if (row.ICAO.length === AIRLINE_CODE_LENGTH) airlines[row.ICAO] = row.Name;
 	}
 	return airlines;
 }
@@ -115,7 +115,7 @@ async function main() {
 		const routes = buildRoutes(standingData);
 		write('routes', routes);
 		write('airports', buildAirports(standingData, routes));
-		write('airlines', buildAirlines(standingData, routes));
+		write('airlines', buildAirlines(standingData));
 		write('planes', buildPlanes(await download(AIRCRAFT_DB_URL)));
 		write('populations', buildPopulations((await download(CENSUS_URL)).toString('utf8')));
 	} finally {
