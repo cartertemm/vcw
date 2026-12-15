@@ -37,3 +37,8 @@ button {
 	font-size: 2rem;
 	font-weight: bold;
 }
+
+button[aria-pressed="true"] {
+	background: #222;
+	color: #fff;
+}

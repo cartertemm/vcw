@@ -28,6 +28,7 @@ let data = null;
 let flights = [];
 let snapshotTime = 0;
 let lastFetch = 0;
+let paused = false;
 let userPosition = null;
 
 const formatNumber = value => Math.round(value).toLocaleString();
@@ -108,12 +109,21 @@ function renderAbove() {
 	return rows.length;
 }
 
+const formatTime = timeMs => new Date(timeMs).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
 function renderStatus() {
 	if (!snapshotTime) return;
 	const age = Date.now() - snapshotTime;
-	element('status').textContent = age > STALE_MS
-		? `Data is ${plural(Math.round(age / MS_PER_MINUTE), 'minute')} old.`
-		: `Updated at ${new Date(snapshotTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+	if (paused) element('status').textContent = `Updates paused. Showing data from ${formatTime(snapshotTime)}.`;
+	else if (age > STALE_MS) element('status').textContent = `Data is ${plural(Math.round(age / MS_PER_MINUTE), 'minute')} old.`;
+	else element('status').textContent = `Updated at ${formatTime(snapshotTime)}.`;
+}
+
+function togglePause() {
+	paused = !paused;
+	element('pause-button').setAttribute('aria-pressed', String(paused));
+	renderStatus();
+	if (!paused && Date.now() - lastFetch >= REFRESH_MS) refresh();
 }
 
 function render() {
@@ -191,12 +201,13 @@ async function start() {
 	}
 	element('traveler-button').addEventListener('click', showTraveler);
 	element('above-button').addEventListener('click', showAbove);
+	element('pause-button').addEventListener('click', togglePause);
 	await refresh();
 	setInterval(() => {
-		if (document.visibilityState === 'visible') refresh();
+		if (!paused && document.visibilityState === 'visible') refresh();
 	}, REFRESH_MS);
 	document.addEventListener('visibilitychange', () => {
-		if (document.visibilityState === 'visible' && Date.now() - lastFetch >= REFRESH_MS) refresh();
+		if (!paused && document.visibilityState === 'visible' && Date.now() - lastFetch >= REFRESH_MS) refresh();
 	});
 }
 
