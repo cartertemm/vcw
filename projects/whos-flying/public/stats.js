@@ -185,6 +185,7 @@ function flightSummary(flight) {
 		airline: flight.airline,
 		plane: flight.typeName ?? flight.model ?? null,
 		isPrivate: !AIRLINE_CALLSIGN.test(flight.callsign),
+		isCargo: CARGO_AIRLINES.has(airlineCode(flight.callsign)),
 		from: flight.route && cityLabel(flight.route.from),
 		to: flight.route && cityLabel(flight.route.to),
 	};

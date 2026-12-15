@@ -34,6 +34,7 @@ test('incidents lists planes with emergency codes and the nearest airport', () =
 		airline: 'United Airlines',
 		plane: 'Boeing 737-800',
 		isPrivate: false,
+		isCargo: false,
 		squawk: '7700',
 		meaning: 'Emergency',
 		from: 'San Francisco, United States',
@@ -103,4 +104,11 @@ test('rows name the plane model when the plane is not an airliner', () => {
 test('rows prefer the airliner name over the model', () => {
 	const flights = buildFlights([plane({ model: 'Boeing 737-824', lat: 40.71, lon: -74.0 })], data);
 	assert.equal(aboveYou(flights, 40.7, -74.0)[0].plane, 'Boeing 737-800');
+});
+
+test('rows mark cargo airlines', () => {
+	const flights = buildFlights([plane({ id: 'aaa003', callsign: 'FDX9', lat: 40.71, lon: -74.0 })], data);
+	const [row] = aboveYou(flights, 40.7, -74.0);
+	assert.equal(row.isCargo, true);
+	assert.equal(row.people, null);
 });

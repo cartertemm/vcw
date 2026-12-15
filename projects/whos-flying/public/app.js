@@ -16,6 +16,8 @@ const UNAVAILABLE_MESSAGE = 'Flight data is not available right now. The page wi
 const UNKNOWN = 'Unknown';
 const PRIVATE = 'Private';
 const NOT_PUBLISHED = 'Not published';
+const CARGO = 'Cargo';
+const NOT_COUNTED = 'Not counted';
 const CODE_HEADERS = ['Flight', 'Airline', 'Plane', 'Code', 'Meaning', 'From', 'To', 'Near'];
 const ABOVE_HEADERS = ['Flight', 'Airline', 'Plane', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
 
@@ -33,6 +35,7 @@ const withArticle = name => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 const orUnknown = value => value || UNKNOWN;
 const airlineCell = row => row.airline || (row.isPrivate ? PRIVATE : UNKNOWN);
 const placeCell = (row, place) => place || (row.isPrivate ? NOT_PUBLISHED : UNKNOWN);
+const peopleCell = row => (row.people ? formatNumber(row.people) : row.isCargo ? CARGO : NOT_COUNTED);
 
 function formatDuration(seconds) {
 	const totalMinutes = Math.round(seconds / SECONDS_PER_MINUTE);
@@ -95,7 +98,7 @@ function renderAbove() {
 		formatAltitude(row.altitudeM),
 		row.direction,
 		`${row.km.toFixed(1)} km`,
-		row.people ? formatNumber(row.people) : UNKNOWN,
+		peopleCell(row),
 	]));
 	return rows.length;
 }
