@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Who's Flying?</title>
+	<link rel="stylesheet" href="style.css">
+	<script type="module" src="app.js"></script>
+</head>
+<body>
+	<main>
+		<h1>Who's Flying?</h1>
+		<p id="status">Loading flight data.</p>
+
+		<section aria-labelledby="total-heading">
+			<h2 id="total-heading">People in the air</h2>
+			<p id="total"></p>
+			<p id="comparison"></p>
+			<p id="coverage"></p>
+		</section>
+
+		<section aria-labelledby="destinations-heading">
+			<h2 id="destinations-heading">Top destinations</h2>
+			<p id="route-coverage"></p>
+			<div id="destinations"></div>
+		</section>
+
+		<section aria-labelledby="origins-heading">
+			<h2 id="origins-heading">Top origins</h2>
+			<div id="origins"></div>
+		</section>
+
+		<section aria-labelledby="landing-heading">
+			<h2 id="landing-heading">Landing soon</h2>
+			<p id="landing-total"></p>
+			<div id="landing"></div>
+		</section>
+
+		<section aria-labelledby="asleep-heading">
+			<h2 id="asleep-heading">Asleep in the air</h2>
+			<p id="asleep"></p>
+			<p>Local time is a rough estimate based on each airport's longitude.</p>
+		</section>
+
+		<section aria-labelledby="traveler-heading">
+			<h2 id="traveler-heading">Random traveler</h2>
+			<button type="button" id="traveler-button" disabled>Show me someone in the air</button>
+			<p id="traveler" aria-live="polite"></p>
+		</section>
+
+		<section aria-labelledby="incidents-heading">
+			<h2 id="incidents-heading">Incidents right now</h2>
+			<p>Planes sending an emergency code. Most of these are minor and end safely. The hijack code is often sent by mistake.</p>
+			<div id="incidents"></div>
+		</section>
+
+		<section aria-labelledby="special-heading">
+			<h2 id="special-heading">Special flights</h2>
+			<p>Drones that lost their control link, firefighting planes, and search and rescue flights over the US and Canada.</p>
+			<div id="special"></div>
+		</section>
+
+		<section aria-labelledby="above-heading">
+			<h2 id="above-heading">Above you</h2>
+			<p>Your location stays in your browser. It is never sent anywhere.</p>
+			<button type="button" id="above-button" disabled>Show planes above me</button>
+			<p id="above-message" aria-live="polite"></p>
+			<div id="above"></div>
+		</section>
+
+		<section aria-labelledby="about-heading">
+			<h2 id="about-heading">About these numbers</h2>
+			<p>Every number here is an estimate. Live plane positions come from the OpenSky Network. Routes, airports, and airlines come from the Virtual Radar Server standing data. Plane types come from the Mictronics aircraft database through tar1090-db. Populations come from the US Census Bureau. Each airliner is counted as 80% full.</p>
+		</section>
+	</main>
+</body>
+</html>

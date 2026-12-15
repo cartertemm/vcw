@@ -1,0 +1,190 @@
+import {
+	ABOVE_YOU_RADIUS_KM, aboveYou, asleepInTheAir, buildFlights, incidents, landingSoon, peopleWithoutRoute,
+	randomTraveler, sizeComparison, specialFlights, topDestinations, topOrigins, totalPeople, unknownTypeCount,
+} from './stats.js';
+
+const REFRESH_MS = 90_000;
+const STALE_MS = 5 * 60_000;
+const MS_PER_MINUTE = 60_000;
+const SECONDS_PER_MINUTE = 60;
+const MINUTES_PER_HOUR = 60;
+const MS_PER_SECOND = 1000;
+const PEOPLE_ROUNDING = 100;
+const FEET_PER_METER = 3.28084;
+const DATA_FILES = ['routes', 'airports', 'airlines', 'planes', 'populations'];
+const UNAVAILABLE_MESSAGE = 'Flight data is not available right now. The page will try again.';
+const UNKNOWN = 'Unknown';
+const CODE_HEADERS = ['Flight', 'Airline', 'Code', 'Meaning', 'From', 'To', 'Near'];
+const ABOVE_HEADERS = ['Flight', 'Airline', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
+
+const element = id => document.getElementById(id);
+
+let data = null;
+let flights = [];
+let snapshotTime = 0;
+let lastFetch = 0;
+let userPosition = null;
+
+const formatNumber = value => Math.round(value).toLocaleString();
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const withArticle = name => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
+const orUnknown = value => value || UNKNOWN;
+
+function formatDuration(seconds) {
+	const totalMinutes = Math.round(seconds / SECONDS_PER_MINUTE);
+	const hours = Math.floor(totalMinutes / MINUTES_PER_HOUR);
+	const minutes = totalMinutes % MINUTES_PER_HOUR;
+	const parts = [];
+	if (hours) parts.push(plural(hours, 'hour'));
+	if (minutes || !hours) parts.push(plural(minutes, 'minute'));
+	return parts.join(' ');
+}
+
+function formatAltitude(meters) {
+	if (meters === null || meters === undefined) return UNKNOWN;
+	return `${formatNumber(meters * FEET_PER_METER)} ft (${formatNumber(meters)} m)`;
+}
+
+function renderTable(containerId, caption, headers, rows) {
+	const container = element(containerId);
+	if (!rows.length) {
+		const empty = document.createElement('p');
+		empty.textContent = 'None right now.';
+		container.replaceChildren(empty);
+		return;
+	}
+	const table = document.createElement('table');
+	table.createCaption().textContent = caption;
+	const headRow = table.createTHead().insertRow();
+	for (const header of headers) {
+		const cell = document.createElement('th');
+		cell.scope = 'col';
+		cell.textContent = header;
+		headRow.append(cell);
+	}
+	const body = table.createTBody();
+	for (const row of rows) {
+		const tableRow = body.insertRow();
+		for (const value of row) tableRow.insertCell().textContent = value;
+	}
+	container.replaceChildren(table);
+}
+
+function renderPlaceTable(containerId, caption, places) {
+	renderTable(containerId, caption, ['Rank', 'City', 'People'], places.map((place, i) => [i + 1, place.place, formatNumber(place.people)]));
+}
+
+function renderCodeTable(containerId, caption, rows) {
+	renderTable(containerId, caption, CODE_HEADERS, rows.map(row => [
+		orUnknown(row.callsign), orUnknown(row.airline), row.squawk, row.meaning, orUnknown(row.from), orUnknown(row.to), row.near,
+	]));
+}
+
+function renderAbove() {
+	const rows = aboveYou(flights, userPosition.lat, userPosition.lon);
+	renderTable('above', `${plural(rows.length, 'plane')} within ${ABOVE_YOU_RADIUS_KM} km of you`, ABOVE_HEADERS, rows.map(row => [
+		orUnknown(row.callsign),
+		orUnknown(row.airline),
+		orUnknown(row.from),
+		orUnknown(row.to),
+		formatAltitude(row.altitudeM),
+		row.direction,
+		`${row.km.toFixed(1)} km`,
+		row.people ? formatNumber(row.people) : UNKNOWN,
+	]));
+	return rows.length;
+}
+
+function renderStatus() {
+	if (!snapshotTime) return;
+	const age = Date.now() - snapshotTime;
+	element('status').textContent = age > STALE_MS
+		? `Data is ${plural(Math.round(age / MS_PER_MINUTE), 'minute')} old.`
+		: `Updated at ${new Date(snapshotTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+}
+
+function render() {
+	const people = totalPeople(flights);
+	element('total').textContent = `About ${formatNumber(Math.round(people / PEOPLE_ROUNDING) * PEOPLE_ROUNDING)} people are in the air right now.`;
+	const place = sizeComparison(people, data.populations);
+	element('comparison').textContent = place ? `More people are in the air than live in ${place.name}.` : '';
+	element('coverage').textContent = `This counts airliners only. ${formatNumber(unknownTypeCount(flights))} planes of unknown type, mostly small private planes, are not counted.`;
+	element('route-coverage').textContent = `${formatNumber(peopleWithoutRoute(flights))} people are on flights with an unknown route. They are left out of the city lists.`;
+	renderPlaceTable('destinations', 'Cities with the most people flying toward them', topDestinations(flights));
+	renderPlaceTable('origins', 'Cities with the most people flying away from them', topOrigins(flights));
+	const soon = landingSoon(flights);
+	element('landing-total').textContent = `${formatNumber(soon.people)} people will land in the next 30 minutes.`;
+	renderPlaceTable('landing', 'Cities where the most people land soon', soon.places);
+	element('asleep').textContent = `${formatNumber(asleepInTheAir(flights, snapshotTime))} people are flying from places where it is now between midnight and 5 AM.`;
+	renderCodeTable('incidents', 'Planes sending an emergency code', incidents(flights, data));
+	renderCodeTable('special', 'Special flights over the US and Canada', specialFlights(flights, data));
+	if (userPosition) renderAbove();
+	for (const button of document.querySelectorAll('button')) button.disabled = false;
+}
+
+async function refresh() {
+	lastFetch = Date.now();
+	try {
+		const response = await fetch('api/planes');
+		if (!response.ok) throw new Error(`api/planes returned ${response.status}`);
+		const snapshot = await response.json();
+		flights = buildFlights(snapshot.planes, data);
+		snapshotTime = snapshot.time * MS_PER_SECOND;
+		render();
+	} catch (error) {
+		console.error(error);
+		if (!flights.length) element('status').textContent = UNAVAILABLE_MESSAGE;
+	}
+	renderStatus();
+}
+
+async function loadData() {
+	const entries = await Promise.all(DATA_FILES.map(async name => {
+		const path = `data/${name}.json`;
+		try {
+			const response = await fetch(path);
+			if (!response.ok) throw new Error(response.status);
+			return [name, await response.json()];
+		} catch {
+			throw new Error(`Could not load ${path}.`);
+		}
+	}));
+	return Object.fromEntries(entries);
+}
+
+function showTraveler() {
+	const traveler = randomTraveler(flights);
+	element('traveler').textContent = traveler
+		? `Someone is flying from ${traveler.from} to ${traveler.to} on ${withArticle(traveler.typeName)}, with about ${formatDuration(traveler.secondsLeft)} left.`
+		: 'No traveler with a known route is in the air right now.';
+}
+
+function showAbove() {
+	navigator.geolocation.getCurrentPosition(position => {
+		userPosition = { lat: position.coords.latitude, lon: position.coords.longitude };
+		const count = renderAbove();
+		element('above-message').textContent = `Found ${plural(count, 'plane')} above you. The list updates every 90 seconds.`;
+	}, () => {
+		element('above-message').textContent = 'This feature needs your location, and your browser did not share it.';
+	});
+}
+
+async function start() {
+	try {
+		data = await loadData();
+	} catch (error) {
+		element('status').textContent = error.message;
+		return;
+	}
+	element('traveler-button').addEventListener('click', showTraveler);
+	element('above-button').addEventListener('click', showAbove);
+	await refresh();
+	setInterval(() => {
+		if (document.visibilityState === 'visible') refresh();
+	}, REFRESH_MS);
+	document.addEventListener('visibilitychange', () => {
+		if (document.visibilityState === 'visible' && Date.now() - lastFetch >= REFRESH_MS) refresh();
+	});
+}
+
+start();
