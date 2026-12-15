@@ -32,6 +32,8 @@ test('incidents lists planes with emergency codes and the nearest airport', () =
 	assert.deepEqual(incidents(flights, data), [{
 		callsign: 'UAL1',
 		airline: 'United Airlines',
+		plane: 'Boeing 737-800',
+		isPrivate: false,
 		squawk: '7700',
 		meaning: 'Emergency',
 		from: 'San Francisco, United States',
@@ -57,6 +59,7 @@ test('specialFlights only counts special codes inside the US and Canada box', ()
 	assert.equal(rows[0].meaning, 'Firefighting');
 	assert.equal(rows[0].near, 'San Francisco, United States');
 	assert.equal(rows[0].from, null);
+	assert.equal(rows[0].isPrivate, true);
 });
 
 test('specialFlights leaves out flights from a known airline', () => {
@@ -81,4 +84,16 @@ test('aboveYou lists planes within 50 km, closest first', () => {
 test('aboveYou gives null people for unknown planes', () => {
 	const flights = buildFlights([plane({ id: 'zzz999', lat: 40.71, lon: -74.0 })], data);
 	assert.equal(aboveYou(flights, 40.7, -74.0)[0].people, null);
+});
+
+test('rows name the plane model when the plane is not an airliner', () => {
+	const flights = buildFlights([plane({ id: 'zzz999', callsign: 'N123AB', model: 'Cessna 172 Skyhawk', lat: 40.71, lon: -74.0 })], data);
+	const [row] = aboveYou(flights, 40.7, -74.0);
+	assert.equal(row.plane, 'Cessna 172 Skyhawk');
+	assert.equal(row.isPrivate, true);
+});
+
+test('rows prefer the airliner name over the model', () => {
+	const flights = buildFlights([plane({ model: 'Boeing 737-824', lat: 40.71, lon: -74.0 })], data);
+	assert.equal(aboveYou(flights, 40.7, -74.0)[0].plane, 'Boeing 737-800');
 });

@@ -19,7 +19,7 @@ Each airliner's seat count comes from a table of typical seats per model in `pub
 
 ## How it works
 
-A small Node server (`server.js`, no packages) serves the files in `public/` and one route, `/api/planes`. That route asks OpenSky for every plane at most once every 90 seconds and keeps the result in memory. When nobody visits, it makes no calls. The browser does all the math with the functions in `public/stats.js`.
+A small Node server (`server.js`, no packages) serves the files in `public/` and one route, `/api/planes`. That route asks OpenSky for every plane at most once every 90 seconds and keeps the result in memory. When nobody visits, it makes no calls. When it starts, the server also downloads the full plane database from tar1090-db, so it can name every plane, including small private ones. The browser does all the math with the functions in `public/stats.js`.
 
 OpenSky does not accept connections from Cloudflare Workers, so run this on a server that can reach `opensky-network.org`.
 

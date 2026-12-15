@@ -3,11 +3,11 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { AIRCRAFT_DB_URL } from './aircraft-models.js';
 import { readCsv } from './csv.js';
 import { PLANE_TYPES } from './public/seats.js';
 
 const STANDING_DATA_REPO = 'https://github.com/vradarserver/standing-data.git';
-const AIRCRAFT_DB_URL = 'https://github.com/wiedehopf/tar1090-db/raw/refs/heads/csv/aircraft.csv.gz';
 const CENSUS_URL = 'https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv';
 const CENSUS_POPULATION_COLUMN = 'POPESTIMATE2025';
 const STATE_LEVEL = '040';

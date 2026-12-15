@@ -14,8 +14,10 @@ const FEET_PER_METER = 3.28084;
 const DATA_FILES = ['routes', 'airports', 'airlines', 'planes', 'populations'];
 const UNAVAILABLE_MESSAGE = 'Flight data is not available right now. The page will try again.';
 const UNKNOWN = 'Unknown';
-const CODE_HEADERS = ['Flight', 'Airline', 'Code', 'Meaning', 'From', 'To', 'Near'];
-const ABOVE_HEADERS = ['Flight', 'Airline', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
+const PRIVATE = 'Private';
+const NOT_PUBLISHED = 'Not published';
+const CODE_HEADERS = ['Flight', 'Airline', 'Plane', 'Code', 'Meaning', 'From', 'To', 'Near'];
+const ABOVE_HEADERS = ['Flight', 'Airline', 'Plane', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
 
 const element = id => document.getElementById(id);
 
@@ -29,6 +31,8 @@ const formatNumber = value => Math.round(value).toLocaleString();
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const withArticle = name => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 const orUnknown = value => value || UNKNOWN;
+const airlineCell = row => row.airline || (row.isPrivate ? PRIVATE : UNKNOWN);
+const placeCell = (row, place) => place || (row.isPrivate ? NOT_PUBLISHED : UNKNOWN);
 
 function formatDuration(seconds) {
 	const totalMinutes = Math.round(seconds / SECONDS_PER_MINUTE);
@@ -76,7 +80,7 @@ function renderPlaceTable(containerId, caption, places) {
 
 function renderCodeTable(containerId, caption, rows) {
 	renderTable(containerId, caption, CODE_HEADERS, rows.map(row => [
-		orUnknown(row.callsign), orUnknown(row.airline), row.squawk, row.meaning, orUnknown(row.from), orUnknown(row.to), row.near,
+		orUnknown(row.callsign), airlineCell(row), orUnknown(row.plane), row.squawk, row.meaning, placeCell(row, row.from), placeCell(row, row.to), row.near,
 	]));
 }
 
@@ -84,9 +88,10 @@ function renderAbove() {
 	const rows = aboveYou(flights, userPosition.lat, userPosition.lon);
 	renderTable('above', `${plural(rows.length, 'plane')} within ${ABOVE_YOU_RADIUS_KM} km of you`, ABOVE_HEADERS, rows.map(row => [
 		orUnknown(row.callsign),
-		orUnknown(row.airline),
-		orUnknown(row.from),
-		orUnknown(row.to),
+		airlineCell(row),
+		orUnknown(row.plane),
+		placeCell(row, row.from),
+		placeCell(row, row.to),
 		formatAltitude(row.altitudeM),
 		row.direction,
 		`${row.km.toFixed(1)} km`,

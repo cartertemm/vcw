@@ -7,6 +7,7 @@ const HOURS_PER_DAY = 24;
 const MS_PER_HOUR = 3_600_000;
 const DEGREES_PER_HOUR = 15;
 const AIRLINE_CODE_LENGTH = 3;
+const AIRLINE_CALLSIGN = /^[A-Z]{3}\d/;
 const ROUTE_DETOUR_RATIO = 1.3;
 const ROUTE_DETOUR_SLACK_KM = 200;
 const LANDING_SOON_SECONDS = 30 * 60;
@@ -178,14 +179,22 @@ function nearestAirport(data, lat, lon) {
 	return nearest;
 }
 
-function codeRows(flights, data, codes) {
-	return flights.filter(flight => codes[flight.squawk]).map(flight => ({
+function flightSummary(flight) {
+	return {
 		callsign: flight.callsign,
 		airline: flight.airline,
-		squawk: flight.squawk,
-		meaning: codes[flight.squawk],
+		plane: flight.typeName ?? flight.model ?? null,
+		isPrivate: !AIRLINE_CALLSIGN.test(flight.callsign),
 		from: flight.route && cityLabel(flight.route.from),
 		to: flight.route && cityLabel(flight.route.to),
+	};
+}
+
+function codeRows(flights, data, codes) {
+	return flights.filter(flight => codes[flight.squawk]).map(flight => ({
+		...flightSummary(flight),
+		squawk: flight.squawk,
+		meaning: codes[flight.squawk],
 		near: cityLabel(nearestAirport(data, flight.lat, flight.lon)),
 	}));
 }
@@ -203,10 +212,7 @@ export function aboveYou(flights, lat, lon) {
 		.filter(({ km }) => km <= ABOVE_YOU_RADIUS_KM)
 		.sort((a, b) => a.km - b.km)
 		.map(({ flight, km }) => ({
-			callsign: flight.callsign,
-			airline: flight.airline,
-			from: flight.route && cityLabel(flight.route.from),
-			to: flight.route && cityLabel(flight.route.to),
+			...flightSummary(flight),
 			altitudeM: flight.alt,
 			direction: compassPoint(bearingDeg(lat, lon, flight.lat, flight.lon)),
 			km,
