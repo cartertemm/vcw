@@ -3,6 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"start": "node --env-file-if-exists=.env server.js",
 		"test": "node --test",
 		"build-data": "node build-data.js"
 	}

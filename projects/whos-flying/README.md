@@ -19,7 +19,9 @@ Each airliner's seat count comes from a table of typical seats per model in `pub
 
 ## How it works
 
-A Cloudflare Worker serves the files in `public/` and one route, `/api/planes`. That route goes to a single Durable Object, which asks OpenSky for every plane at most once every 90 seconds. When nobody visits, it makes no calls. The browser does all the math with the functions in `public/stats.js`.
+A small Node server (`server.js`, no packages) serves the files in `public/` and one route, `/api/planes`. That route asks OpenSky for every plane at most once every 90 seconds and keeps the result in memory. When nobody visits, it makes no calls. The browser does all the math with the functions in `public/stats.js`.
+
+OpenSky does not accept connections from Cloudflare Workers, so run this on a server that can reach `opensky-network.org`.
 
 ## Data sources
 
@@ -28,23 +30,27 @@ A Cloudflare Worker serves the files in `public/` and one route, `/api/planes`. 
 - Plane types: the [Mictronics aircraft database](https://www.mictronics.de/), through [tar1090-db](https://github.com/wiedehopf/tar1090-db).
 - Populations: US Census Bureau, Vintage 2025 population estimates.
 
-## Deploy
+## Run it
 
-1. Make a free account at [OpenSky Network](https://opensky-network.org/) and create an API client. Note its client ID and secret.
-2. From this folder, store the secrets:
+You need Node 22.9 or newer.
 
-   ```
-   npx wrangler secret put OPENSKY_CLIENT_ID
-   npx wrangler secret put OPENSKY_CLIENT_SECRET
-   ```
-
-3. Deploy:
+1. Make a free account at [OpenSky Network](https://opensky-network.org/) and create an API client.
+2. In this folder, create a file named `.env` with your client ID and secret. Git ignores this file.
 
    ```
-   npx wrangler deploy
+   OPENSKY_CLIENT_ID=your-client-id
+   OPENSKY_CLIENT_SECRET=your-client-secret
    ```
 
-To run it locally, use `npx wrangler dev`. Without a `.dev.vars` file it calls OpenSky without an account, which allows about 100 calls per day. To use your account locally, create `.dev.vars` with `OPENSKY_CLIENT_ID=...` and `OPENSKY_CLIENT_SECRET=...`. Git ignores this file.
+3. Start the server:
+
+   ```
+   npm start
+   ```
+
+The server listens on `http://127.0.0.1:8126`. Set `PORT` in `.env` to change the port. To make it public, point your web server (such as nginx or Caddy) at that address.
+
+Without a `.env` file the server calls OpenSky without an account, which allows about 100 calls per day.
 
 ## Refresh the data
 
@@ -54,7 +60,7 @@ Run this about once a month, and always after airlines change schedules in late 
 node build-data.js
 ```
 
-It rewrites the files in `public/data/`. Commit them, then deploy again. If you skip a refresh, the page still works, but more flights show as having an unknown route.
+It rewrites the files in `public/data/`. Commit them, then restart the server. If you skip a refresh, the page still works, but more flights show as having an unknown route.
 
 ## Tests
 
