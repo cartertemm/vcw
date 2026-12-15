@@ -20,6 +20,12 @@ const CARGO = 'Cargo';
 const AIR_AMBULANCE = 'Air ambulance';
 const NOT_COUNTED = 'Not counted';
 const CODE_HEADERS = ['Flight', 'Operator', 'Plane', 'Code', 'Meaning', 'From', 'To', 'Near'];
+const PAGE_SIZE = 10;
+const PLACE_CAPTIONS = {
+	destinations: 'Cities with the most people flying toward them',
+	origins: 'Cities with the most people flying away from them',
+	landing: 'Cities where the most people land soon',
+};
 const ABOVE_HEADERS = ['Flight', 'Operator', 'Plane', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
 
 const element = id => document.getElementById(id);
@@ -29,6 +35,8 @@ let flights = [];
 let snapshotTime = 0;
 let lastFetch = 0;
 let paused = false;
+const placeLists = { destinations: [], origins: [], landing: [] };
+const placeLimits = { destinations: PAGE_SIZE, origins: PAGE_SIZE, landing: PAGE_SIZE };
 let userPosition = null;
 
 const formatNumber = value => Math.round(value).toLocaleString();
@@ -83,8 +91,21 @@ function renderTable(containerId, caption, headers, rows) {
 	container.replaceChildren(table);
 }
 
-function renderPlaceTable(containerId, caption, places) {
-	renderTable(containerId, caption, ['Rank', 'City', 'People'], places.map((place, i) => [i + 1, place.place, formatNumber(place.people)]));
+function renderPlaceTable(id) {
+	const places = placeLists[id];
+	const shown = places.slice(0, placeLimits[id]);
+	const caption = `${PLACE_CAPTIONS[id]}, ${shown.length} of ${places.length}`;
+	renderTable(id, caption, ['Rank', 'City', 'People'], shown.map((place, i) => [i + 1, place.place, formatNumber(place.people)]));
+	element(`${id}-more`).hidden = shown.length >= places.length;
+}
+
+function loadMorePlaces(id) {
+	const firstNewRow = placeLimits[id];
+	placeLimits[id] += PAGE_SIZE;
+	renderPlaceTable(id);
+	const row = element(id).querySelectorAll('tbody tr')[firstNewRow];
+	row.tabIndex = -1;
+	row.focus();
 }
 
 function renderCodeTable(containerId, caption, rows) {
@@ -133,11 +154,12 @@ function render() {
 	element('comparison').textContent = place ? `More people are in the air than live in ${place.name}.` : '';
 	element('coverage').textContent = `This counts airliners only. ${formatNumber(unknownTypeCount(flights))} planes of unknown type, mostly small private planes, are not counted.`;
 	element('route-coverage').textContent = `${formatNumber(peopleWithoutRoute(flights))} people are on flights with an unknown route. They are left out of the city lists.`;
-	renderPlaceTable('destinations', 'Cities with the most people flying toward them', topDestinations(flights));
-	renderPlaceTable('origins', 'Cities with the most people flying away from them', topOrigins(flights));
+	placeLists.destinations = topDestinations(flights);
+	placeLists.origins = topOrigins(flights);
 	const soon = landingSoon(flights);
 	element('landing-total').textContent = `${formatNumber(soon.people)} people will land in the next 30 minutes.`;
-	renderPlaceTable('landing', 'Cities where the most people land soon', soon.places);
+	placeLists.landing = soon.places;
+	for (const id of Object.keys(placeLists)) renderPlaceTable(id);
 	element('asleep').textContent = `${formatNumber(asleepInTheAir(flights, snapshotTime))} people are flying from places where it is now between midnight and 5 AM.`;
 	renderCodeTable('incidents', 'Planes sending an emergency code', incidents(flights, data));
 	renderCodeTable('special', 'Special flights over the US and Canada', specialFlights(flights, data));
@@ -202,6 +224,7 @@ async function start() {
 	element('traveler-button').addEventListener('click', showTraveler);
 	element('above-button').addEventListener('click', showAbove);
 	element('pause-button').addEventListener('click', togglePause);
+	for (const id of Object.keys(placeLists)) element(`${id}-more`).addEventListener('click', () => loadMorePlaces(id));
 	await refresh();
 	setInterval(() => {
 		if (!paused && document.visibilityState === 'visible') refresh();

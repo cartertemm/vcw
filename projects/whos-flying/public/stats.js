@@ -15,7 +15,6 @@ const LANDING_SOON_SECONDS = 30 * 60;
 const MIN_SPEED_MS = 50;
 const METERS_PER_KM = 1000;
 const NIGHT_END_HOUR = 5;
-const TOP_LIMIT = 10;
 export const ABOVE_YOU_RADIUS_KM = 50;
 const INCIDENT_CODES = { '7700': 'Emergency', '7600': 'Radio failure', '7500': 'Hijack' };
 const SPECIAL_CODES = { '7400': 'Drone lost its control link', '1255': 'Firefighting', '1277': 'Search and rescue' };
@@ -112,8 +111,7 @@ function groupPeople(flights, placeOf) {
 	}
 	return [...totals]
 		.map(([place, people]) => ({ place, people }))
-		.sort((a, b) => b.people - a.people)
-		.slice(0, TOP_LIMIT);
+		.sort((a, b) => b.people - a.people);
 }
 
 export const totalPeople = flights => sumPeople(flights);

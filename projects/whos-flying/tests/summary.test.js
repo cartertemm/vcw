@@ -39,9 +39,11 @@ test('topOrigins groups people by origin city', () => {
 	assert.deepEqual(topOrigins(flights), [{ place: 'San Francisco, United States', people: 560 }]);
 });
 
-test('topDestinations keeps only the top 10', () => {
-	const many = Array.from({ length: 12 }, (_, i) => ({ people: 1, route: { to: { city: `City ${i}`, country: 'X' } } }));
-	assert.equal(topDestinations(many).length, 10);
+test('topDestinations returns every city, biggest first', () => {
+	const many = Array.from({ length: 12 }, (_, i) => ({ people: i + 1, route: { to: { city: `City ${i}`, country: 'X' } } }));
+	const places = topDestinations(many);
+	assert.equal(places.length, 12);
+	assert.equal(places[0].place, 'City 11, X');
 });
 
 test('secondsToDestination is distance over speed', () => {
