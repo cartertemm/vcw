@@ -9,6 +9,11 @@ const DEGREES_PER_HOUR = 15;
 const AIRLINE_CODE_LENGTH = 3;
 const ROUTE_DETOUR_RATIO = 1.3;
 const ROUTE_DETOUR_SLACK_KM = 200;
+const LANDING_SOON_SECONDS = 30 * 60;
+const MIN_SPEED_MS = 50;
+const METERS_PER_KM = 1000;
+const NIGHT_END_HOUR = 5;
+const TOP_LIMIT = 10;
 
 const toRadians = degrees => degrees * Math.PI / 180;
 
@@ -84,4 +89,53 @@ export function buildFlights(planes, data) {
 		airline: data.airlines[airlineCode(plane.callsign)] ?? null,
 		route: routeForPlane(plane, data),
 	}));
+}
+
+const sumPeople = flights => flights.reduce((sum, flight) => sum + flight.people, 0);
+
+function groupPeople(flights, placeOf) {
+	const totals = new Map();
+	for (const flight of flights) {
+		if (!flight.people) continue;
+		const place = placeOf(flight);
+		if (place) totals.set(place, (totals.get(place) ?? 0) + flight.people);
+	}
+	return [...totals]
+		.map(([place, people]) => ({ place, people }))
+		.sort((a, b) => b.people - a.people)
+		.slice(0, TOP_LIMIT);
+}
+
+export const totalPeople = flights => sumPeople(flights);
+
+export const unknownTypeCount = flights => flights.filter(flight => !flight.typeName).length;
+
+export const peopleWithoutRoute = flights => sumPeople(flights.filter(flight => !flight.route));
+
+export const topDestinations = flights => groupPeople(flights, flight => flight.route && cityLabel(flight.route.to));
+
+export const topOrigins = flights => groupPeople(flights, flight => flight.route && cityLabel(flight.route.from));
+
+export function secondsToDestination(flight) {
+	if (!flight.route || !(flight.speed >= MIN_SPEED_MS)) return null;
+	const { to } = flight.route;
+	return distanceKm(flight.lat, flight.lon, to.lat, to.lon) * METERS_PER_KM / flight.speed;
+}
+
+export function landingSoon(flights) {
+	const soon = flights.filter(flight => {
+		const seconds = secondsToDestination(flight);
+		return seconds !== null && seconds <= LANDING_SOON_SECONDS;
+	});
+	return { people: sumPeople(soon), places: groupPeople(soon, flight => cityLabel(flight.route.to)) };
+}
+
+export function asleepInTheAir(flights, timeMs) {
+	return sumPeople(flights.filter(flight => flight.route && solarHour(timeMs, flight.route.from.lon) < NIGHT_END_HOUR));
+}
+
+export function sizeComparison(people, populations) {
+	return populations
+		.filter(place => place.population < people)
+		.reduce((best, place) => (!best || place.population > best.population ? place : best), null);
 }
