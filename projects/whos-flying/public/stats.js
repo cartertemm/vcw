@@ -8,6 +8,7 @@ const MS_PER_HOUR = 3_600_000;
 const DEGREES_PER_HOUR = 15;
 const AIRLINE_CODE_LENGTH = 3;
 const AIRLINE_CALLSIGN = /^[A-Z]{3}\d/;
+const US_AIR_AMBULANCE_CALLSIGN = /^LN\d/;
 const ROUTE_DETOUR_RATIO = 1.3;
 const ROUTE_DETOUR_SLACK_KM = 200;
 const LANDING_SOON_SECONDS = 30 * 60;
@@ -191,6 +192,7 @@ function flightSummary(flight) {
 		plane: flight.typeName ?? flight.model ?? null,
 		isPrivate: !AIRLINE_CALLSIGN.test(flight.callsign),
 		isCargo: CARGO_AIRLINES.has(airlineCode(flight.callsign)),
+		isAirAmbulance: US_AIR_AMBULANCE_CALLSIGN.test(flight.callsign),
 		from: flight.route && cityLabel(flight.route.from),
 		to: flight.route && cityLabel(flight.route.to),
 	};

@@ -17,6 +17,7 @@ const UNKNOWN = 'Unknown';
 const PRIVATE = 'Private';
 const NOT_PUBLISHED = 'Not published';
 const CARGO = 'Cargo';
+const AIR_AMBULANCE = 'Air ambulance';
 const NOT_COUNTED = 'Not counted';
 const CODE_HEADERS = ['Flight', 'Operator', 'Plane', 'Code', 'Meaning', 'From', 'To', 'Near'];
 const ABOVE_HEADERS = ['Flight', 'Operator', 'Plane', 'From', 'To', 'Height', 'Direction', 'Distance', 'People'];
@@ -33,7 +34,11 @@ const formatNumber = value => Math.round(value).toLocaleString();
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const withArticle = name => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 const orUnknown = value => value || UNKNOWN;
-const operatorCell = row => row.airline || row.operator || (row.isPrivate ? PRIVATE : UNKNOWN);
+function operatorCell(row) {
+	const name = row.airline || row.operator;
+	if (row.isAirAmbulance) return name ? `${name} (${AIR_AMBULANCE.toLowerCase()})` : AIR_AMBULANCE;
+	return name || (row.isPrivate ? PRIVATE : UNKNOWN);
+}
 const placeCell = (row, place) => place || (row.isPrivate ? NOT_PUBLISHED : UNKNOWN);
 const peopleCell = row => (row.people ? formatNumber(row.people) : row.isCargo ? CARGO : NOT_COUNTED);
 

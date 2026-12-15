@@ -36,6 +36,7 @@ test('incidents lists planes with emergency codes and the nearest airport', () =
 		plane: 'Boeing 737-800',
 		isPrivate: false,
 		isCargo: false,
+		isAirAmbulance: false,
 		squawk: '7700',
 		meaning: 'Emergency',
 		from: 'San Francisco, United States',
@@ -117,4 +118,15 @@ test('rows mark cargo airlines', () => {
 	const [row] = aboveYou(flights, 40.7, -74.0);
 	assert.equal(row.isCargo, true);
 	assert.equal(row.people, null);
+});
+
+test('rows mark US air ambulance flights from the L prefix', () => {
+	const flights = buildFlights([
+		plane({ id: 'zzz999', callsign: 'LN917TL', lat: 40.71, lon: -74.0 }),
+		plane({ id: 'zzz998', callsign: 'N917TL', lat: 40.72, lon: -74.0 }),
+	], data);
+	const [ambulance, normal] = aboveYou(flights, 40.7, -74.0);
+	assert.equal(ambulance.isAirAmbulance, true);
+	assert.equal(ambulance.isPrivate, true);
+	assert.equal(normal.isAirAmbulance, false);
 });
