@@ -1,0 +1,79 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { aboveYou, buildFlights, incidents, randomTraveler, specialFlights } from '../public/stats.js';
+import { data, plane } from './fixture.js';
+
+const travelers = buildFlights([
+	plane(),
+	plane({ id: 'aaa002', lat: 40.64, lon: -74.96 }),
+	plane({ id: 'zzz999', callsign: 'N123AB' }),
+], data);
+
+test('randomTraveler picks a seat at random, weighted by people', () => {
+	const first = randomTraveler(travelers, () => 0);
+	assert.equal(first.from, 'San Francisco, United States');
+	assert.equal(first.to, 'New York, United States');
+	assert.equal(first.typeName, 'Boeing 737-800');
+	assert.equal(randomTraveler(travelers, () => 0.4).typeName, 'Boeing 777-300ER');
+	assert.equal(randomTraveler(travelers, () => 0.999).typeName, 'Boeing 777-300ER');
+});
+
+test('randomTraveler gives time left in seconds', () => {
+	const { secondsLeft } = randomTraveler(travelers, () => 0.999);
+	assert.ok(secondsLeft > 400 && secondsLeft < 470, `got ${secondsLeft}`);
+});
+
+test('randomTraveler is null when nobody has a known route', () => {
+	assert.equal(randomTraveler(buildFlights([plane({ callsign: 'XYZ9' })], data)), null);
+});
+
+test('incidents lists planes with emergency codes and the nearest airport', () => {
+	const flights = buildFlights([plane({ squawk: '7700', lat: 42.1, lon: -87.8 }), plane()], data);
+	assert.deepEqual(incidents(flights, data), [{
+		callsign: 'UAL1',
+		airline: 'United Airlines',
+		squawk: '7700',
+		meaning: 'Emergency',
+		from: 'San Francisco, United States',
+		to: 'New York, United States',
+		near: 'Chicago, United States',
+	}]);
+});
+
+test('incidents includes radio failure and hijack codes', () => {
+	const flights = buildFlights([plane({ squawk: '7600' }), plane({ squawk: '7500' })], data);
+	assert.deepEqual(incidents(flights, data).map(row => row.meaning), ['Radio failure', 'Hijack']);
+});
+
+test('specialFlights only counts special codes inside the US and Canada box', () => {
+	const flights = buildFlights([
+		plane({ callsign: 'N1', squawk: '1255', lat: 34, lon: -118 }),
+		plane({ callsign: 'G1', squawk: '1255', lat: 51.5, lon: -0.5 }),
+		plane({ callsign: 'N2', squawk: '7700', lat: 34, lon: -118 }),
+	], data);
+	const rows = specialFlights(flights, data);
+	assert.equal(rows.length, 1);
+	assert.equal(rows[0].callsign, 'N1');
+	assert.equal(rows[0].meaning, 'Firefighting');
+	assert.equal(rows[0].near, 'San Francisco, United States');
+	assert.equal(rows[0].from, null);
+});
+
+test('aboveYou lists planes within 50 km, closest first', () => {
+	const flights = buildFlights([
+		plane({ lat: 40.9, lon: -74.0 }),
+		plane({ id: 'aaa002', lat: 40.75, lon: -74.0 }),
+		plane(),
+	], data);
+	const rows = aboveYou(flights, 40.7, -74.0);
+	assert.equal(rows.length, 2);
+	assert.equal(rows[0].people, 288);
+	assert.equal(rows[1].direction, 'north');
+	assert.ok(rows[1].km > 21 && rows[1].km < 23, `got ${rows[1].km}`);
+	assert.equal(rows[1].altitudeM, 11000);
+});
+
+test('aboveYou gives null people for unknown planes', () => {
+	const flights = buildFlights([plane({ id: 'zzz999', lat: 40.71, lon: -74.0 })], data);
+	assert.equal(aboveYou(flights, 40.7, -74.0)[0].people, null);
+});

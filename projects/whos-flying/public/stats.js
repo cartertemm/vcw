@@ -14,6 +14,10 @@ const MIN_SPEED_MS = 50;
 const METERS_PER_KM = 1000;
 const NIGHT_END_HOUR = 5;
 const TOP_LIMIT = 10;
+export const ABOVE_YOU_RADIUS_KM = 50;
+const INCIDENT_CODES = { '7700': 'Emergency', '7600': 'Radio failure', '7500': 'Hijack' };
+const SPECIAL_CODES = { '7400': 'Drone lost its control link', '1255': 'Firefighting', '1277': 'Search and rescue' };
+const US_AND_CANADA = { minLat: 24, maxLat: 72, minLon: -170, maxLon: -50 };
 
 const toRadians = degrees => degrees * Math.PI / 180;
 
@@ -138,4 +142,74 @@ export function sizeComparison(people, populations) {
 	return populations
 		.filter(place => place.population < people)
 		.reduce((best, place) => (!best || place.population > best.population ? place : best), null);
+}
+
+function describeTraveler(flight) {
+	return {
+		from: cityLabel(flight.route.from),
+		to: cityLabel(flight.route.to),
+		typeName: flight.typeName,
+		secondsLeft: secondsToDestination(flight),
+	};
+}
+
+export function randomTraveler(flights, random = Math.random) {
+	const candidates = flights.filter(flight => flight.people > 0 && secondsToDestination(flight) !== null);
+	if (!candidates.length) return null;
+	let seat = random() * sumPeople(candidates);
+	for (const flight of candidates) {
+		seat -= flight.people;
+		if (seat < 0) return describeTraveler(flight);
+	}
+	return describeTraveler(candidates.at(-1));
+}
+
+function nearestAirport(data, lat, lon) {
+	let nearest = null;
+	let nearestKm = Infinity;
+	for (const code of Object.keys(data.airports)) {
+		const candidate = airport(data, code);
+		const km = distanceKm(lat, lon, candidate.lat, candidate.lon);
+		if (km < nearestKm) {
+			nearest = candidate;
+			nearestKm = km;
+		}
+	}
+	return nearest;
+}
+
+function codeRows(flights, data, codes) {
+	return flights.filter(flight => codes[flight.squawk]).map(flight => ({
+		callsign: flight.callsign,
+		airline: flight.airline,
+		squawk: flight.squawk,
+		meaning: codes[flight.squawk],
+		from: flight.route && cityLabel(flight.route.from),
+		to: flight.route && cityLabel(flight.route.to),
+		near: cityLabel(nearestAirport(data, flight.lat, flight.lon)),
+	}));
+}
+
+const inUsAndCanada = flight => flight.lat >= US_AND_CANADA.minLat && flight.lat <= US_AND_CANADA.maxLat
+	&& flight.lon >= US_AND_CANADA.minLon && flight.lon <= US_AND_CANADA.maxLon;
+
+export const incidents = (flights, data) => codeRows(flights, data, INCIDENT_CODES);
+
+export const specialFlights = (flights, data) => codeRows(flights.filter(inUsAndCanada), data, SPECIAL_CODES);
+
+export function aboveYou(flights, lat, lon) {
+	return flights
+		.map(flight => ({ flight, km: distanceKm(lat, lon, flight.lat, flight.lon) }))
+		.filter(({ km }) => km <= ABOVE_YOU_RADIUS_KM)
+		.sort((a, b) => a.km - b.km)
+		.map(({ flight, km }) => ({
+			callsign: flight.callsign,
+			airline: flight.airline,
+			from: flight.route && cityLabel(flight.route.from),
+			to: flight.route && cityLabel(flight.route.to),
+			altitudeM: flight.alt,
+			direction: compassPoint(bearingDeg(lat, lon, flight.lat, flight.lon)),
+			km,
+			people: flight.people || null,
+		}));
 }
