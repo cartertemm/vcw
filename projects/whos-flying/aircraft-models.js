@@ -2,9 +2,7 @@ import { gunzipSync } from 'node:zlib';
 
 export const AIRCRAFT_DB_URL = 'https://github.com/wiedehopf/tar1090-db/raw/refs/heads/csv/aircraft.csv.gz';
 const FIELD_SEPARATOR = ';';
-const FIELD = { id: 0, registration: 1, flags: 3, description: 4, owner: 6 };
-const PIA_FLAG = 2;
-const LADD_FLAG = 3;
+const FIELD = { id: 0, registration: 1, description: 4, owner: 6 };
 const ALL_CAPS_WORD = /\b[A-Z]{4,}\b/g;
 const SUFFIX_AFTER_COMMA = /,\s*(INC|LLC|LTD|CORP|CO|LP|LLP|PLC)\b/g;
 export const DOING_BUSINESS_AS = /.*\b(DBA|D\/B\/A)\s+/;
@@ -29,8 +27,8 @@ export function titleCase(name) {
 	});
 }
 
-export function ownerName(owner, registration, flags) {
-	if (!owner || flags?.[PIA_FLAG] === '1' || flags?.[LADD_FLAG] === '1') return null;
+export function ownerName(owner, registration) {
+	if (!owner) return null;
 	const name = owner.replace(DOING_BUSINESS_AS, '').replace(SUFFIX_AFTER_COMMA, ' $1').replace(/\s+/g, ' ').trim();
 	if (STATUS_NOTE.test(name) || N_NUMBER.test(name) || NUMBER_ONLY.test(name)) return null;
 	const registrationTail = (registration ?? '').replace(/^N/, '');
@@ -43,7 +41,7 @@ export function parseAircraftDb(gzipped) {
 	for (const line of gunzipSync(gzipped).toString('utf8').split('\n')) {
 		const fields = line.split(FIELD_SEPARATOR);
 		const description = fields[FIELD.description];
-		const operator = ownerName(fields[FIELD.owner], fields[FIELD.registration], fields[FIELD.flags]);
+		const operator = ownerName(fields[FIELD.owner], fields[FIELD.registration]);
 		if (description || operator) {
 			details.set(fields[FIELD.id].toLowerCase(), { model: description ? formatModel(description) : null, operator });
 		}

@@ -3,8 +3,6 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { addPlaneDetails, formatModel, ownerName, parseAircraftDb } from '../aircraft-models.js';
 
-const NO_FLAGS = '00';
-
 test('formatModel turns all-caps maker names into title case', () => {
 	assert.equal(formatModel('CESSNA 172 Skyhawk'), 'Cessna 172 Skyhawk');
 	assert.equal(formatModel('BOMBARDIER BD-700 Global 7000/7500'), 'Bombardier BD-700 Global 7000/7500');
@@ -12,40 +10,34 @@ test('formatModel turns all-caps maker names into title case', () => {
 });
 
 test('ownerName formats company owners', () => {
-	assert.equal(ownerName('WORLDWIDE AIRCRAFT SERVICES INC', 'N85LJ', NO_FLAGS), 'Worldwide Aircraft Services Inc');
-	assert.equal(ownerName('GV AIR INC', 'N3517G', NO_FLAGS), 'GV Air Inc');
-	assert.equal(ownerName('NETJETS SALES INC', 'N102QS', NO_FLAGS), 'Netjets Sales Inc');
-	assert.equal(ownerName('COOK CHILDRENS HEALTH CARE SYSTEM, INC', 'N917TL', NO_FLAGS), 'Cook Childrens Health Care System Inc');
-	assert.equal(ownerName('COVENTRY AIR LLC', 'N357BD', NO_FLAGS), 'Coventry Air LLC');
-	assert.equal(ownerName('CHARLOTTE-MECKLENBURG HOSPITAL AUTHORITY', 'N265CM', NO_FLAGS), 'Charlotte-Mecklenburg Hospital Authority');
-	assert.equal(ownerName('GENERAL AVIATION MAINTENANCE PTY. LTD.', 'VH1', NO_FLAGS), 'General Aviation Maintenance Pty. Ltd.');
+	assert.equal(ownerName('WORLDWIDE AIRCRAFT SERVICES INC', 'N85LJ'), 'Worldwide Aircraft Services Inc');
+	assert.equal(ownerName('GV AIR INC', 'N3517G'), 'GV Air Inc');
+	assert.equal(ownerName('NETJETS SALES INC', 'N102QS'), 'Netjets Sales Inc');
+	assert.equal(ownerName('COOK CHILDRENS HEALTH CARE SYSTEM, INC', 'N917TL'), 'Cook Childrens Health Care System Inc');
+	assert.equal(ownerName('COVENTRY AIR LLC', 'N357BD'), 'Coventry Air LLC');
+	assert.equal(ownerName('CHARLOTTE-MECKLENBURG HOSPITAL AUTHORITY', 'N265CM'), 'Charlotte-Mecklenburg Hospital Authority');
+	assert.equal(ownerName('GENERAL AVIATION MAINTENANCE PTY. LTD.', 'VH1'), 'General Aviation Maintenance Pty. Ltd.');
 });
 
 test('ownerName shows people and trusts', () => {
-	assert.equal(ownerName('BAUMGARTNER MATTHEW J, BAUMGARTNER LAURIE A', 'N9031J', NO_FLAGS), 'Baumgartner Matthew J, Baumgartner Laurie A');
-	assert.equal(ownerName('SMITH JOHN', 'N1', NO_FLAGS), 'Smith John');
-	assert.equal(ownerName('SMITH FAMILY TRUST', 'N1', NO_FLAGS), 'Smith Family Trust');
+	assert.equal(ownerName('BAUMGARTNER MATTHEW J, BAUMGARTNER LAURIE A', 'N9031J'), 'Baumgartner Matthew J, Baumgartner Laurie A');
+	assert.equal(ownerName('SMITH JOHN', 'N1'), 'Smith John');
+	assert.equal(ownerName('SMITH FAMILY TRUST', 'N1'), 'Smith Family Trust');
 });
 
 test('ownerName shows the business a person does business as', () => {
-	assert.equal(ownerName('SMITH JOHN DBA SMITH AVIATION', 'N1', NO_FLAGS), 'Smith Aviation');
+	assert.equal(ownerName('SMITH JOHN DBA SMITH AVIATION', 'N1'), 'Smith Aviation');
 });
 
 test('ownerName drops shell companies and status notes', () => {
-	assert.equal(ownerName('N365AV LLC', 'N365AV', NO_FLAGS), null);
-	assert.equal(ownerName('365AV LLC', 'N365AV', NO_FLAGS), null);
-	assert.equal(ownerName('SALE REPORTED', 'N2069Y', NO_FLAGS), null);
-	assert.equal(ownerName('CANCELLED/NOT ASSIGNED', 'N1', NO_FLAGS), null);
-	assert.equal(ownerName('Miscode - VARIOUS', '', NO_FLAGS), null);
-	assert.equal(ownerName('', 'N1', NO_FLAGS), null);
-	assert.equal(ownerName('N390SF LLC', 'N123AB', NO_FLAGS), null);
-	assert.equal(ownerName('1521 LLC', 'N123AB', NO_FLAGS), null);
-});
-
-test('ownerName respects owner privacy programs', () => {
-	assert.equal(ownerName('ACME AVIATION LLC', 'N1', '0010'), null);
-	assert.equal(ownerName('ACME AVIATION LLC', 'N1', '0001'), null);
-	assert.equal(ownerName('SMITH JOHN', 'N1', '0001'), null);
+	assert.equal(ownerName('N365AV LLC', 'N365AV'), null);
+	assert.equal(ownerName('365AV LLC', 'N365AV'), null);
+	assert.equal(ownerName('SALE REPORTED', 'N2069Y'), null);
+	assert.equal(ownerName('CANCELLED/NOT ASSIGNED', 'N1'), null);
+	assert.equal(ownerName('Miscode - VARIOUS', ''), null);
+	assert.equal(ownerName('', 'N1'), null);
+	assert.equal(ownerName('N390SF LLC', 'N123AB'), null);
+	assert.equal(ownerName('1521 LLC', 'N123AB'), null);
 });
 
 test('parseAircraftDb maps lowercase icao24 to model and owner', () => {
