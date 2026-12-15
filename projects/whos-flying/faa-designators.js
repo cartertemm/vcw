@@ -1,10 +1,9 @@
-import { titleCase } from './aircraft-models.js';
+import { DOING_BUSINESS_AS, titleCase } from './aircraft-models.js';
 
 export const FAA_DESIGNATORS_URL = 'https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html';
 const ROW = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
 const CELL = /<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g;
 const DESIGNATOR = /^[A-Z]{3}$/;
-const DOING_BUSINESS_AS = /.*\b(DBA|D\/B\/A)\s+/;
 const PLACE_IN_PARENTHESES = /\s*\([^)]*\)/g;
 const LEGAL_SUFFIX = /,?\s+(INC|LLC|L\.L\.C|LTD|LIMITED|CORP|CORPORATION|CO|COMPANY|PLC|LP|GMBH|AG|S\.?A)\.?$/;
 
