@@ -7,12 +7,14 @@ const CITY = "las vegas";
 const FIELD_SEPARATOR = ";";
 
 function splitRows(text) {
-	return text.replace(/^﻿/, "").split(/\r?\n/).filter(Boolean).map(line => line.split(FIELD_SEPARATOR));
+	return text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean).map(line => line.split(FIELD_SEPARATOR));
 }
 
-function tableObjects(text) {
+function tableObjects(text, log) {
 	const [header, ...rows] = splitRows(text);
-	return rows.map(row => Object.fromEntries(header.map((key, index) => [key, row[index] ?? ""])));
+	const valid = rows.filter(row => row.length === header.length);
+	if (valid.length < rows.length) log(`skipped ${rows.length - valid.length} rows with the wrong column count`);
+	return valid.map(row => Object.fromEntries(header.map((key, index) => [key, row[index]])));
 }
 
 function violationDescriptions(text) {
@@ -21,10 +23,11 @@ function violationDescriptions(text) {
 	return descriptions;
 }
 
-export function parseLasVegas({ establishments, inspections, violations }) {
-	const places = new Map(tableObjects(establishments).filter(row => row.city_name.toLowerCase() === CITY).map(row => [row.permit_number, row]));
+export function parseLasVegas({ establishments, inspections, violations }, log = () => {}) {
+	const places = new Map(tableObjects(establishments, log).filter(row => row.city_name.toLowerCase() === CITY).map(row => [row.permit_number, row]));
 	const descriptions = violationDescriptions(violations);
-	return tableObjects(inspections)
+	let unknownViolations = 0;
+	const records = tableObjects(inspections, log)
 		.filter(row => places.has(row.permit_number))
 		.map(row => ({
 			id: row.serial_number,
@@ -33,9 +36,15 @@ export function parseLasVegas({ establishments, inspections, violations }) {
 			date: row.inspection_date,
 			score: row.inspection_demerits,
 			result: row.inspection_grade || row.inspection_result.replaceAll('"', ""),
-			violations: row.violations.split(",").filter(Boolean).map(id => ({ text: descriptions.get(id) ?? `Violation ${id}`, severity: null })),
+			violations: row.violations.split(",").filter(Boolean).flatMap(id => {
+				if (descriptions.has(id)) return [{ text: descriptions.get(id), severity: null }];
+				unknownViolations++;
+				return [];
+			}),
 			notes: ""
 		}));
+	if (unknownViolations) log(`skipped ${unknownViolations} violation ids with no description`);
+	return records;
 }
 
 function entryNamed(entries, name) {
@@ -52,7 +61,7 @@ export async function fetchCity(slug, { http, write, log }) {
 		establishments: await read("restaurant_establishments.csv"),
 		inspections: await read("restaurant_inspections.csv"),
 		violations: await read("restaurant_violations.csv")
-	});
+	}, log);
 	for (const fields of records) write(fields);
 	log(`read ${records.length} inspections`);
 }

@@ -33,3 +33,11 @@ test("joins establishment and maps violation ids", () => {
 test("an inspection with no violation ids has none", () => {
 	assert.deepEqual(records[2].violations, []);
 });
+
+test("skips rows with the wrong column count and unknown violation ids, and logs both", () => {
+	const messages = [];
+	const inspections = `${read("restaurant_inspections")}1;PR0009085;too;few\n999;PR0009085;FA0005736;;2026-11-06 00:00:00;;L;916;5;A;A;;A Grade;92116,1;;\n`;
+	const parsed = parseLasVegas({ establishments: read("restaurant_establishments"), inspections, violations: read("restaurant_violations") }, message => messages.push(message));
+	assert.deepEqual(messages, ["skipped 1 rows with the wrong column count", "skipped 1 violation ids with no description"]);
+	assert.deepEqual(parsed.at(-1).violations, [{ text: "Food wholesome; not spoiled, contaminated, or adulterated.", severity: null }]);
+});

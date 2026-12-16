@@ -6,7 +6,7 @@ import { parseSanFrancisco } from "../../sources/san-francisco.js";
 const rows = JSON.parse(readFileSync(new URL("../fixtures/san-francisco/rows.json", import.meta.url), "utf8"));
 
 test("splits violation codes and keeps their descriptions", () => {
-	assert.deepEqual(parseSanFrancisco(rows[1]), {
+	assert.deepEqual(parseSanFrancisco([rows[1]])[0], {
 		id: "FYF120446-2026-11-02",
 		restaurant: "HARAZ COFFEE HOUSE",
 		address: "1452   FRANKLIN ST",
@@ -26,12 +26,20 @@ test("splits violation codes and keeps their descriptions", () => {
 });
 
 test("does not split on commas inside a code or a description", () => {
-	const violations = parseSanFrancisco(rows[0]).violations;
+	const violations = parseSanFrancisco([rows[0]])[0].violations;
 	assert.equal(violations.length, 6);
 	assert.match(violations[0].text, /^114115 \(b,c\) - Maintain nonfood contact surfaces clean\./);
 	assert.match(violations[5].text, /^114000 - Label all potentially hazardous foods .* Discard potentially hazardous foods, under Time as a Public Health Control, when 4 hours have elapsed\./);
 });
 
 test("an inspection with no codes has no violations", () => {
-	assert.deepEqual(parseSanFrancisco(rows[2]).violations, []);
+	assert.deepEqual(parseSanFrancisco([rows[2]])[0].violations, []);
+});
+
+test("merges rows that share an id into one inspection", () => {
+	const second = { ...rows[1], violation_codes: "114099.6 - Wash fruits and vegetables." };
+	const merged = parseSanFrancisco([rows[1], second]);
+	assert.equal(merged.length, 1);
+	assert.equal(merged[0].violations.length, 7);
+	assert.equal(merged[0].violations[6].text, "114099.6 - Wash fruits and vegetables.");
 });

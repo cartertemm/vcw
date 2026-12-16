@@ -30,3 +30,9 @@ test("joins violations on serial number", () => {
 test("an inspection with no violation rows has none", () => {
 	assert.deepEqual(records[3].violations, []);
 });
+
+test("ignores violation rows that are not out of compliance", () => {
+	const violations = `${read("violations.csv")}DA5677307,AREA OF CONCERN,F050,# 51. PERMIT SUSPENSION,0.00\n`;
+	const parsed = parseLosAngeles({ inspections: read("inspections.csv"), violations });
+	assert.deepEqual(parsed[3].violations, []);
+});
