@@ -1,3 +1,4 @@
+import { htmlText } from "../fetch/html.js";
 import { xlsxRows, pdfToText } from "../fetch/tools.js";
 
 export const cities = [{ slug: "san-antonio", name: "San Antonio", state: "TX", hasNotes: true }];
@@ -5,6 +6,15 @@ export const cities = [{ slug: "san-antonio", name: "San Antonio", state: "TX", 
 const SITE = "https://www.sa.gov";
 const INDEX_URL = `${SITE}/Directory/Departments/SAMHD/Reports-Statistics/Food-Establishment-Inspections`;
 const GUID_PATTERN = /InspRpt\/(?:%7B|\{)([0-9A-F-]+)(?:%7D|\})/i;
+const HTML_REPORT_PATTERN = /\/RestaurantReports\/\d+\/(\d+)\.html$/i;
+const PDF_REPORT_URL = "https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/";
+const COLUMNS = {
+	restaurant: /^establishment name$/i,
+	address: /^establishment address$/i,
+	date: /^inspection date$/i,
+	score: /^total score$/i,
+	link: /^link$/i
+};
 const EXCEL_EPOCH_DAYS = 25569;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LEFT_COLUMN_WIDTH = 15;
@@ -63,7 +73,7 @@ const ITEM_NAMES = [
 ];
 
 const BOILERPLATE = [
-	/AN INSPECTION OF YOUR ESTABLISHMENT HAS BEEN MADE, YOUR ATTENTION IS DIRECTED TO THE CONDITIONS OBSERVED AND/g,
+	/AN INSPECTION OF YOUR ESTABLISHMENT HAS BEEN MADE[,.] YOUR ATTENTION IS DIRECTED TO THE CONDITIONS OBSERVED AND/g,
 	/NOTED BELOW\./g,
 	/Remarks:/g,
 	/Report printed for signature\. Sign printed copy\./g,
@@ -97,19 +107,27 @@ export function parseIndex(html) {
 	return weeks;
 }
 
+function reportOf(link) {
+	const guid = link?.match(GUID_PATTERN)?.[1];
+	if (guid) return { id: guid, reportUrl: `${PDF_REPORT_URL}%7B${guid}%7D` };
+	const number = link?.match(HTML_REPORT_PATTERN)?.[1];
+	return number ? { id: number, reportUrl: link } : null;
+}
+
 export function parseWeek(rows) {
-	const header = rows.findIndex(row => /^establishment name/i.test(row.cells[0]));
+	const header = rows.findIndex(row => row.cells.some(cell => COLUMNS.restaurant.test(cell.trim())));
 	if (header < 0) return [];
+	const column = Object.fromEntries(Object.entries(COLUMNS).map(([name, pattern]) => [name, rows[header].cells.findIndex(cell => pattern.test(cell.trim()))]));
 	const inspections = [];
 	for (const row of rows.slice(header + 1)) {
-		const guid = row.links[5]?.match(GUID_PATTERN)?.[1];
-		if (!guid || !row.cells[0]) continue;
+		const report = reportOf(row.links[column.link]);
+		if (!report || !row.cells[column.restaurant]) continue;
 		inspections.push({
-			guid,
-			restaurant: row.cells[0],
-			address: row.cells[1],
-			date: excelDate(row.cells[2]),
-			score: row.cells[4]
+			...report,
+			restaurant: row.cells[column.restaurant],
+			address: row.cells[column.address],
+			date: excelDate(row.cells[column.date]),
+			score: row.cells[column.score]
 		});
 	}
 	return inspections;
@@ -134,10 +152,40 @@ export function parseSanAntonioReport(text) {
 		if (item && Number(item) >= 1 && Number(item) <= ITEM_NAMES.length) items.add(Number(item));
 		words.push(line.slice(LEFT_COLUMN_WIDTH));
 	}
-	let notes = words.join(" ");
+	return { violations: violationsOf(items), notes: cleanNotes(words.join(" ")) };
+}
+
+function cleanNotes(text) {
+	let notes = text;
 	for (const pattern of BOILERPLATE) notes = notes.replace(pattern, " ");
-	const violations = [...items].sort((a, b) => a - b).map(item => ({ text: ITEM_NAMES[item - 1], severity: severityOf(item) }));
-	return { violations, notes: notes.replace(/\s+/g, " ").trim() };
+	return notes.replace(/\s+/g, " ").trim();
+}
+
+function violationsOf(items) {
+	return [...items].sort((a, b) => a - b).map(item => ({ text: ITEM_NAMES[item - 1], severity: severityOf(item) }));
+}
+
+export function parseSanAntonioHtmlReport(html) {
+	const start = html.indexOf("OBSERVATIONS AND CORRECTIVE ACTIONS");
+	if (start < 0) return { violations: [], notes: "" };
+	const table = html.slice(start, html.indexOf("</table>", start));
+	const items = new Set();
+	const remarks = [];
+	for (const [, itemCell, remarkCell] of table.matchAll(/<tr>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/gi)) {
+		const item = Number(htmlText(itemCell));
+		if (item >= 1 && item <= ITEM_NAMES.length) items.add(item);
+		remarks.push(htmlText(remarkCell));
+	}
+	return { violations: violationsOf(items), notes: cleanNotes(remarks.join(" ")) };
+}
+
+async function readReport(inspection, http) {
+	if (inspection.reportUrl.endsWith(".html")) {
+		const report = await http.request(inspection.reportUrl);
+		return report.ok ? { report, parsed: parseSanAntonioHtmlReport(report.text()) } : { report };
+	}
+	const report = await http.request(inspection.reportUrl, { cache: false });
+	return report.ok ? { report, parsed: parseSanAntonioReport(await pdfToText(report.body)) } : { report };
 }
 
 export async function fetchCity(slug, { since, http, write, has, log }) {
@@ -148,15 +196,15 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	for (const week of weeks) {
 		const file = await http.request(week.url);
 		for (const inspection of parseWeek(await xlsxRows(file.body))) {
-			if (inspection.date < since || has(inspection.guid)) continue;
-			const report = await http.request(`https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/%7B${inspection.guid}%7D`, { cache: false });
-			if (!report.ok) {
-				log(`skipped ${inspection.guid}: status ${report.status}`);
+			if (inspection.date < since || has(inspection.id)) continue;
+			const { report, parsed } = await readReport(inspection, http);
+			if (!parsed) {
+				log(`skipped ${inspection.id}: status ${report.status}`);
 				continue;
 			}
-			const { violations, notes } = parseSanAntonioReport(await pdfToText(report.body));
-			if (!violations.length && notes && Number(inspection.score) < 100) log(`no item numbers found for ${inspection.guid}`);
-			write({ id: inspection.guid, restaurant: inspection.restaurant, address: inspection.address, date: inspection.date, score: inspection.score, result: null, violations, notes });
+			const { violations, notes } = parsed;
+			if (!violations.length && notes && Number(inspection.score) < 100) log(`no item numbers found for ${inspection.id}`);
+			write({ id: inspection.id, restaurant: inspection.restaurant, address: inspection.address, date: inspection.date, score: inspection.score, result: null, violations, notes });
 			if (++count % 100 === 0) log(`${count} reports`);
 		}
 	}

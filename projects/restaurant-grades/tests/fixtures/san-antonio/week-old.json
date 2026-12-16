@@ -1,0 +1,82 @@
+[
+	{
+		"cells": [
+			"ESTABLISHMENT NAME",
+			"ESTABLISHMENT ADDRESS",
+			"INSPECTION DATE",
+			"SECTOR",
+			"DISTRICT",
+			"TOTAL SCORE",
+			"LINK"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			""
+		]
+	},
+	{
+		"cells": [
+			"1ST COURSE",
+			"22015 IH 10 W San Antonio, TX 78257",
+			"46335",
+			"7",
+			"A",
+			"100",
+			"Link"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/RestaurantReports/2026/4324439.html"
+		]
+	},
+	{
+		"cells": [
+			"AUNTIE ANNES PRETZELS",
+			"6301 LOOP 410 NW San Antonio, TX 782383801",
+			"46335",
+			"3",
+			"A",
+			"98",
+			"Link"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/RestaurantReports/2026/4324441.html"
+		]
+	},
+	{
+		"cells": [
+			"BREVITY COFFEE CO.",
+			"2342 MILITARY HW NW San Antonio, TX 78231",
+			"46335",
+			"13",
+			"B",
+			"90",
+			"Link"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/RestaurantReports/2026/4324427.html"
+		]
+	}
+]
