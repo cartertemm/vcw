@@ -1,0 +1,230 @@
+{
+	"result": [
+		{
+			"business_id": "211898629516",
+			"name": "ST VINCENT DE PAUL",
+			"business_type": "Restaurant Food Facility",
+			"address": "1501 IMPERIAL AVE, SAN DIEGO, CA 92101-7600",
+			"city": "SAN DIEGO",
+			"zip": "92101-7600",
+			"phone": "555-555-0100",
+			"status": "Permit Renewed",
+			"lat": "32.7059552",
+			"long": "-117.149893",
+			"opened_date": "2002-05-05",
+			"distance": "2.93 miles",
+			"inspections": [
+				{
+					"custom_id": "DEH2002-FFPP-303126",
+					"business_id": "211898629516",
+					"inspection_id": "8093831",
+					"description": "",
+					"type": "Re-inspection",
+					"score": "0",
+					"grade": "",
+					"completed_date": "2026-12-03",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/reinspection.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": []
+				},
+				{
+					"custom_id": "DEH2002-FFPP-303126",
+					"business_id": "211898629516",
+					"inspection_id": "8089237",
+					"description": "",
+					"type": "Routine",
+					"score": "98",
+					"grade": "A",
+					"completed_date": "2026-12-03",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/routine.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": [
+						{
+							"violation": "Holding Temperatures",
+							"major_violation": "N",
+							"status": "Out of Compliance - Minor",
+							"violation_text": "Holding Temperatures",
+							"correction_type_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/minor07.html",
+							"violation_accela": "7. Proper hot & cold holding temperatures",
+							"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/minor07.html"
+						}
+					]
+				},
+				{
+					"custom_id": "DEH2002-FFPP-303126",
+					"business_id": "211898629516",
+					"inspection_id": "8089235",
+					"description": "",
+					"type": "Routine",
+					"score": "100",
+					"grade": "A",
+					"completed_date": "2026-12-03",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/routine.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": []
+				}
+			]
+		},
+		{
+			"business_id": "211912906651",
+			"name": "ALBERT EINSTEIN ACADEMY CHARTER ELEMENTARY",
+			"business_type": "School Food Auxiliary Facility",
+			"address": "3035 ASH ST, SAN DIEGO, CA 92101",
+			"city": "SAN DIEGO",
+			"zip": "92101",
+			"phone": "555-555-0100",
+			"status": "Permit Renewed",
+			"lat": "32.7195988",
+			"long": "-117.1303087",
+			"opened_date": "2017-07-18",
+			"distance": "2.22 miles",
+			"inspections": [
+				{
+					"custom_id": "DEH2017-FFPP-008455",
+					"business_id": "211912906651",
+					"inspection_id": "7971395",
+					"description": "",
+					"type": "Routine",
+					"score": "100",
+					"grade": "A",
+					"completed_date": "2026-10-13",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/routine.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": []
+				},
+				{
+					"custom_id": "DEH2017-FFPP-008455",
+					"business_id": "211912906651",
+					"inspection_id": "8097494",
+					"description": "",
+					"type": "Re-inspection",
+					"score": "0",
+					"grade": "",
+					"completed_date": "2026-09-03",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/reinspection.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": []
+				},
+				{
+					"custom_id": "DEH2017-FFPP-008455",
+					"business_id": "211912906651",
+					"inspection_id": "8089047",
+					"description": "",
+					"type": "Re-inspection",
+					"score": "0",
+					"grade": "",
+					"completed_date": "2026-09-01",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/reinspection.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": [
+						{
+							"violation": "Permit",
+							"major_violation": "N",
+							"status": "Yes",
+							"violation_text": "Permit",
+							"correction_type_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/nopermit.html",
+							"violation_accela": "No Valid Permit",
+							"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/nopermit.html"
+						}
+					]
+				}
+			]
+		},
+		{
+			"business_id": "211898629516",
+			"name": "ST VINCENT DE PAUL",
+			"business_type": "Restaurant Food Facility",
+			"address": "1501 IMPERIAL AVE, SAN DIEGO, CA 92101-7600",
+			"city": "SAN DIEGO",
+			"zip": "92101-7600",
+			"phone": "555-555-0100",
+			"status": "Permit Renewed",
+			"lat": "32.7059552",
+			"long": "-117.149893",
+			"opened_date": "2002-05-05",
+			"distance": "2.93 miles",
+			"inspections": [
+				{
+					"custom_id": "DEH2002-FFPP-303126",
+					"business_id": "211898629516",
+					"inspection_id": "8007024",
+					"description": "",
+					"type": "Routine",
+					"score": "94",
+					"grade": "A",
+					"completed_date": "2026-08-20",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/routine.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": [
+						{
+							"violation": "Holding Temperatures",
+							"major_violation": "N",
+							"status": "Out of Compliance - Minor",
+							"violation_text": "Holding Temperatures",
+							"correction_type_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/minor07.html",
+							"violation_accela": "7. Proper hot & cold holding temperatures",
+							"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/minor07.html"
+						},
+						{
+							"violation": "Proper Cooling",
+							"major_violation": "Y",
+							"status": "Out of Compliance - Major",
+							"violation_text": "Proper Cooling",
+							"correction_type_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/major09.html",
+							"violation_accela": "9. Proper cooling methods",
+							"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/major09.html"
+						}
+					]
+				}
+			]
+		},
+		{
+			"business_id": "211912906651",
+			"name": "ALBERT EINSTEIN ACADEMY CHARTER ELEMENTARY",
+			"business_type": "School Food Auxiliary Facility",
+			"address": "3035 ASH ST, SAN DIEGO, CA 92101",
+			"city": "SAN DIEGO",
+			"zip": "92101",
+			"phone": "555-555-0100",
+			"status": "Permit Renewed",
+			"lat": "32.7195988",
+			"long": "-117.1303087",
+			"opened_date": "2017-07-18",
+			"distance": "2.22 miles",
+			"inspections": [
+				{
+					"custom_id": "DEH2017-FFPP-008455",
+					"business_id": "211912906651",
+					"inspection_id": "8089047",
+					"description": "",
+					"type": "Re-inspection",
+					"score": "0",
+					"grade": "",
+					"completed_date": "2026-09-01",
+					"status": "Complete",
+					"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_type/reinspection.html",
+					"status_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/insp_result/complete.html",
+					"violations": [
+						{
+							"violation": "Permit",
+							"major_violation": "N",
+							"status": "Yes",
+							"violation_text": "Permit",
+							"correction_type_link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/nopermit.html",
+							"violation_accela": "No Valid Permit",
+							"link": "http://www.sandiegocounty.gov/deh/fhd/ffis/violations/nopermit.html"
+						}
+					]
+				}
+			]
+		}
+	],
+	"total_count": 4
+}
