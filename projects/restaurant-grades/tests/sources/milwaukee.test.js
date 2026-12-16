@@ -39,3 +39,9 @@ test("parses an inspection with a corrected violation", () => {
 	assert.equal(parsed.result, null);
 	assert.match(parsed.notes, /ice machine/);
 });
+
+test("keeps every Observation of a violation", () => {
+	const second = '<div><span class="label label-primary">Observation:</span>&nbsp;&nbsp;<span id="second">The ice scoop is stored on top of the machine.</span></div>';
+	const html = read("inspection-violation.html").replace('<div style="padding-top:15px;">', `${second}<div style="padding-top:15px;">`);
+	assert.equal(parseInspectionPage(html).notes, "Behind the top door of the ice machine located in the basement, the interior of the ice machine is visibly soiled. The ice scoop is stored on top of the machine.");
+});

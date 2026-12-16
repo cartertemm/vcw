@@ -52,11 +52,11 @@ export function parseFacilityPage(html) {
 function parseViolationBlock(block) {
 	const description = block.match(/violationDescriptionCF1"[^>]*>([\s\S]*?)<\/span>/);
 	const severity = block.match(/btn btn-xs btn-\w+">([\s\S]*?)<\/a>/);
-	const observation = block.match(/>Observation(?:&nbsp;|\s)*(?:\([^)]*\))?:<\/span>(?:&nbsp;|\s)*<span[^>]*>([\s\S]*?)<\/span>/);
+	const observations = [...block.matchAll(/>Observation(?:&nbsp;|\s)*(?:\([^)]*\))?:<\/span>(?:&nbsp;|\s)*<span[^>]*>([\s\S]*?)<\/span>/g)];
 	return {
 		text: description ? sentenceCase(decode(description[1])) : "",
 		severity: severity ? decode(severity[1]).toLowerCase() : null,
-		observation: observation ? decode(observation[1]) : ""
+		observation: observations.map(match => decode(match[1])).filter(Boolean).join(" ")
 	};
 }
 
