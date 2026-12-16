@@ -1,3 +1,5 @@
+import { toIsoDate } from "../fetch/record.js";
+
 const HOST = "https://envapp.maricopa.gov";
 const FOOD_PERMIT_PREFIX = "Food Establishment";
 
@@ -53,11 +55,6 @@ export function parsePermitPage(html) {
 	return inspections;
 }
 
-function toIso(usDate) {
-	const [month, day, year] = usDate.split("/");
-	return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-}
-
 function labelValue(html, label) {
 	const match = html.match(new RegExp(`<span class="fw-bold">${label}</span><br />([\\s\\S]*?)</div>`));
 	return match ? plainText(match[1]) : "";
@@ -91,7 +88,7 @@ export function parseInspectionPage(html, permit) {
 		id: permit.inspectionId,
 		restaurant: labelValue(html, "Business Name") || permit.businessName,
 		address: labelValue(html, "Business Address") || permit.address,
-		date: toIso(labelValue(html, "Inspection Date")),
+		date: toIsoDate(labelValue(html, "Inspection Date")) ?? toIsoDate(permit.date),
 		score: null,
 		result: /^[A-D]$/.test(grade) ? grade : null,
 		violations: violations.map(({ text, severity }) => ({ text, severity })),
@@ -117,10 +114,10 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 		for (const permit of permits) {
 			seenPermits.add(permit.permitId);
 			const page = await http.request(`${HOST}/Permit/PermitResults/${permit.permitId}`);
-			const wanted = parsePermitPage(page.text()).filter(inspection => toIso(inspection.date) >= since && !has(inspection.inspectionId));
-			for (const { inspectionId } of wanted) {
+			const wanted = parsePermitPage(page.text()).filter(inspection => toIsoDate(inspection.date) >= since && !has(inspection.inspectionId));
+			for (const { inspectionId, date } of wanted) {
 				const inspection = await http.request(`${HOST}/Inspection/${permit.permitId}/${inspectionId}`);
-				write(parseInspectionPage(inspection.text(), { ...permit, inspectionId }));
+				write(parseInspectionPage(inspection.text(), { ...permit, inspectionId, date }));
 			}
 		}
 	}

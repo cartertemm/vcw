@@ -59,3 +59,8 @@ test("parseInspectionPage handles a clean inspection", () => {
 	assert.deepEqual(clean.violations, []);
 	assert.equal(clean.notes, "No violations noted at time of inspection.");
 });
+
+test("parseInspectionPage falls back to the permit page date when the label is missing", () => {
+	const html = fixture("inspection-clean.html").replace('<span class="fw-bold">Inspection Date</span>', '<span class="fw-bold">Date</span>');
+	assert.equal(parseInspectionPage(html, { ...permit, date: "7/2/2026" }).date, "2026-07-02");
+});
