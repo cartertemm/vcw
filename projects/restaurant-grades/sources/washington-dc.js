@@ -9,6 +9,8 @@ const ALPHAS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const SEVERITIES = { P: "priority", Pf: "priority foundation" };
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const FOOD_TYPES = new Set(["restaurant total", "delicatessen", "caterer", "food service", "food establishment", "bakery", "mobile vending", "mobile-food prep", "bar"]);
+const CORRECT_WITHIN = /\s*\(\s*CORRECT [^)]*DAYS\s*\)/gi;
 const IGNORED_COMMENT = /If you have any questions.*?inquiry details\./gi;
 const CITATION = /\b25-A DCMR [\w.()-]+/g;
 
@@ -16,7 +18,7 @@ function decode(text) {
 	return text
 		.replace(/&#(\d+);/g, (match, code) => String.fromCharCode(Number(code)))
 		.replace(/&(\w+);/g, (match, name) => ENTITIES[name] ?? match)
-		.replace(/�/g, "'");
+		.replace(/\uFFFD/g, "'");
 }
 
 function plainText(html) {
@@ -35,6 +37,8 @@ export function parseListPage(html) {
 	for (const block of html.split("<h3>").slice(1)) {
 		const restaurant = plainText(block.match(/permitID=\d+[^>]*>([^<]*)</)?.[1] ?? "");
 		const address = plainText(block.match(/<\/h3>([^<]*)</)?.[1] ?? "");
+		const type = plainText(block.match(/Type:([^<]*)/)?.[1] ?? "").toLowerCase();
+		if (!FOOD_TYPES.has(type)) continue;
 		for (const link of block.matchAll(/inspectionID=(\d+)[^>]*>([^<]*)</g)) {
 			const date = listDate(link[2]);
 			if (restaurant && date) inspections.push({ inspectionId: link[1], date, restaurant, address });
@@ -49,8 +53,8 @@ export function parseReport(html) {
 	const rows = html.matchAll(/<td class="b" valign="top" style="height:18px[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>[\s\S]*?<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/g);
 	for (const row of rows) {
 		const observation = plainText(row[1]).replace(/^\d+\.\s*-\s*/, "");
-		const text = observation.replace(/\s*\(Corrected On Site\)$/i, "");
-		const code = plainText(row[2]).match(/\s(Pf?)$/)?.[1];
+		const text = observation.replace(/\s*\(Corrected On Site\)$/i, "").replace(CORRECT_WITHIN, "");
+		const code = plainText(row[2]).match(/(?:^|\s)(Pf?)$/)?.[1];
 		violations.push({ text, severity: SEVERITIES[code] ?? "core" });
 		notes.push(observation);
 	}

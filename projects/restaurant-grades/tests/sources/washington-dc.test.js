@@ -16,6 +16,7 @@ test("parseListPage reads every inspection under each permit", () => {
 	});
 	assert.equal(inspections[4].restaurant, 'Z BURGER (SIGN SAYS "PIZZA")');
 	assert.equal(inspections[16].date, "2023-12-27");
+	assert.ok(!inspections.some(inspection => inspection.inspectionId === "999001"));
 });
 
 test("parseReport reads violations, severity and notes", () => {
@@ -33,6 +34,7 @@ test("parseReport marks priority and core violations", () => {
 	const report = parseReport(fixture("report-1169674.html"));
 	assert.deepEqual(report.violations.map(violation => violation.severity), ["priority", "core"]);
 	assert.ok(report.notes.includes("no thermometer"));
+	assert.equal(report.violations[1].text, "There is no thermometer provided inside or outside of refrigerator salad reach in.");
 	assert.ok(!report.notes.includes("DCMR"));
 	assert.ok(!report.notes.includes("inquiry details"));
 });
