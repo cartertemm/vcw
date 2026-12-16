@@ -73,6 +73,14 @@ test("leaves out paragraphs that cite no rule", () => {
 	});
 });
 
+test("removes email addresses from notes and violations", () => {
+	const text = "OBSERVATIONS AND CORRECTIVE ACTIONS\n   The person-in-charge shall keep records for staff@baltimorecity.gov [10.15.03.22]. OBSERVED NO PEST CONTROL RECORD. SEND TO INSPECTOR.A@EXAMPLE.GOV WITHIN 7 DAYS. Corrected On Site: []\n";
+	assert.deepEqual(parseBaltimoreReport(text), {
+		violations: [{ text: "The person-in-charge shall keep records for", severity: null }],
+		notes: "OBSERVED NO PEST CONTROL RECORD. SEND TO WITHIN 7 DAYS."
+	});
+});
+
 test("a report with no observations has no violations or notes", () => {
 	assert.deepEqual(parseBaltimoreReport("BALTIMORE CITY HEALTH DEPARTMENT\nFood Service Facility Inspection Report\n"), { violations: [], notes: "" });
 });

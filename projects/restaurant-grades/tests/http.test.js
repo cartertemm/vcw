@@ -133,6 +133,17 @@ test("response url is the final URL", async () => {
 	assert.equal((await http.request("https://example.test/a")).url, "https://example.test/a");
 });
 
+test("follow false returns the redirect as is and never caches it", async () => {
+	const { http, calls } = await setup({ "/a": [302, "moved", { location: "/b", "set-cookie": "s=1; path=/" }], "/b": [200, "ok"] });
+	const response = await http.request("https://example.test/a", { follow: false });
+	assert.equal(response.status, 302);
+	assert.equal(response.headers.get("location"), "/b");
+	assert.deepEqual(response.headers.getSetCookie(), ["s=1; path=/"]);
+	assert.equal(response.body.length, 0);
+	await http.request("https://example.test/a", { follow: false });
+	assert.deepEqual(calls.map(call => new URL(call.url).pathname), ["/robots.txt", "/a", "/a"]);
+});
+
 test("more than 5 redirects throws", async () => {
 	const { http } = await setup({ "/a": [[302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }]] });
 	await assert.rejects(http.request("https://example.test/a"), /redirect/i);

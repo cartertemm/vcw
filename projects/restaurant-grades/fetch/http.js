@@ -131,7 +131,7 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 		if (!isAllowed(await rulesFor(url), url.pathname + url.search)) throw new BlockedError(`robots.txt disallows ${url}`);
 	}
 
-	async function request(input, { method = "GET", headers = {}, body, cache = true } = {}) {
+	async function request(input, { method = "GET", headers = {}, body, cache = true, follow = true } = {}) {
 		const url = new URL(input);
 		const key = createHash("sha1").update(`${method} ${url} ${body ?? ""}`).digest("hex");
 		const cachePath = join(cacheDir, url.host, key);
@@ -140,8 +140,12 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 			if (hit) return makeResponse(200, new Headers(), hit, url.href);
 		}
 		await assertAllowed(url);
-		const { response, url: finalUrl } = await sendFollowing(url, { method, headers, body }, assertAllowed);
+		const { response, url: finalUrl } = follow ? await sendFollowing(url, { method, headers, body }, assertAllowed) : { response: await send(url, { method, headers, body }), url };
 		if (STOP_STATUSES.has(response.status)) throw new BlockedError(`${response.status} from ${finalUrl}`);
+		if (!follow && REDIRECT_STATUSES.has(response.status)) {
+			await response.body?.cancel();
+			return makeResponse(response.status, response.headers, Buffer.alloc(0), finalUrl.href);
+		}
 		const data = Buffer.from(await response.arrayBuffer());
 		if (cache && response.ok) {
 			await mkdir(dirname(cachePath), { recursive: true });

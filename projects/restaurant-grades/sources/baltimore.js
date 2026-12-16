@@ -1,4 +1,3 @@
-import { randomInt } from "node:crypto";
 import { cleanText, toIsoDate } from "../fetch/record.js";
 import { pdfToText } from "../fetch/tools.js";
 
@@ -9,8 +8,8 @@ const DISTRICT_COUNT = 14;
 const RESULTS_GRID = "ctl00$MainContent$GridViewPortal";
 const DETAIL_GRID = "ctl00$MainContent$GridViewReport";
 const DISTRICT_FIELD = "ctl00$FeaturedContent$ListDistrict";
-const SESSION_ID_CHARS = "abcdefghijklmnopqrstuvwxyz012345";
-const SESSION_ID_LENGTH = 24;
+const MAX_REDIRECTS = 5;
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 const OBSERVATIONS_HEADER = "OBSERVATIONS AND CORRECTIVE ACTIONS";
 const SKIPPED_BLOCKS = [
 	{ start: /Person-in-charge\s+Inspector \(Print\)/, end: /Establishment Copy/ },
@@ -92,31 +91,36 @@ function capitalRuns(text) {
 }
 
 export function parseBaltimoreReport(text) {
-	const section = observationText(text);
+	const section = observationText(text).replace(EMAIL, "");
 	const violations = section.split(CORRECTED_ON_SITE).slice(0, -1).filter(part => CITATION.test(part)).map(part => ({ text: cleanText(part.split("[")[0]), severity: null }));
 	return { violations, notes: capitalRuns(section).join(" ").replace(/\s+([.,])/g, "$1") };
 }
 
-function sessionId() {
-	return Array.from({ length: SESSION_ID_LENGTH }, () => SESSION_ID_CHARS[randomInt(SESSION_ID_CHARS.length)]).join("");
-}
-
 export async function fetchCity(slug, { since, http, write, has, log }) {
-	const cookies = new Map([["ASP.NET_SessionId", sessionId()]]);
+	const cookies = new Map();
 	async function send(path, form) {
-		const headers = { Cookie: [...cookies].map(([name, value]) => `${name}=${value}`).join("; ") };
-		const options = { cache: false, headers };
-		if (form) {
-			headers["Content-Type"] = "application/x-www-form-urlencoded";
-			Object.assign(options, { method: "POST", body: new URLSearchParams(form).toString() });
+		let url = BASE_URL + path;
+		for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+			const headers = { Cookie: [...cookies].map(([name, value]) => `${name}=${value}`).join("; ") };
+			const options = { cache: false, follow: false, headers };
+			if (form && hop === 0) {
+				headers["Content-Type"] = "application/x-www-form-urlencoded";
+				Object.assign(options, { method: "POST", body: new URLSearchParams(form).toString() });
+			}
+			const response = await http.request(url, options);
+			for (const cookie of response.headers.getSetCookie()) {
+				const [name, value] = cookie.split(";")[0].split("=");
+				cookies.set(name, value);
+			}
+			const location = response.headers.get("location");
+			if (response.status >= 300 && response.status < 400 && location) {
+				url = new URL(location, url).href;
+				continue;
+			}
+			if (!response.ok) throw new Error(`${response.status} from ${url}`);
+			return response;
 		}
-		const response = await http.request(BASE_URL + path, options);
-		if (!response.ok) throw new Error(`${response.status} from ${BASE_URL}${path}`);
-		for (const cookie of response.headers.getSetCookie()) {
-			const [name, value] = cookie.split(";")[0].split("=");
-			cookies.set(name, value);
-		}
-		return response;
+		throw new Error(`more than ${MAX_REDIRECTS} redirects from ${BASE_URL}${path}`);
 	}
 	async function readFacility(facility, resultsState) {
 		let detail = (await send("", { ...resultsState, __EVENTTARGET: facility.target, __EVENTARGUMENT: "" })).text();
