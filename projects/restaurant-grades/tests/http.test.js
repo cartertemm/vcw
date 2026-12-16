@@ -13,6 +13,7 @@ function fakeServer(routes) {
 		const isQueue = Array.isArray(route) && typeof route[0] !== "number";
 		const next = isQueue ? route.shift() : route;
 		if (next instanceof Error) throw next;
+		if (typeof next === "function") return next();
 		const [status, body, headers] = next ?? [404, ""];
 		return new Response(body, { status, headers });
 	};
@@ -153,5 +154,13 @@ test("a timeout is retried and requests carry a signal", async () => {
 	const { http, calls, sleeps } = await setup({ "/a": [new DOMException("timed out", "TimeoutError"), [200, "ok"]] });
 	assert.equal((await http.request("https://example.test/a")).text(), "ok");
 	assert.ok(calls[1].options.signal instanceof AbortSignal);
+	assert.ok(sleeps.includes(2000));
+});
+
+test("a failed body read is retried", async () => {
+	const brokenBody = () => ({ status: 200, headers: new Headers(), arrayBuffer: async () => { throw new TypeError("terminated"); } });
+	const { http, calls, sleeps } = await setup({ "/a": [brokenBody, [200, "ok"]] });
+	assert.equal((await http.request("https://example.test/a")).text(), "ok");
+	assert.equal(calls.filter(call => call.url.endsWith("/a")).length, 2);
 	assert.ok(sleeps.includes(2000));
 });

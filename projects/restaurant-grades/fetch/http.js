@@ -7,7 +7,8 @@ export const MIN_GAP_MS = 1000;
 const ROBOTS_AGENT = "restaurant-grades";
 const RETRIES = 3;
 const RETRY_BASE_MS = 2000;
-const REQUEST_TIMEOUT_MS = 60000;
+const HEADERS_TIMEOUT_MS = 60000;
+const BODY_TIMEOUT_MS = 30 * 60000;
 const MAX_REDIRECTS = 5;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 const METHOD_CHANGING_REDIRECTS = new Set([301, 302, 303]);
@@ -82,9 +83,14 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 	async function send(url, { method, headers, body }) {
 		for (let attempt = 0; ; attempt++) {
 			await waitTurn(url.host);
+			const headersDeadline = new AbortController();
+			const headersTimer = setTimeout(() => headersDeadline.abort(new DOMException("no response headers in time", "TimeoutError")), HEADERS_TIMEOUT_MS);
+			const signal = AbortSignal.any([headersDeadline.signal, AbortSignal.timeout(BODY_TIMEOUT_MS)]);
 			let response;
+			let data;
 			try {
-				response = await fetchImpl(url, { method, body, redirect: "manual", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), headers: { ...headers, "User-Agent": USER_AGENT } });
+				response = await fetchImpl(url, { method, body, redirect: "manual", signal, headers: { ...headers, "User-Agent": USER_AGENT } }).finally(() => clearTimeout(headersTimer));
+				data = Buffer.from(await response.arrayBuffer());
 			} catch (error) {
 				if (attempt >= RETRIES) throw error;
 				await sleep(RETRY_BASE_MS * 2 ** attempt);
@@ -94,7 +100,7 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 				await sleep(RETRY_BASE_MS * 2 ** attempt);
 				continue;
 			}
-			return response;
+			return makeResponse(response.status, response.headers, data, url.href);
 		}
 	}
 
@@ -119,7 +125,7 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 		const { response } = await sendFollowing(new URL("/robots.txt", origin), { method: "GET", headers: {} }, async () => {});
 		if (response.status >= 400 && response.status < 500) return [];
 		if (!response.ok) throw new BlockedError(`robots.txt returned ${response.status} for ${origin}`);
-		return parseRobots(await response.text());
+		return parseRobots(response.text());
 	}
 
 	function rulesFor(url) {
@@ -142,16 +148,12 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 		await assertAllowed(url);
 		const { response, url: finalUrl } = follow ? await sendFollowing(url, { method, headers, body }, assertAllowed) : { response: await send(url, { method, headers, body }), url };
 		if (STOP_STATUSES.has(response.status)) throw new BlockedError(`${response.status} from ${finalUrl}`);
-		if (!follow && REDIRECT_STATUSES.has(response.status)) {
-			await response.body?.cancel();
-			return makeResponse(response.status, response.headers, Buffer.alloc(0), finalUrl.href);
-		}
-		const data = Buffer.from(await response.arrayBuffer());
+		if (!follow && REDIRECT_STATUSES.has(response.status)) return makeResponse(response.status, response.headers, Buffer.alloc(0), finalUrl.href);
 		if (cache && response.ok) {
 			await mkdir(dirname(cachePath), { recursive: true });
-			await writeFile(cachePath, data);
+			await writeFile(cachePath, response.body);
 		}
-		return makeResponse(response.status, response.headers, data, finalUrl.href);
+		return response;
 	}
 
 	return { request };
