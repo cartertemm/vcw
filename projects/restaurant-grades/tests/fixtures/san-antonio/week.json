@@ -1,0 +1,146 @@
+[
+	{
+		"cells": [
+			"Media Report",
+			"",
+			"",
+			"",
+			"",
+			""
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			""
+		]
+	},
+	{
+		"cells": [
+			"Inspection Start Date: 11/22/2026 and Inspection End Date: 11/28/2026",
+			"",
+			"",
+			"",
+			"",
+			""
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			""
+		]
+	},
+	{
+		"cells": [
+			"Establishment Name",
+			"Establishment Address ",
+			"Inspection Date",
+			"District",
+			"Total Score ",
+			"Link"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			""
+		]
+	},
+	{
+		"cells": [
+			"CEDAR CREEK GOLF COURSE",
+			"8250 VISTA COLINA San Antonio, TX  78255",
+			"46351.469444444403",
+			"7",
+			"100",
+			"LINK"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/%7B10BD13A2-0000-C810-B6C7-D35E0650F571%7D"
+		]
+	},
+	{
+		"cells": [
+			"EMBERS WOOD FIRE KITCHEN & TAP",
+			"819 N 1604 E San Antonio, TX  78258",
+			"46349.654861111099",
+			"15",
+			"97",
+			"LINK"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/%7BC05C0AA2-0000-C41F-99DA-B5DF987E468D%7D"
+		]
+	},
+	{
+		"cells": [
+			"CABALLERO BAKERY",
+			"2342 PINN RD San Antonio, TX  78227",
+			"46349.436805555597",
+			"28",
+			"100",
+			"LINK"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/%7BE03D09A2-0000-C418-AE0E-A352B92C20ED%7D"
+		]
+	},
+	{
+		"cells": [
+			"BILL MILLER BBQ #3",
+			"1418 PLEASANTON RD San Antonio, TX  78214",
+			"46349.684027777803",
+			"25",
+			"96",
+			"LINK"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/%7B009014A2-0000-CA1D-9D7A-FA06CBC3721E%7D"
+		]
+	},
+	{
+		"cells": [
+			"HILTON HOME 2 SUITES",
+			"17303 VANCE JACKSON San Antonio, TX  78257",
+			"46350.391666666699",
+			"14",
+			"95",
+			"LINK"
+		],
+		"links": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"https://accelainterface.sanantonio.gov/wsEHMediaRpt/api/InspRpt/%7BC0280EA2-0000-C016-998D-37CF9772F0C6%7D"
+		]
+	}
+]
