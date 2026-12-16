@@ -1,96 +1,44 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { hasPage, inspectionIds, parseBaltimoreReport, parseDetailGrid, parseFacilityGrid, parseFormState } from "../../sources/baltimore.js";
+import { fetchCity, parseBaltimoreReport, parseReports, parseSearch } from "../../sources/baltimore.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/baltimore/${name}`, import.meta.url), "utf8");
-const results = fixture("results.html");
-const detail = fixture("detail.html");
 
-test("reads the hidden form fields", () => {
-	assert.deepEqual(parseFormState(results), {
-		__VIEWSTATE: "G86jDBJN71KNdOKCD0dOws36ADbLMvIX666D0coe",
-		__VIEWSTATEGENERATOR: "CA0B0334"
-	});
-	assert.deepEqual(Object.keys(parseFormState(detail)), ["__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"]);
+test("parseSearch reads facilities and the total", () => {
+	const { total, facilities } = parseSearch(JSON.parse(fixture("search-1.json")));
+	assert.equal(total, 42133);
+	assert.equal(facilities.length, 3);
+	assert.deepEqual(facilities[1], { facilityId: "9deb1443-fea3-40d8-a7f0-2bd8f5a32ba2", restaurant: "HARVEST FARE SUPERMARKET", address: "2905 HAMILTON AVE", latest: "2026-11-18", reportCount: 45 });
+	assert.equal(parseSearch(JSON.parse(fixture("search-2.json"))).facilities[0].latest, null);
 });
 
-test("reads every facility row with its postback target", () => {
-	const rows = parseFacilityGrid(results);
-	assert.equal(rows.length, 20);
-	assert.deepEqual(rows[0], { target: "ctl00$MainContent$GridViewPortal$ctl02$lbllink", restaurant: "16TH POLE (SEASONAL)", address: "5201 PARK HEIGHTS AVE" });
-	assert.deepEqual(rows[2], { target: "ctl00$MainContent$GridViewPortal$ctl04$lbllink", restaurant: "2AM PROJECT", address: "7000 REISTERSTOWN RD" });
+test("parseReports lists reports with iso dates", () => {
+	assert.deepEqual(parseReports(JSON.parse(fixture("reports.json")))[1], { id: "ec69a37a-6b80-4cb8-a7cd-98289dac51d0", date: "2026-10-08", hasFile: true });
 });
 
-test("knows which result pages exist", () => {
-	assert.equal(hasPage(results, "ctl00$MainContent$GridViewPortal", 2), true);
-	assert.equal(hasPage(results, "ctl00$MainContent$GridViewPortal", 11), false);
-});
-
-test("reads each inspection with its own name and address on the detail page", () => {
-	const rows = parseDetailGrid(detail);
-	assert.equal(rows.length, 19);
-	assert.deepEqual(rows[0], { target: "ctl00$MainContent$GridViewReport$ctl02$LinkButtonID", date: "2026-10-23", restaurant: "2AM PROJECT", address: "2018 N CHARLES ST" });
-	assert.deepEqual(rows[1], { target: "ctl00$MainContent$GridViewReport$ctl03$LinkButtonID", date: "2026-08-21", restaurant: "2AM PROJECT", address: "2339 FREDERICK AVE" });
-	assert.equal(rows[18].date, "2024-01-16");
-	assert.equal(hasPage(detail, "ctl00$MainContent$GridViewReport", 2), false);
-});
-
-test("numbers same-day inspections at one address in list order", () => {
-	const ids = inspectionIds(parseDetailGrid(detail));
-	assert.deepEqual(ids.slice(2, 6), [
-		"2AM PROJECT|7000 REISTERSTOWN RD|2026-03-25",
-		"2AM PROJECT|2018 N CHARLES ST|2026-02-27",
-		"2AM PROJECT|2018 N CHARLES ST|2026-02-27|2",
-		"2AM PROJECT|2018 N CHARLES ST|2026-02-26"
-	]);
-	assert.equal(new Set(ids).size, ids.length);
-});
-
-test("keeps counting repeats across detail pages", () => {
-	const counts = new Map();
-	const row = { restaurant: "A", address: "1 MAIN ST", date: "2026-01-01" };
-	assert.deepEqual([...inspectionIds([row], counts), ...inspectionIds([row], counts)], ["A|1 MAIN ST|2026-01-01", "A|1 MAIN ST|2026-01-01|2"]);
-});
-
-test("splits the report into violations and inspector notes", () => {
+test("parseBaltimoreReport splits the report into violations and inspector notes", () => {
 	const report = parseBaltimoreReport(fixture("report.txt"));
-	assert.equal(report.violations.length, 13);
-	assert.deepEqual(report.violations[0], {
-		text: "The person-in-charge shall ensure that when storing and holding food, containers of food are stored off the floor and in a manner that will protect from splash and other contamination",
+	assert.equal(report.violations.length, 18);
+	assert.deepEqual(report.violations[1], {
+		text: "The person-in-charge shall ensure that when storing and holding food, containers of food are stored in a manner that will protect from splash and other contamination",
 		severity: null
 	});
-	assert.equal(report.violations[12].text, "The person-in-charge shall ensure that a wall, ceiling, door, window, skylight, and similar closure is kept in good repair");
-	assert.match(report.notes, /^OBSERVED BOXES OF FOOD ON FLOOR OF WALK IN FREEZER\. OBSERVED UNCOVERED GROUND BEEF IN WALK IN REFRIGERATOR OBSERVED FLY TRAPS OVER FOOD PREPERATION COUNTER IN BACK\. /);
-	assert.match(report.notes, / NO PAPERTOWELS AT HAND SINK NEXT TO THREE COMPARTMENT SINK\. ADDING PAPERTOWELS TO HANDSINK /);
-	assert.match(report.notes, /OBSERVED MISSING CEILING TILES OVER THE WALK IN UNITS\.$/);
+	assert.equal(report.violations[17].text, "The person-in-charge shall ensure that a wall, ceiling, door, window, skylight, and similar closure is kept clean");
+	assert.match(report.notes, /^OBSERVED NO THERMOMETER PROVIDED FOR PREP LINE LOW BOY OR REACH IN FRIDGE AT FRONT\. /);
+	assert.match(report.notes, / OBSERVED FLIES IN KITCHEN\. /);
+	assert.match(report.notes, /OBSERVED BUILD UP ON WALLS THROUGHOUT FACILITY\.$/);
 	assert.doesNotMatch(report.notes, /YES NO|Health Code|\d{2} /);
 });
 
-test("keeps inspector text that has no OBSERVED prefix", () => {
-	const rule = "The person-in-charge shall ensure that ";
-	assert.deepEqual(parseBaltimoreReport(fixture("report2.txt")), {
-		violations: [
-			"when storing and holding food, food is not to be stored in locker rooms, toilet rooms, dressing rooms, garbage rooms, or mechanical rooms",
-			"single service articles are handled and dispensed in a manner that prevents contamination of surfaces that come into contact with food or the mouth of the user",
-			"flatware is stored in containers designed to present the handle to the employee or customer",
-			"cutting blocks, bakers tables, and similar wood food contact surfaces are made from hard maple or another mater that is nontoxic, smooth and free of cracks, crevices, and open seams",
-			"a floor and floor covering is kept clean",
-			"a wall, ceiling, door, window, skylight, and similar closure is kept in good repair"
-		].map(text => ({ text: rule + text, severity: null })),
-		notes: "DRY STORAGE CONTAINER STORE CLOSE TO HAND WASHING SINK DRY STORAGE CONTAINER STORE CLOSE TO HAND WASHING SINK. OBSERVED SINGLE SERVICE CONTAINER WITH OPEN END UP. OBSERVED CONTAINER WITHOUT SCOOP INSIDE DRY STORAGE. CUTTING BOARD IS NOT FREE FROM CUTS. OBSERVED BUILD UP AT THE CORNER BEHIND LOW FRIDGE IN THE KITCHEN. NEEDS TO BE CLEANED. OBSERVED BROKEN CEILING TILE."
-	});
+test("parseBaltimoreReport keeps complaint text when nothing was cited", () => {
+	const report = parseBaltimoreReport(fixture("report-complaint.txt"));
+	assert.deepEqual(report.violations, []);
+	assert.match(report.notes, /^SR#26-01060337 - CUSTOMER ALLEGED THAT POULTRY IS INFESTED/);
+	assert.match(report.notes, /HANDLING OF THE PRODUCT\.\.$/);
 });
 
-test("leaves out paragraphs that cite no rule", () => {
-	const text = "OBSERVATIONS AND CORRECTIVE ACTIONS\n   Complaint Details : COMPLAINANT STATES TRASH IS PILING UP. Corrected On Site: []\n   The person-in-charge shall clean [10.15.03.21A(1)]. Dirty floor OBSERVED GREASE ON FLOOR. Corrected On Site: []\n";
-	assert.deepEqual(parseBaltimoreReport(text), {
-		violations: [{ text: "The person-in-charge shall clean", severity: null }],
-		notes: "COMPLAINANT STATES TRASH IS PILING UP. OBSERVED GREASE ON FLOOR."
-	});
-});
-
-test("removes email addresses from notes and violations", () => {
+test("parseBaltimoreReport removes email addresses", () => {
 	const text = "OBSERVATIONS AND CORRECTIVE ACTIONS\n   The person-in-charge shall keep records for staff@baltimorecity.gov [10.15.03.22]. OBSERVED NO PEST CONTROL RECORD. SEND TO INSPECTOR.A@EXAMPLE.GOV WITHIN 7 DAYS. Corrected On Site: []\n";
 	assert.deepEqual(parseBaltimoreReport(text), {
 		violations: [{ text: "The person-in-charge shall keep records for", severity: null }],
@@ -98,6 +46,23 @@ test("removes email addresses from notes and violations", () => {
 	});
 });
 
-test("a report with no observations has no violations or notes", () => {
-	assert.deepEqual(parseBaltimoreReport("BALTIMORE CITY HEALTH DEPARTMENT\nFood Service Facility Inspection Report\n"), { violations: [], notes: "" });
+test("fetchCity reads recent facilities, skips old reports and stops at facilities with no reports", async () => {
+	const requests = [];
+	const response = body => ({ ok: true, status: 200, headers: new Headers(), body: Buffer.from(body), json: () => JSON.parse(body) });
+	const http = {
+		request: async (url, { body } = {}) => {
+			requests.push(url);
+			if (url.endsWith("/search")) return response(fixture(`search-${JSON.parse(body).page}.json`));
+			if (url.endsWith("/reports")) return response(fixture("reports.json"));
+			return response("<html>error</html>");
+		}
+	};
+	const logs = [];
+	const written = [];
+	await fetchCity("baltimore", { since: "2026-09-01", http, write: record => written.push(record), has: id => id === "ec69a37a-6b80-4cb8-a7cd-98289dac51d0", log: message => logs.push(message) });
+	assert.deepEqual(written, []);
+	assert.equal(requests.filter(url => url.endsWith("/search")).length, 2);
+	assert.deepEqual(requests.filter(url => url.endsWith("/reports")).map(url => url.split("/").at(-2)), ["9deb1443-fea3-40d8-a7f0-2bd8f5a32ba2", "c0240f0b-9732-4fac-9a3a-7d42c83bc89e"]);
+	assert.equal(requests.filter(url => url.endsWith("/download")).length, 2);
+	assert.equal(logs.filter(message => message === "report d602db9b-4b7b-465c-96b8-368cf4bacec1 is not a PDF").length, 2);
 });

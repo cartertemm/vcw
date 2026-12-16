@@ -1,258 +1,99 @@
-                                                        BALTIMORE CITY HEALTH DEPARTMENT
-
-                                                          Authority: Baltimore City Health Code, Title 6; Maryland Code Annotated,
-                                                                            Health-General §§ 21-211, 21-313, and 21-314
-
-                                                                       Food Service Facility Inspection Report
-
-        Date            Time In Time Out        Purpose of Inspection                          Comprehensive  Outbreak Investigation                       Complaint                        Priority Circle One
-    10/23/2026                                  (Check All That Apply)                                        Follow-up                                    Other                     High Moderate Low
-                                                                                           X Monitoring
-                        13:51  14:55
-
-  Establishment                                                    Address                                                                          City/State                                     Zip Code
-2AM PROJECT                                                       2018 N CHARLES ST                                                                                                               21218
-                                                                                                                                                 Baltimore, MD
-License Number/Exp Date
-   88025 - 2027-09-16                             License Holder                                                                         Telephone                       # of Seat          Handwash Signs
-                                                OWNER A    
-                                                                                                                                         (555) 555-0100                                     Yes                                     No
-
-    Certified Manager Name (34)
-
-Based on an inspection this date, the items marked below identify violations of COMAR 10.15.03, regulations governing Food Service Facilities. Failure to remedy a violation within stated time limits may result in suspension or
-revocation of your Food Service Facility license and may subject you to other penalties specified in Maryland Code Annotated, Health-General §§ 21-1214 and 21-1215.
-
-    IN = in compliance         OUT = not in compliance                                 CRITICAL ITEMS                                            Mark "X" in appropriate box for COS and R            COS                           R
-    N/O = not observed         N/A = not applicable
-                                                                  Critical Items are food safety requirements which must be followed to          COS = corrected on-site during inspection
-                                                                  reduce the incidence of food-related illness and injury                                    R = repeat violation
-
-                Compliance Status                                                            Food Source and Protection (1-2):
-
-1     IN                                        Food obtained from approved source
-
-2     IN                                        Food separated and protected from adulteration, spoilage, and contamination
-
-3     IN                                                                          Employee Health and Hand Washing (3-4):
-
-4     IN                                        Food workers with infection or diarrhea restricted in accordance with 10.06.01.06E
-                                                Hands clean and properly washed
-
-                                                                                             Potentially Hazardous Food (5-7):
-
-5     N/O                                       Cooling time and temperature.
-                                                Cold holding temperature
-6a IN                                           Hot holding temperature
-                                                Cooking time and temperature
-6b IN                                           Reheating time and temperature
-
-7a N/O
-
-7b N/O
-
-8     IN                                                                                       Water and Sewage (8-9):
-
-9     IN                                        Potable hot and cold running water provided
-                                                Sewage discharged in accordance with all applicable State and local codes
-
-                                                                  GOOD RETAIL PRACTICES
-
-           Mark "X" in box if numbered item is not in compliance  Good Retail Practices are preventative measures to control the                 Mark "X" in appropriate box for COS and/or R
-                                                                  introduction of pathogens, chemicals, and physical objects into
-                COS = corrected on-site during inspection         foods                                                                                       R = repeat violation
-
-                                                                                              COS R                                                                                                   COS R
-
-                        Food Temperature Control (10-13):                                                     Utensils and Equipment- Design, Installation and Storage
-
-10    Thawing methods.                                                                                                                           (23-26):
-
-11    Cooling methods                                                                        X 23             Single-use/single-service articles : use, storage, dispensing
-
-12    Time-only: procedures and record keeping                                               X 24             Food-contact surfaces and equipment : cleaned and sanitized, storage
-
-13    Thermometers provided and accurate.                                                    25               Food-contact surfaces and equipment : properly designed, constructed, and used
-
-                            Food Identification (14-15):                                     26               Ware washing facilities : installed, maintained, used, test strips
-
-14    Labeling accurate, truthful, date.                                                                                                 Physical Facilities (27-31)
-
-15    Required records available : shellfish tags, egg records                               27               Garbage/refuse properly disposed : facilities maintained
-
-                                                                                             X 28             Plumbing installed : proper backflow device
-
-                Prevention of Food Adulteration, Spoilage and                                29               Toilet facilities : properly constructed, supplied, clean
-                                 Contamination (16-22)
-
-X 16  Adulteration spoilage and contamination prevention practices during food preparation,  X 30             Physical facilities and non-food-contact surfaces installed, maintained, and clean
-
-      storage, and display
-
-17    Personal cleanliness                                                                   31               Adequate ventilation and lighting
-
-18    Bare hand contact with ready-to-eat food prevention practices & proper utensil use.                                                Miscellaneous (32-38)
-
-      Adequate hand washing facilities supplied and accessible                               32               Required postings : license, choking poster, consumer advisory, food allergy poster
-
-X 19
-
-      Toxic substance, use, storage, labeling                                                33               HACCP plan complies with requirements in 10.15.03
-
-20
-
-21    Wiping clothsproperly used and stored                                                                   Critical items must be corrected immediately. Good Retail Practice items must
-                                                                                                              be corrected within 30 days or as specified in written compliance schedule.
-22    Insects, rodents, and animals : not present, control means                                              Temporary Facilities must correct Good Retail Practice items within 24 hours.
-
-Person-in-charge                                                      Inspector (Print)          Contact Number
-(Signature)                                                       Inspector A   
-                                                                                                 Follow-up       YES NO                          (circle one)            Follow-up Date
-
-    BCHD Form #1217 - 1/2009;                   1001 E. Fayette St., Baltimore, MD 21202; Tel: 410-396-4424                                                Page                   1  of            3
-
-                               1. Establishment Copy              2. Bureau of Food Control Copy                                         3. Sanitarian Copy                          1150-26-87
-                                                 BALTIMORE CITY HEALTH DEPARTMENT
-
-                                                 Food Service Facility Monitoring and Observation Report
-
-Purpose of Inspection       Comprehensive        Outbreak Investigation                 Complaint  License Number/Exp Date                 Date
-(Check All That Apply)                           Follow-up                              Other      88025 - 2027-09-16
-                        X Monitoring                                                                                                                  10/23/2026
-
-   Establishment                                               Address                                   City/State                   Zip Code              Telephone
-2AM PROJECT                                                   2018 N CHARLES ST                         Baltimore, MD                21218                 (555) 555-0100
-
-                                                              TEMPERATURE OBSERVATIONS
-
-                                Item / Location  Temperature  Item / Location                           Temperature                  Item / Location              Temperature
-Salmon / Walk in freezer
-Lobster tail / Walk in freezer                   0 Cake / Small chest freezer                           0 French fries / Reach in freezer                                  0
-Sour cream / Single door refrigerator                                                                                                                                      0
-Ranch / Single door refrigerator                 0 Raw fish / Main chest freezer                        0 Chicken patty / Reach in freezer
-Raw shrimp / Prep line
-Sliced tomatoes / Prep line                      40 French fries / Main chest freezer                   0
-Raw shrimp / Prep line 2
-Lobster tail / Prep line 2 bottom compartment    41 Sliced tomatoes / Two door refrigerator             39
-                                                 38 Ambient / Three door refrigerator                   37
-                                                 37 Broccoli chedddar soup / Soup hot holding           145
-
-                                                 41 Ambient / Front drink refrigerator                  36
-
-                                                 37 Ambient / Dessert display                           41
-
-  Item  Corrected   Repeat                             OBSERVATIONS AND CORRECTIVE ACTIONS
+  Item  Corrected   Repeat                                                OBSERVATIONS AND CORRECTIVE ACTIONS
 Number             Violations
-           ü                                     Violations cited in this report must be corrected within the specified time frame.
-   16
-                                                 The person-in-charge shall ensure that when storing and holding food, containers of food are stored off
-   16                                            the floor and in a manner that will protect from splash and other contamination [10.15.03.06B(2)]. Store
-                                                 all containers of food in an approved manner. [10.15.03.06B(2)] Elevate containers of food off the
-   16                                            OBSERVED BOXES OF FOOD ON FLOOR OF WALK IN FREEZER. Corrected On Site: []
-
-   16                                            The person-in-charge shall ensure that when storing and holding food, containers of food are stored in a
+                                                                    Violations cited in this report must be corrected within the specified time frame.
+   13
+                                                 The person-in-charge shall ensure that food temperature measuring devices are used to monitor the
+   16                                            temperature of potentially hazardous foods; graduated and accurate within plus or minus 2°F; calibrated
+   16                                            annually or more frequently; and cleaned and sanitized between uses indifferent foods to prevent
+   16                                            cross-contamination [10.15.03.09A]. Thermometer not provided OBSERVED NO THERMOMETER
+   16                                            PROVIDED FOR PREP LINE LOW BOY OR REACH IN FRIDGE AT FRONT. Corrected On Site: []
+   19                                            The person-in-charge shall ensure that when storing and holding food, containers of food are stored in a
                                                  manner that will protect from splash and other contamination [10.15.03.06B(2)(d)]. Cover all food to
-   19                                            protect it against possible contamination. Uncovered food OBSERVED UNCOVERED GROUND BEEF
-   19                                            IN WALK IN REFRIGERATOR in refrigerator. Corrected On Site: []
-
-   23                                            The person-in-charge shall ensure that at all times food is protected from contamination during storage,
-                                                 preparation, display, service, and transporation [10.15.03.06A(1)(b)]. Vapona/sticky fly paper stored
-                                                 above food preparationOBSERVED FLY TRAPS OVER FOOD PREPERATION COUNTER IN BACK.
-                                                 Corrected On Site: []
-
+                                                 protect it against possible contamination. Uncovered food OBSERVED UNCOVERED RAW SHRIMP,
+                                                 AND CUT VEGETABLES in refrigerator. Corrected On Site: []
+                                                 The person-in-charge shall ensure that when storing and holding food, containers of food are stored off
+                                                 the floor and in a manner that will protect from splash and other contamination [10.15.03.06B(2)]. Store
+                                                 all containers of food in an approved manner. [10.15.03.06B(2)] Elevate containers of food off the
+                                                 OBSERVED BOXES OF FOOD ON FLOOR OF WALK IN FREEZER. Corrected On Site: []
                                                  The person-in-charge shall ensure that when storing and holding food, containers of food are stored in a
                                                  manner that will protect from splash and other contamination [10.15.03.06B(2)(d)]. Cover all food to
-                                                 protect it against possible contamination. Uncovered OBSERVED UNCOVERED CHICKEN PATTY,
-                                                 AND BEEF INSIDE REACH IN FREEZER in freezer. Corrected On Site: []
-
-                                                 The person-in-charge shall ensure that hand washing facilities are equipped with an adequate supply of
-                                                 hand-cleaning soap or detergent [10.15.0318K(3)]. No soap at hand sink(s) OBSERVED NO SOAP AT
-                                                 HAND SINK NEXT TO THREE COMPARTMENT SINK. Corrected On Site: []
-
-                                                 The person-in-charge shall ensure that hand washing facilities are equipped with a means of drying
-                                                 hands, such as individual towels in dispensers [10.15.03.18K(4)(a)]. Provide/ repair mounted paper towel
-                                                 dispenser to wall above all hand washing sinks within premises. No paper towels in dispenser NO
-                                                 PAPERTOWELS AT HAND SINK NEXT TO THREE COMPARTMENT SINK. Corrected On Site:
-                                                 [ADDING PAPERTOWELS TO HANDSINK]
-
-                                                 The person-in-charge shall ensure that single service articles are used only once [10.15.03.17H(3)].
-                                                 Prohibit the re-use of single service items. Single-service items re-used OBSERVED SINGLE USE
-                                                 PLASTIC CUP BEING USED AS A SCOOP FOR SAUCE. Corrected On Site: []
-
-Person-in-charge                                                  Inspector (Print)     Contact Number
-(Signature)                                                   Inspector A   
-
-                                                                                        Follow-up       YES NO         (circle one)        Follow-up Date
-
-BCHD Form #1217 - 1/2009;                        1001 E. Fayette St., Baltimore, MD 21202; Tel: 410-396-4424                         Page   2         of   3
-
-                        1. Establishment Copy                 2. Bureau of Food Control Copy            3. Sanitarian Copy                            1150-26-87
-24                         The person in charge shall ensure that while displaying and serving food during pauses in food
-
+                                                 protect it against possible contamination. Uncovered OBSERVED UNCOVERED DUMPLINGS AND
+                                                 ROLLS INSIDE WALK IN FREEZER in freezer. Corrected On Site: []
+                                                 The person-in-charge shall ensure that when storing and holding food, containers of food are stored in a
+                                                 manner that will protect from splash and other contamination [10.15.03.06B(2)(d)]. Cover all food to
+                                                 protect it against possible contamination. Uncovered OBSERVED VARIOUS UNCOVERED FOODS
+                                                 LEFT OUT IN PREP AREA ON COUNTER AND NEXT TO GRILL in storage or prep area. Corrected On
+                                                 Site: []
+                                                 The person-in-charge shall ensure that hand washing facilities are accessible at all times
+                                                 [10.15.03.18K(2)]. Discontinue blocking the hand washing sink In food processing area with
+                                                 OBSERVED HAND SINK BLOCKED BY TRASH CAN. Corrected On Site: []
+Person-in-charge                                                            Inspector (Print)                   Contact Number
+(Signature)
+                                                                                                                Follow-up       YES NO       (circle one)        Follow-up Date
+BCHD Form #1217 - 1/2009;                        1001 E. Fayette St., Baltimore, MD 21202                                               Page  2          of   4
+                                                 1. Establishment Copy  2. Bureau of Food Control Copy                          3. Sanitarian Copy                          1150-26-87
+21                         The person-in-charge shall ensure that wiping cloths are rinsed and stored in one of the approved
+                           sanitizing solutions when used wet for wiping spills from the surfaces of equipment [10.15.03.16N(3)].
+                           Soak all wiping cloths in a sanitization solution in between use. No sanitization solution is provided to
+                           soak wiping cloths in OBSERVED NO BUCKETS OF SANATIZER MADE . Corrected On Site: []
+22                         The person-in-charge shall ensure that openings into the building are effectively protected against the
+                           entrance of insects and rodents [10.15.03.20E(3)(a)]. Provide and use tight fitting and self-closing doors
+                           to the exterior to protect against vermin Door to the exterior propped open OBSERVED BACK DOOR
+                           TO FACILITY PROPPED OPEN . Corrected On Site: []
+22                         The person-in-charge shall ensure that effective control measures are used to eliminate rodents, flies,
+                           roaches, and other vermin from the building [10.15.03.20E(1)]. Evidence of insect infestation
+                           OBSERVED FLIES IN KITCHEN. Corrected On Site: []
+23                         The person-in-charge shall ensure that single service articles are used only once [10.15.03.17H(3)].
+                           Prohibit the re-use of single service items. Single-service items re-used OBSERVED SINGLE USE
+                           EQUIPMENT BEING USED AS A SCOOP FOR DRY INGREDIENTS . Corrected On Site: []
+24                         The person in charge shall ensure that while displaying and serving food during pauses in food
                            preparation or dispensing, utensils such as scoops, spoons, and dippers are stored in a running water
-
                            dipper well, in hot water that is maintained at 135°F or above, with the handle above the top of the food ,
-
                            on a clean and sanitized portion of the food preparation or cooking equipment, or in a clean, protected
-
                            location if the utensils are used with a food that is not potentially hazardous [10.15.03.06C(7)]. Store
-
                            food preparation and dispensing utensils properly to protect against possible contamination. Utensils
-
                            not stored above the top of the food or on a clean, dry surface OBSERVED SCOOP STORED INSIDE
-
                            OF CONTAINER WITH FOOD ITEMS. SCOOPS MUST BE STORED IN A CLEAN AND DRY
-
                            ENVIRONMENT. . Corrected On Site: []
-
-28                         The person-in-charge shall ensure that at least one utility sink or curbed cleaning facility with a floor
-
-                           drain is provided and used for cleaning mops or similar wet floor cleaning tools and disposal of mop
-
-                           water or similar liquid wastes [10.15.03.23A(5)]. Mop water or similar liquid waste not disposed of in
-
-                           mop/utility sink as required OBSERVED MOP BUCKET LEFT OUT WITH DIRTY CLEANER. Corrected
-
-                           On Site: []
-
+25                         The person-in-charge shall ensure that food equipment meets design standards [10.15.03.15A(1)].
+                           Discontinue using equipment and utensils that are not NSF or equivalent, Baking Industry Sanitation
+                           Standards Committee, National Automation Merchandizing Association, International Association of
+                           Milk and Food Sanitarian’s “3-A Sanitary Standards” or other applicable published standards accepted
+                           by the approving authority. Non-NSF or equivalent sanitation standards equipment being used
+                           OBSERVED NON-COMMERCIAL HOUSEHOLD CONTAINERS BEING USED TO STORE FOOD. ALL
+                           CONTAINERS MYST BE NSF FOOD GRADE CONTAINERS. Corrected On Site: []
+30                         The person-in-charge shall ensure that a wall, ceiling, door, window, skylight and similar closure is kept
+                           clean and in good repair [10.15.03.21K]. Walk-in not kept clean OBSERVED DEBRIS AND BUILD UP
+                           ON FLOOR AND FANS INSIDE WALK IN REFRIGERATOR . Corrected On Site: []
+30                         The person-in-charge shall ensure that non-food contact surfaces of equipment are cleaned frequently
+                           enough to preclude the accumulation of soil residues [10.15.03.16M]. Non-food contact surfaces not
+                           cleaned as required OBSERVED DIRT ON OUTSIDE AND INSIDE ALONG SHELVES OF REACH IN
+                           REFRIGERATOR . Corrected On Site: []
 30                         The person-in-charge shall ensure that equipment and utensils are designed, constructed and
-
                            maintained to accomplish the intended and required functions [10.15.03.15A(3)(a)]. Freezer not
-
-                           maintained, ice build-up inside freezer OBSERVED ICE BUILD UP INSIDE WALK IN FREEZER.
-
+                           maintained, ice build-up inside freezer OBSERVED ICE BUILD UP INSIDE CHEST FREEZER.
                            Corrected On Site: []
-
+30                         The person-in-charge shall ensure that a floor and floor covering is kept clean [10.15.03.21A(1)]. Clean
+                           floors under, around, behind and between all equipment where needed, throughout. Clean floor
+                           OBSERVED DIRT, FOOD DEBRIS, AND FOOD SPLATTER ON FLOOR IN KITCHEN. Corrected On
+                           Site: []
 30                         The person-in-charge shall ensure that a wall, ceiling, door, window, skylight, and similar closure is kept
-
-                           clean [10.15.03.21K(1)]. Wall not kept clean as required OBSERVED BUILD UP ON WALLS NEXT TO
-
-                           FRYERS. Corrected On Site: []
-
-30                         The person-in-charge shall ensure that a wall, ceiling, door, window, skylight, and similar closure is kept
-
-                           in good repair [10.15.03.21K(2)]. Wall not kept in good repair as required OBSERVED DAMAGE TO
-
-                           WALL OVER HANDWASHING SINK IN BACK. Corrected On Site: []
-
-30                         The person-in-charge shall ensure that a wall, ceiling, door, window, skylight, and similar closure is kept
-
-                           in good repair [10.15.03.21K(2)]. Ceiling not kept in good repair as required OBSERVED MISSING
-
-                           CEILING TILES OVER THE WALK IN UNITS . Corrected On Site: []
-
-       Any person aggrieved by this notice or other action of the Baltimore City Health Department may request a hearing on the
-       matter. The request must be in writing; state the grounds on which the person is contesting the notice or other action; and
-    unless a different time is specified, be filed with the Commissioner within 10 days of the notice, decision, order, or other action.
-
-                                                                         [Health Code 2-302(b)]
-
+                           in good repair [10.15.03.21K(2)]. Ceiling not kept in good repair as required OBSERVED LOOSE
+                           FITTING TILES AND GAPS ALONG PIPES NEAR BACK DOOR OF FACILITY. Corrected On Site: []
 Person-in-charge                                      Inspector (Print)  Contact Number
-(Signature)                                       Inspector A   
-
-                                                                         Follow-up       YES NO  (circle one)        Follow-up Date
-
-BCHD Form #1217 - 1/2009;  1001 E. Fayette St., Baltimore, MD 21202; Tel: 410-396-4424                         Page  3  of            3
-
-                  1. Establishment Copy           2. Bureau of Food Control Copy         3. Sanitarian Copy             1150-26-87
-
+(Signature)
+                                                                         Follow-up       YES NO   (circle one)        Follow-up Date
+BCHD Form #1217 - 1/2009;            1001 E. Fayette St., Baltimore, MD 21202                Page  3   of          4
+                  1. Establishment Copy           2. Bureau of Food Control Copy         3. Sanitarian Copy               1150-26-87
+30                         The person-in-charge shall ensure that a wall, ceiling, door, window, skylight, and similar closure is kept
+                           clean [10.15.03.21K(1)]. Wall not kept clean as required OBSERVED BUILD UP ON WALLS
+                           THROUGHOUT FACILITY. Corrected On Site: []
+    Any person aggrieved by this notice or other action of the Baltimore City Health Department may request a hearing on the
+    matter. The request must be in writing; state the grounds on which the person is contesting the notice or other action; and
+    unless a different time is specified, be filed with the Commissioner within 10 days of the notice, decision, order, or other action.
+                                         [Health Code 2-302(b)]
+Person-in-charge                             Inspector (Print)  Contact Number
+(Signature)
+                                                                Follow-up       YES NO  (circle one)        Follow-up Date
+BCHD Form #1217 - 1/2009;  1001 E. Fayette St., Baltimore, MD 21202                Page  4   of          4
+                  1. Establishment Copy  2. Bureau of Food Control Copy         3. Sanitarian Copy              1150-26-87

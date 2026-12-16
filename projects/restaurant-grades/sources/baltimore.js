@@ -1,15 +1,13 @@
-import { decodeEntities } from "../fetch/html.js";
 import { cleanText, toIsoDate } from "../fetch/record.js";
 import { pdfToText } from "../fetch/tools.js";
 
 export const cities = [{ slug: "baltimore", name: "Baltimore", state: "MD", hasNotes: true }];
 
-const BASE_URL = "https://baltimoreportal.jadian.com/";
-const DISTRICT_COUNT = 14;
-const RESULTS_GRID = "ctl00$MainContent$GridViewPortal";
-const DETAIL_GRID = "ctl00$MainContent$GridViewReport";
-const DISTRICT_FIELD = "ctl00$FeaturedContent$ListDistrict";
-const MAX_REDIRECTS = 5;
+const API = "https://baltimoreportal.jadian.com/api/public-portal";
+const PAGE_SIZE = 100;
+const JSON_HEADERS = { "Content-Type": "application/json", Accept: "application/json" };
+const PDF_MAGIC = "%PDF";
+const LOG_EVERY = 100;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 const OBSERVATIONS_HEADER = "OBSERVATIONS AND CORRECTIVE ACTIONS";
 const SKIPPED_BLOCKS = [
@@ -21,33 +19,21 @@ const GUTTER = /^\s*(?:\d{1,2}[a-z]?(?=\s{2,}|$))?\s*(?:[^\x00-\x7F](?=\s|$))?/;
 const CORRECTED_ON_SITE = /Corrected\s+On\s+Site:\s*\[[^\]]*\]/;
 const CITATION = /\[\d/;
 
-function spanText(html, id) {
-	const match = html.match(new RegExp(`id="${id}"[^>]*>([^<]*)<`));
-	return match ? cleanText(decodeEntities(match[1])) : "";
+export function parseSearch(json) {
+	return {
+		total: json.totalCount,
+		facilities: json.facilities.map(facility => ({
+			facilityId: facility.facilityId,
+			restaurant: cleanText(facility.name),
+			address: cleanText(facility.streetAddress) || null,
+			latest: toIsoDate(facility.latestInspectionDate),
+			reportCount: facility.reportCount
+		}))
+	};
 }
 
-export function parseFormState(html) {
-	return Object.fromEntries([...html.matchAll(/<input type="hidden" name="(__[A-Z]+)" id="__[A-Z]+" value="([^"]*)"/g)].map(match => [match[1], decodeEntities(match[2])]));
-}
-
-export function parseFacilityGrid(html) {
-	return [...html.matchAll(/id="MainContent_GridViewPortal_lbllink_(\d+)"[^>]*__doPostBack\(&#39;([^&]+)&#39;/g)].map(([, index, target]) => ({
-		target,
-		restaurant: spanText(html, `MainContent_GridViewPortal_lblName_${index}`),
-		address: spanText(html, `MainContent_GridViewPortal_lblAddress_${index}`)
-	}));
-}
-
-export function hasPage(html, grid, page) {
-	return html.includes(`__doPostBack(&#39;${grid}&#39;,&#39;Page$${page}&#39;)`);
-}
-
-export function parseDetailGrid(html) {
-	return [...html.matchAll(/id="MainContent_GridViewReport_LinkButtonID_(\d+)"[^>]*__doPostBack\(&#39;([^&]+)&#39;,&#39;&#39;\)">([^<]+)</g)].map(([, index, target, date]) => {
-		const label = spanText(html, `MainContent_GridViewReport_lblName_${index}`);
-		const split = label.lastIndexOf(" - ");
-		return { target, date: toIsoDate(date), restaurant: cleanText(label.slice(0, split)), address: cleanText(label.slice(split + 3)) };
-	});
+export function parseReports(json) {
+	return json.map(report => ({ id: report.auditId, date: toIsoDate(report.inspectionDate), hasFile: report.hasFile }));
 }
 
 function observationText(text) {
@@ -93,93 +79,46 @@ export function parseBaltimoreReport(text) {
 	return { violations, notes: capitalRuns(section).join(" ").replace(/\s+([.,])/g, "$1") };
 }
 
-export function inspectionIds(inspections, counts = new Map()) {
-	return inspections.map(inspection => {
-		const key = `${inspection.restaurant}|${inspection.address}|${inspection.date}`;
-		const count = (counts.get(key) ?? 0) + 1;
-		counts.set(key, count);
-		return count === 1 ? key : `${key}|${count}`;
-	});
+async function getOk(http, url, options) {
+	const response = await http.request(url, { cache: false, ...options });
+	if (!response.ok) throw new Error(`${response.status} from ${url}`);
+	return response;
+}
+
+async function* searchFacilities(http) {
+	for (let page = 1; ; page++) {
+		const body = JSON.stringify({ filters: {}, page, pageSize: PAGE_SIZE });
+		const { total, facilities } = parseSearch((await getOk(http, `${API}/search`, { method: "POST", headers: JSON_HEADERS, body })).json());
+		yield* facilities;
+		if (!facilities.length || facilities.at(-1).reportCount === 0 || page * PAGE_SIZE >= total) return;
+	}
 }
 
 export async function fetchCity(slug, { since, http, write, has, log }) {
-	const cookies = new Map();
-	async function send(path, form) {
-		let url = BASE_URL + path;
-		for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-			const headers = { Cookie: [...cookies].map(([name, value]) => `${name}=${value}`).join("; ") };
-			const options = { cache: false, follow: false, headers };
-			if (form && hop === 0) {
-				headers["Content-Type"] = "application/x-www-form-urlencoded";
-				Object.assign(options, { method: "POST", body: new URLSearchParams(form).toString() });
-			}
-			const response = await http.request(url, options);
-			for (const cookie of response.headers.getSetCookie()) {
-				const [name, value] = cookie.split(";")[0].split("=");
-				cookies.set(name, value);
-			}
-			const location = response.headers.get("location");
-			if (response.status >= 300 && response.status < 400 && location) {
-				url = new URL(location, url).href;
+	const seen = new Set();
+	let facilityCount = 0;
+	let inspectionCount = 0;
+	for await (const facility of searchFacilities(http)) {
+		if (seen.has(facility.facilityId)) continue;
+		seen.add(facility.facilityId);
+		if (!facility.reportCount || !facility.latest || facility.latest < since) continue;
+		facilityCount++;
+		const reports = parseReports((await getOk(http, `${API}/facilities/${encodeURIComponent(facility.facilityId)}/reports`)).json());
+		for (const report of reports) {
+			if (!report.date || report.date < since || has(report.id)) continue;
+			if (!report.hasFile) {
+				log(`no file for report ${report.id}`);
 				continue;
 			}
-			if (response.status >= 500) throw new Error(`${response.status} from ${url}`);
-			return response;
-		}
-		throw new Error(`more than ${MAX_REDIRECTS} redirects from ${BASE_URL}${path}`);
-	}
-	async function sendForPage(path, form) {
-		const response = await send(path, form);
-		if (!response.ok) throw new Error(`${response.status} from ${response.url}`);
-		return response.text();
-	}
-	async function readFacility(facility, resultsState) {
-		const counts = new Map();
-		let response = await send("", { ...resultsState, __EVENTTARGET: facility.target, __EVENTARGUMENT: "" });
-		for (let page = 1; ; page++) {
-			if (!response.ok) {
-				log(`skipped reports page ${page} for ${facility.restaurant}: ${response.status}`);
-				return;
+			const pdf = (await getOk(http, `${API}/reports/${encodeURIComponent(report.id)}/download`)).body;
+			if (pdf.subarray(0, PDF_MAGIC.length).toString() !== PDF_MAGIC) {
+				log(`report ${report.id} is not a PDF`);
+				continue;
 			}
-			const detail = response.text();
-			const detailState = parseFormState(detail);
-			const inspections = parseDetailGrid(detail);
-			const ids = inspectionIds(inspections, counts);
-			for (const [index, inspection] of inspections.entries()) {
-				const id = ids[index];
-				if (inspection.date < since || has(id)) continue;
-				const report = await send("Detail.aspx", { ...detailState, __EVENTTARGET: inspection.target, __EVENTARGUMENT: "" });
-				if (!report.ok) {
-					log(`skipped report ${id}: ${report.status}`);
-					continue;
-				}
-				if (report.body.subarray(0, 4).toString() !== "%PDF") {
-					log(`no PDF report for ${id}`);
-					continue;
-				}
-				write({ id, restaurant: inspection.restaurant, address: inspection.address, date: inspection.date, score: null, result: null, ...parseBaltimoreReport(await pdfToText(report.body)) });
-			}
-			if (!inspections.length || inspections.at(-1).date < since || !hasPage(detail, DETAIL_GRID, page + 1)) return;
-			response = await send("Detail.aspx", { ...detailState, __EVENTTARGET: DETAIL_GRID, __EVENTARGUMENT: `Page$${page + 1}` });
+			write({ id: report.id, restaurant: facility.restaurant, address: facility.address, date: report.date, score: null, result: null, ...parseBaltimoreReport(await pdfToText(pdf)) });
+			inspectionCount++;
 		}
+		if (facilityCount % LOG_EVERY === 0) log(`${facilityCount} facilities, ${inspectionCount} inspections`);
 	}
-	const homeState = parseFormState(await sendForPage(""));
-	const visitedNames = new Set();
-	for (let number = 1; number <= DISTRICT_COUNT; number++) {
-		const district = String(number).padStart(2, "0");
-		let page = 1;
-		let results = await sendForPage("", { ...homeState, [DISTRICT_FIELD]: district, "ctl00$FeaturedContent$Button1": "Search" });
-		while (true) {
-			const resultsState = parseFormState(results);
-			for (const facility of parseFacilityGrid(results)) {
-				if (visitedNames.has(facility.restaurant)) continue;
-				visitedNames.add(facility.restaurant);
-				await readFacility(facility, resultsState);
-			}
-			if (!hasPage(results, RESULTS_GRID, page + 1)) break;
-			page++;
-			results = await sendForPage("", { ...resultsState, [DISTRICT_FIELD]: district, __EVENTTARGET: RESULTS_GRID, __EVENTARGUMENT: `Page$${page}` });
-		}
-		log(`district ${district}: ${page} pages, ${visitedNames.size} names read so far`);
-	}
+	log(`read ${facilityCount} facilities, ${inspectionCount} inspections`);
 }
