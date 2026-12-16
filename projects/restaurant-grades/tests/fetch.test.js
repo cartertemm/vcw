@@ -32,7 +32,7 @@ test("runCity writes new records in the window and marks the city done", async (
 		]),
 		city, rawDir, since: "2025-12-15", http: {}
 	});
-	assert.deepEqual(result, { slug: "testville", status: "done", count: 2, from: "2026-02-01", to: "2026-05-01" });
+	assert.deepEqual(result, { slug: "testville", status: "done", badRecords: 0, count: 2, from: "2026-02-01", to: "2026-05-01" });
 	assert.deepEqual((await lines(join(rawDir, "testville.jsonl"))).map(record => record.id), ["1", "3"]);
 	await access(join(rawDir, "testville.done"));
 });
@@ -56,4 +56,20 @@ test("runCity reports a failure with the reason and no done file", async () => {
 	assert.equal(result.status, "failed");
 	assert.match(result.reason, /403/);
 	await assert.rejects(access(join(rawDir, "testville.done")));
+});
+
+test("runCity skips and counts bad records and still finishes", async () => {
+	const rawDir = await mkdtemp(join(tmpdir(), "rg-raw-"));
+	const result = await runCity({
+		source: source([
+			{ id: 1, restaurant: "A", date: "2026-05-01" },
+			{ id: 2, restaurant: "", date: "2026-05-02" },
+			{ id: 3, restaurant: "C", date: "not a date" },
+			{ id: 4, restaurant: "D", date: "2026-06-01" }
+		]),
+		city, rawDir, since: "2025-12-15", http: {}
+	});
+	assert.equal(result.status, "done");
+	assert.equal(result.badRecords, 2);
+	assert.deepEqual((await lines(join(rawDir, "testville.jsonl"))).map(record => record.id), ["1", "4"]);
 });

@@ -10,6 +10,7 @@ const RAW_DIR = join(PROJECT_DIR, "raw");
 const SOURCES_DIR = join(PROJECT_DIR, "sources");
 const WINDOW_DAYS = 365;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const BAD_RECORD_LOG_LIMIT = 5;
 
 export function windowStart(today) {
 	return new Date(today.getTime() - WINDOW_DAYS * DAY_MS).toISOString().slice(0, 10);
@@ -33,8 +34,16 @@ export async function runCity({ source, city, rawDir, since, http, force = false
 	const ids = await readIds(jsonlPath);
 	const stream = createWriteStream(jsonlPath, { flags: "a" });
 	const log = message => console.log(`[${city.slug}] ${message}`);
+	let badRecords = 0;
 	const write = fields => {
-		const record = makeRecord(fields);
+		let record;
+		try {
+			record = makeRecord(fields);
+		} catch (error) {
+			badRecords++;
+			if (badRecords <= BAD_RECORD_LOG_LIMIT) log(`skipped bad record: ${error.message}`);
+			return;
+		}
 		if (record.date < since || ids.has(record.id)) return;
 		ids.add(record.id);
 		stream.write(JSON.stringify(record) + "\n");
@@ -43,10 +52,10 @@ export async function runCity({ source, city, rawDir, since, http, force = false
 		await source.fetchCity(city.slug, { since, http, write, has: id => ids.has(String(id)), log });
 		await new Promise(resolve => stream.end(resolve));
 		await writeFile(donePath, new Date().toISOString());
-		return { slug: city.slug, status: "done", ...await summarize(jsonlPath) };
+		return { slug: city.slug, status: "done", badRecords, ...await summarize(jsonlPath) };
 	} catch (error) {
 		await new Promise(resolve => stream.end(resolve));
-		return { slug: city.slug, status: "failed", reason: error.message, ...await summarize(jsonlPath) };
+		return { slug: city.slug, status: "failed", reason: error.message, badRecords, ...await summarize(jsonlPath) };
 	}
 }
 
@@ -74,7 +83,7 @@ async function main() {
 	const results = await Promise.all(chosen.map(({ source, city }) => runCity({ source, city, rawDir: RAW_DIR, since, http, force: wanted.length > 0 })));
 	for (const result of results) {
 		const range = result.count ? `${result.from} to ${result.to}` : "no rows";
-		console.log(`${result.slug.padEnd(16)} ${result.status.padEnd(8)} ${String(result.count).padStart(7)} inspections, ${range}${result.reason ? `. ${result.reason}` : ""}`);
+		console.log(`${result.slug.padEnd(16)} ${result.status.padEnd(8)} ${String(result.count).padStart(7)} inspections, ${range}${result.badRecords ? `, skipped ${result.badRecords} bad records` : ""}${result.reason ? `. ${result.reason}` : ""}`);
 	}
 	if (results.some(result => result.status === "failed")) process.exitCode = 1;
 }
