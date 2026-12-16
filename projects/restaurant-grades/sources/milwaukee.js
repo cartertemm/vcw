@@ -100,7 +100,9 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 		const page = await http.request(`${BASE}formFacility.xsp?id=${facility.unid}&module=Food`);
 		for (const { inspectionId, date } of parseFacilityPage(page.text())) {
 			if (date < since || has(inspectionId)) continue;
-			const parsed = parseInspectionPage((await http.request(inspectionUrl(facility.unid, inspectionId))).text());
+			const inspection = await http.request(inspectionUrl(facility.unid, inspectionId));
+			if (!inspection.ok) throw new Error(`inspection ${inspectionId} returned ${inspection.status}`);
+			const parsed = parseInspectionPage(inspection.text());
 			write({
 				id: inspectionId,
 				restaurant: facility.name,

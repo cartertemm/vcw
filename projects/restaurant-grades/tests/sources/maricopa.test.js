@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cities, parseInspectionPage, parsePermitPage, parseSearch } from "../../sources/maricopa.js";
+import { cities, fetchCity, parseInspectionPage, parsePermitPage, parseSearch } from "../../sources/maricopa.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/maricopa/${name}`, import.meta.url), "utf8");
 const permit = { permitId: "FD-00298", businessName: "Circle K", address: "410 N CENTER ST MESA AZ 85201", inspectionId: "INSP-018986-2026" };
@@ -63,4 +63,21 @@ test("parseInspectionPage handles a clean inspection", () => {
 test("parseInspectionPage falls back to the permit page date when the label is missing", () => {
 	const html = fixture("inspection-clean.html").replace('<span class="fw-bold">Inspection Date</span>', '<span class="fw-bold">Date</span>');
 	assert.equal(parseInspectionPage(html, { ...permit, date: "7/2/2026" }).date, "2026-07-02");
+});
+
+test("fetchCity throws instead of writing a record when an inspection page fails", async () => {
+	const response = (body, status) => ({ ok: status === 200, status, text: () => body, json: () => JSON.parse(body) });
+	const http = {
+		request: async url => {
+			if (url.endsWith("/Search/Results")) return response(fixture("search.json"), 200);
+			if (url.includes("/Permit/PermitResults/")) return response(fixture("permit.html"), 200);
+			return response("<html>Server error</html>", 500);
+		}
+	};
+	const written = [];
+	await assert.rejects(
+		fetchCity("mesa", { since: "2020-01-01", http, write: record => written.push(record), has: () => false, log: () => {} }),
+		/returned 500/
+	);
+	assert.deepEqual(written, []);
 });

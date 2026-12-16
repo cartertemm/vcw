@@ -104,6 +104,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 			const wanted = parsePermitPage(page.text()).filter(inspection => toIsoDate(inspection.date) >= since && !has(inspection.inspectionId));
 			for (const { inspectionId, date } of wanted) {
 				const inspection = await http.request(`${HOST}/Inspection/${permit.permitId}/${inspectionId}`);
+				if (!inspection.ok) throw new Error(`inspection ${inspectionId} returned ${inspection.status}`);
 				write(parseInspectionPage(inspection.text(), { ...permit, inspectionId, date }));
 			}
 		}

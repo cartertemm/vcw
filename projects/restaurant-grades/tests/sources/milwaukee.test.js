@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseFacilityPage, parseInspectionPage, parseSearch } from "../../sources/milwaukee.js";
+import { fetchCity, parseFacilityPage, parseInspectionPage, parseSearch } from "../../sources/milwaukee.js";
 
 const read = name => readFileSync(new URL(`../fixtures/milwaukee/${name}`, import.meta.url), "utf8");
 
@@ -44,4 +44,21 @@ test("keeps every Observation of a violation", () => {
 	const second = '<div><span class="label label-primary">Observation:</span>&nbsp;&nbsp;<span id="second">The ice scoop is stored on top of the machine.</span></div>';
 	const html = read("inspection-violation.html").replace('<div style="padding-top:15px;">', `${second}<div style="padding-top:15px;">`);
 	assert.equal(parseInspectionPage(html).notes, "Behind the top door of the ice machine located in the basement, the interior of the ice machine is visibly soiled. The ice scoop is stored on top of the machine.");
+});
+
+test("fetchCity throws instead of writing a record when an inspection page fails", async () => {
+	const response = (body, status) => ({ ok: status === 200, status, text: () => body, json: () => JSON.parse(body) });
+	const http = {
+		request: async url => {
+			if (url.includes("searchFacilities")) return response(url.includes("query=aa&") ? read("search.json") : "[]", 200);
+			if (url.includes("formFacility.xsp")) return response(read("facility.html"), 200);
+			return response("<html>Server error</html>", 500);
+		}
+	};
+	const written = [];
+	await assert.rejects(
+		fetchCity("milwaukee", { since: "2020-01-01", http, write: record => written.push(record), has: () => false, log: () => {} }),
+		/returned 500/
+	);
+	assert.deepEqual(written, []);
 });
