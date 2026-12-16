@@ -52,7 +52,7 @@ General Knowledge,boolean,easy,A group of crows is called a murder.,True,False
 General Knowledge,boolean,hard,Lightning never strikes the same place twice.,False,True
 General Knowledge,boolean,easy,Mount Kilimanjaro is located in Tanzania.,True,False
 General Knowledge,boolean,medium,Sound travels faster in air than in water.,False,True
-General Knowledge,boolean,easy,The Pacific Ocean is larger than all of Earth's land area combined.,True,False
+General Knowledge,boolean,easy,The Atlantic Ocean is larger than all of Earth's land area combined.,False,True
 General Knowledge,boolean,hard,An adult human has 32 teeth including wisdom teeth.,True,False
 General Knowledge,multiple,easy,Which fruit is traditionally used to make wine?,Grapes,Apples | Plums | Cherries
 General Knowledge,multiple,easy,What do you call a baby kangaroo?,Joey,Cub | Pup | Kit
@@ -240,13 +240,13 @@ General Knowledge,multiple,hard,What is the currency of South Korea?,Won,Yen | Y
 General Knowledge,multiple,hard,Which philosopher wrote The Republic?,Plato,Aristotle | Socrates | Epicurus
 General Knowledge,boolean,medium,The Atlantic Ocean is the largest ocean on Earth.,False,True
 General Knowledge,boolean,easy,Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza.,True,False
-General Knowledge,boolean,hard,The Earth completes one orbit around the Sun in about 365.25 days.,True,False
+General Knowledge,boolean,hard,The Earth completes one orbit around the Sun in about 300 days.,False,True
 General Knowledge,boolean,easy,Penguins live naturally at the North Pole.,False,True
 General Knowledge,boolean,medium,Sharks are fish.,True,False
 General Knowledge,boolean,easy,Dolphins breathe through gills.,False,True
 General Knowledge,boolean,hard,Sydney is the capital of Australia.,False,True
 General Knowledge,boolean,easy,The chemical symbol for silver is Ag.,True,False
-General Knowledge,boolean,medium,A spider's web is made of silk.,True,False
+General Knowledge,boolean,medium,A spider's web is made of keratin.,False,True
 General Knowledge,boolean,easy,Water boils at a lower temperature at high altitude than at sea level.,True,False
 General Knowledge,multiple,easy,Which shape has four equal sides and four right angles?,Square,Rectangle | Rhombus | Trapezoid
 General Knowledge,multiple,easy,How many hours are in a day?,24,12 | 36 | 48
@@ -283,7 +283,7 @@ General Knowledge,multiple,hard,What is the capital of Nigeria?,Abuja,Lagos | Ka
 General Knowledge,multiple,hard,Which ancient wonder was located in Alexandria?,Lighthouse of Alexandria,Hanging Gardens | Colossus of Rhodes | Temple of Artemis
 General Knowledge,boolean,easy,The Sahara is the largest desert in the world.,False,True
 General Knowledge,boolean,hard,Hawaii is the only US state that is made up entirely of islands.,True,False
-General Knowledge,boolean,easy,An octopus has blue blood.,True,False
+General Knowledge,boolean,easy,An octopus has only one heart.,False,True
 General Knowledge,boolean,medium,Gold is heavier than lead by volume.,True,False
 General Knowledge,boolean,easy,The Nile flows north.,True,False
 General Knowledge,boolean,hard,There are more than 20 time zones used around the world.,True,False
@@ -347,8 +347,8 @@ Celebrities,multiple,hard,Which director made the 1957 film The Seventh Seal?,In
 Celebrities,multiple,hard,Which actor won a posthumous Academy Award for Best Actor for the 1976 film Network?,Peter Finch,Heath Ledger | James Dean | Philip Seymour Hoffman
 Celebrities,boolean,medium,Marilyn Monroe was born with the name Marilyn Monroe.,False,True
 Celebrities,boolean,easy,Elvis Presley had a twin brother who died at birth.,True,False
-Celebrities,boolean,easy,Tom Hanks starred in the film Cast Away.,True,False
-Celebrities,boolean,medium,Audrey Hepburn was born in Belgium.,True,False
+Celebrities,boolean,easy,Tom Hanks starred in the film Gladiator.,False,True
+Celebrities,boolean,medium,Audrey Hepburn was born in the Netherlands.,False,True
 Celebrities,boolean,easy,Michael Jackson was a member of the Jackson 5.,True,False
 Celebrities,boolean,hard,Keanu Reeves was born in Canada.,False,True
 Celebrities,boolean,easy,Arnold Schwarzenegger was born in Austria.,True,False
@@ -356,8 +356,8 @@ Celebrities,boolean,medium,Elton John was knighted in 1998.,True,False
 Celebrities,boolean,easy,Bruce Lee was born in Hong Kong.,False,True
 Celebrities,boolean,hard,Ringo Starr was the lead guitarist of The Beatles.,False,True
 Celebrities,boolean,easy,"Walt Disney was born in Chicago, Illinois.",True,False
-Celebrities,boolean,medium,Dolly Parton wrote the song I Will Always Love You.,True,False
-Celebrities,boolean,easy,"The musician Prince was born in Minneapolis, Minnesota.",True,False
+Celebrities,boolean,medium,Whitney Houston wrote the song I Will Always Love You.,False,True
+Celebrities,boolean,easy,"The musician Prince was born in Detroit, Michigan.",False,True
 Celebrities,multiple,easy,Which actor voiced Woody in the Toy Story films?,Tom Hanks,Tim Allen | Billy Crystal | John Goodman
 Celebrities,multiple,easy,Which singer had the 1990s hit Baby One More Time?,Britney Spears,Christina Aguilera | Jessica Simpson | Mandy Moore
 Celebrities,multiple,easy,Which actor starred as Captain Jack Sparrow in Pirates of the Caribbean?,Johnny Depp,Orlando Bloom | Geoffrey Rush | Brad Pitt
@@ -441,8 +441,8 @@ Art,multiple,hard,Which artist created the mobile sculptures that hang and move 
 Art,multiple,hard,Which Spanish architect designed the Sagrada Familia?,Antoni Gaudi,Santiago Calatrava | Josep Puig i Cadafalch | Ricardo Bofill
 Art,multiple,hard,Which Italian Renaissance painter created The School of Athens?,Raphael,Michelangelo | Leonardo da Vinci | Titian
 Art,boolean,medium,Vincent van Gogh sold many paintings during his lifetime.,False,True
-Art,boolean,easy,The Mona Lisa is displayed in the Louvre museum.,True,False
-Art,boolean,easy,Pablo Picasso was born in Spain.,True,False
+Art,boolean,easy,The Mona Lisa is displayed in the Uffizi Gallery.,False,True
+Art,boolean,easy,Pablo Picasso was born in Italy.,False,True
 Art,boolean,medium,Impressionism started in France.,True,False
 Art,boolean,easy,Leonardo da Vinci painted The Starry Night.,False,True
 Art,boolean,hard,Salvador Dali was a Surrealist painter.,True,False
@@ -452,9 +452,9 @@ Art,boolean,easy,Andy Warhol was a leading figure in the pop art movement.,True,
 Art,boolean,hard,Frida Kahlo was born in Mexico.,True,False
 Art,boolean,easy,The Venus de Milo is missing both of her arms.,True,False
 Art,boolean,medium,Rembrandt was Dutch.,True,False
-Art,boolean,easy,Banksy is an artist known for stencil street art.,True,False
+Art,boolean,easy,Banksy is an artist best known for large marble sculptures.,False,True
 Art,boolean,hard,Georgia O'Keeffe painted The Scream.,False,True
-Art,boolean,easy,The Louvre Pyramid was designed by I. M. Pei.,True,False
+Art,boolean,easy,The Louvre Pyramid was designed by Frank Gehry.,False,True
 Art,multiple,easy,Which colors do you mix to make orange?,Red and yellow,Blue and yellow | Red and blue | Yellow and green
 Art,multiple,easy,What do you call a picture made by sticking pieces of paper or other materials onto a surface?,Collage,Mosaic | Etching | Sketch
 Art,multiple,easy,Which artist is known for painting The Sunflowers?,Vincent van Gogh,Paul Cezanne | Claude Monet | Henri Rousseau
@@ -491,7 +491,7 @@ Art,multiple,hard,Which Mannerist painter is known for The Burial of the Count o
 Art,boolean,medium,Jackson Pollock was a leading figure of Abstract Expressionism.,True,False
 Art,boolean,hard,Auguste Rodin sculpted The Thinker.,True,False
 Art,boolean,easy,The Acropolis is located in Rome.,False,True
-Art,boolean,medium,Vincent van Gogh was born in the Netherlands.,True,False
+Art,boolean,medium,Vincent van Gogh was born in Belgium.,False,True
 Art,boolean,easy,Edvard Munch was a Norwegian painter.,True,False
 General Knowledge,multiple,easy,Which animal is known to hibernate through the winter and is often associated with honey?,Bear,Wolf | Fox | Deer
 General Knowledge,multiple,easy,What is the fear of spiders called?,Arachnophobia,Acrophobia | Claustrophobia | Ophidiophobia
@@ -538,7 +538,7 @@ History,multiple,easy,In which city was President John F. Kennedy assassinated?,
 History,multiple,easy,The Renaissance began in which country?,Italy,France | England | Germany
 History,multiple,easy,Who was the first woman to fly solo across the Atlantic Ocean?,Amelia Earhart,Bessie Coleman | Harriet Quimby | Jacqueline Cochran
 History,boolean,easy,The Hundred Years' War lasted exactly 100 years.,False,True
-History,boolean,easy,The Roman Empire's capital city was Rome.,True,False
+History,boolean,easy,The Roman Empire's capital city was Athens.,False,True
 History,boolean,easy,The United States Declaration of Independence was adopted in 1776.,True,False
 History,multiple,medium,Who was the last Tsar of Russia?,Nicholas II,Alexander III | Peter the Great | Ivan the Terrible
 History,multiple,medium,Which Mongol leader founded the Mongol Empire?,Genghis Khan,Kublai Khan | Attila | Tamerlane
@@ -712,7 +712,7 @@ History,multiple,medium,Which country was the first to grant women the right to 
 History,multiple,medium,What was the Bay of Pigs invasion of 1961?,Failed invasion of Cuba by exiles,Soviet attack on Turkey | American attack on Panama | Cuban attack on Florida
 History,multiple,medium,Which German city was the site of trials of Nazi leaders after World War II?,Nuremberg,Munich | Hamburg | Dresden
 History,multiple,medium,Which scientist signed the 1939 letter to President Roosevelt warning about German atomic weapons research?,Albert Einstein,Niels Bohr | Marie Curie | Enrico Fermi
-History,boolean,medium,Hannibal was from Carthage.,True,False
+History,boolean,medium,Hannibal was from Sparta.,False,True
 History,boolean,medium,The Hundred Years' War ended with a French victory.,True,False
 History,boolean,medium,The Vikings reached North America before Columbus.,True,False
 History,boolean,medium,Queen Elizabeth I of England was the daughter of Henry VIII.,True,False
@@ -777,7 +777,7 @@ History,multiple,medium,Which battle of 1916 was fought between the British Navy
 History,multiple,medium,Which year did the Chinese Cultural Revolution begin?,1966,1949 | 1958 | 1976
 History,boolean,medium,Joan of Arc was burned at the stake.,True,False
 History,boolean,medium,The Mayflower sailed from England in 1620.,True,False
-History,boolean,medium,Abraham Lincoln was born in a log cabin in Kentucky.,True,False
+History,boolean,medium,Abraham Lincoln was born in a log cabin in Ohio.,False,True
 History,boolean,medium,The Roman Empire was ruled by kings throughout its history.,False,True
 History,boolean,medium,The Black Death reached Europe in the 14th century.,True,False
 History,multiple,hard,Which king of Prussia was nicknamed Old Fritz?,Frederick the Great,Frederick William I | Frederick III | Wilhelm I
@@ -829,7 +829,7 @@ History,multiple,medium,Which U.S. president resigned in 1974?,Richard Nixon,Ger
 History,multiple,medium,What scandal led to Richard Nixon's resignation?,Watergate,Teapot Dome | Iran-Contra | Whitewater
 History,multiple,medium,Which year was Mahatma Gandhi assassinated?,1948,1947 | 1950 | 1942
 History,boolean,medium,The Spanish flu originated in Spain.,False,True
-History,boolean,medium,Genghis Khan died in 1227.,True,False
+History,boolean,medium,Genghis Khan died in 1527.,False,True
 History,boolean,medium,The Battle of Hastings took place in England.,True,False
 History,boolean,medium,The Cold War ended with a direct military victory by the United States over the Soviet Union.,False,True
 History,multiple,hard,Which Frankish ruler was known as the Hammer and won at Tours?,Charles Martel,Pepin the Short | Clovis | Charlemagne
@@ -874,9 +874,9 @@ Politics,multiple,easy,What is the name of the lower house of the German parliam
 Politics,multiple,easy,What is the name of the Israeli parliament?,Knesset,Bundestag | Duma | Majlis
 Politics,multiple,easy,Which two political parties have dominated U.S. politics since the mid 1800s?,Democratic and Republican,Whig and Federalist | Labour and Conservative | Liberal and Green
 Politics,multiple,easy,"Which U.S. president served the shortest term, dying after about a month in 1841?",William Henry Harrison,James Garfield | Zachary Taylor | Warren Harding
-Politics,boolean,easy,True or false: The U.S. Senate has 100 members.,True,False
+Politics,boolean,easy,The U.S. Senate has 50 members.,False,True
 Politics,boolean,easy,The President of the United States is elected directly by popular vote alone.,False,True
-Politics,boolean,easy,Women gained the right to vote in the United States through the 19th Amendment.,True,False
+Politics,boolean,easy,Women gained the right to vote in the United States through the 15th Amendment.,False,True
 Politics,multiple,medium,Which U.S. Supreme Court case established judicial review in 1803?,Marbury v. Madison,McCulloch v. Maryland | Gibbons v. Ogden | Dred Scott v. Sandford
 Politics,multiple,medium,Who wrote most of the Declaration of Independence?,Thomas Jefferson,Benjamin Franklin | John Adams | George Washington
 Politics,multiple,medium,Which document were the Federalist Papers written to support?,U.S. Constitution,Declaration of Independence | Bill of Rights | Articles of Confederation
@@ -947,8 +947,8 @@ Politics,multiple,easy,What is the term for a government where power belongs to 
 Politics,multiple,easy,Which party is represented by the donkey symbol in the U.S.?,Democratic Party,Republican Party | Libertarian Party | Green Party
 Politics,multiple,easy,Which party is represented by the elephant symbol in the U.S.?,Republican Party,Democratic Party | Whig Party | Reform Party
 Politics,boolean,easy,True or false: Australia has a president.,False,True
-Politics,boolean,easy,The British monarch is also the head of the Church of England.,True,False
-Politics,boolean,easy,Abraham Lincoln belonged to the Republican Party.,True,False
+Politics,boolean,easy,The British monarch is also the head of the Catholic Church.,False,True
+Politics,boolean,easy,Abraham Lincoln belonged to the Democratic Party.,False,True
 Politics,multiple,medium,Which treaty created the European Union in 1992?,Maastricht Treaty,Treaty of Rome | Lisbon Treaty | Treaty of Paris
 Politics,multiple,medium,Which treaty established the European Economic Community in 1957?,Treaty of Rome,Maastricht Treaty | Treaty of Versailles | Treaty of Paris
 Politics,multiple,medium,Who was the last leader of the Soviet Union?,Mikhail Gorbachev,Boris Yeltsin | Leonid Brezhnev | Yuri Andropov
@@ -1263,12 +1263,12 @@ Geography,boolean,medium,Chile shares a land border with Peru.,True,False
 Geography,boolean,hard,Brazil shares a land border with Chile.,False,True
 Geography,boolean,medium,Mongolia is a landlocked country.,True,False
 Geography,boolean,easy,Istanbul is the capital of Turkey.,False,True
-Geography,boolean,easy,Russia spans both Europe and Asia.,True,False
-Geography,boolean,medium,The Nile flows north into the Mediterranean Sea.,True,False
+Geography,boolean,easy,Russia lies entirely within Asia.,False,True
+Geography,boolean,medium,The Nile flows south into the Indian Ocean.,False,True
 Geography,boolean,hard,The equator passes through Kenya.,True,False
 Geography,boolean,medium,The equator passes through India.,False,True
 Geography,boolean,medium,Lake Superior is the smallest of the Great Lakes by surface area.,False,True
-Geography,boolean,medium,Lake Baikal is located in Russia.,True,False
+Geography,boolean,medium,Lake Baikal is located in Kazakhstan.,False,True
 Geography,boolean,easy,Mount Kilimanjaro is located in Kenya.,False,True
 Geography,boolean,medium,New Zealand lies to the southeast of Australia.,True,False
 Geography,boolean,easy,Madagascar is part of the continent of Asia.,False,True
@@ -1383,7 +1383,7 @@ Geography,boolean,hard,Kazakhstan is the largest landlocked country in the world
 Geography,boolean,medium,Mount Etna is located on the island of Crete.,False,True
 Geography,boolean,easy,The Mississippi River flows into the Pacific Ocean.,False,True
 Geography,boolean,hard,The Congo River crosses the equator twice.,True,False
-Geography,boolean,medium,Finland shares a land border with Norway.,True,False
+Geography,boolean,medium,Finland shares a land border with Denmark.,False,True
 Geography,boolean,medium,Afghanistan is a landlocked country.,True,False
 Vehicles,multiple,easy,Which company manufactures the Mustang?,Ford,Chevrolet | Dodge | Toyota
 Vehicles,multiple,easy,Which company manufactures the Corvette?,Chevrolet,Ford | Dodge | Cadillac
@@ -1472,19 +1472,19 @@ Vehicles,multiple,medium,Which British company makes the Bonneville motorcycle?,
 Vehicles,multiple,hard,Who invented the pneumatic tyre in 1888?,John Boyd Dunlop,Charles Goodyear | Harvey Firestone | Andre Michelin
 Vehicles,boolean,easy,The Ford Model T was produced by Ford.,True,False
 Vehicles,boolean,medium,The Wright brothers made their first powered flight in 1913.,False,True
-Vehicles,boolean,easy,Concorde could fly faster than the speed of sound.,True,False
+Vehicles,boolean,easy,Concorde was built by Boeing.,False,True
 Vehicles,boolean,easy,The Boeing 747 has only two engines.,False,True
 Vehicles,boolean,easy,The Titanic sank in the North Atlantic.,True,False
 Vehicles,boolean,medium,A knot is a unit of distance.,False,True
 Vehicles,boolean,medium,The port side of a ship is the left side when facing the bow.,True,False
 Vehicles,boolean,hard,A diesel engine ignites its fuel by compression rather than by a spark plug.,True,False
 Vehicles,boolean,medium,The Volkswagen Beetle was first designed in Italy.,False,True
-Vehicles,boolean,easy,The Hindenburg was a German airship.,True,False
+Vehicles,boolean,easy,The Hindenburg was a British airship.,False,True
 Vehicles,boolean,easy,Ferrari is a German car manufacturer.,False,True
 Vehicles,boolean,easy,Lamborghini is an Italian car manufacturer.,True,False
 Vehicles,boolean,medium,The Spitfire was built by Boeing.,False,True
 Vehicles,boolean,easy,Honda is a South Korean company.,False,True
-Vehicles,boolean,easy,The Eurostar runs through the Channel Tunnel.,True,False
+Vehicles,boolean,easy,The Eurostar runs between England and Ireland.,False,True
 Vehicles,multiple,easy,Which Japanese company makes the Corolla?,Toyota,Honda | Subaru | Mazda
 Vehicles,multiple,medium,Which German company makes the M3 and X5?,BMW,Audi | Mercedes-Benz | Opel
 Vehicles,multiple,medium,Which type of aircraft has a rotating wing and can hover?,Helicopter,Glider | Biplane | Jet
@@ -1646,7 +1646,7 @@ Science & Nature,boolean,hard,Earth is closest to the Sun in early January.,True
 Science & Nature,boolean,medium,Water expands when it freezes.,True,False
 Science & Nature,boolean,medium,"Botanically, a banana is a berry.",True,False
 Science & Nature,boolean,medium,"Botanically, a strawberry is a true berry.",False,True
-Science & Nature,boolean,medium,Earth's core is made mostly of iron and nickel.,True,False
+Science & Nature,boolean,medium,Earth's core is made mostly of silicon and oxygen.,False,True
 Science & Nature,boolean,medium,A magnet attracts pure gold.,False,True
 Science & Nature,boolean,medium,The Milky Way is classified as a barred spiral galaxy.,True,False
 Science & Nature,boolean,medium,Hydrogen is the most abundant element in the Sun.,True,False
@@ -1655,7 +1655,7 @@ Science & Nature,boolean,medium,Fingernails keep growing after a person dies.,Fa
 Science & Nature,boolean,hard,Mature red blood cells in adult humans contain a nucleus.,False,True
 Science & Nature,boolean,medium,All metals are solid at room temperature.,False,True
 Science & Nature,boolean,medium,The Moon is slowly moving away from Earth.,True,False
-Science & Nature,boolean,hard,A lightning bolt is hotter than the surface of the Sun.,True,False
+Science & Nature,boolean,hard,A lightning bolt is cooler than the surface of the Sun.,False,True
 Science & Nature,multiple,easy,What is the process by which plants make food from sunlight called?,Photosynthesis,Respiration | Germination | Pollination
 Science & Nature,multiple,easy,Which gas do humans breathe out in greater amounts than they breathe in?,Carbon dioxide,Oxygen | Nitrogen | Helium
 Science & Nature,multiple,easy,What is the green pigment in plants called?,Chlorophyll,Carotene | Melanin | Keratin
@@ -1715,13 +1715,13 @@ Science & Nature,multiple,medium,Which gas law relates the pressure and volume o
 Science & Nature,multiple,medium,Which temperature scale has absolute zero as its zero point?,Kelvin,Celsius | Fahrenheit | Réaumur
 Science & Nature,multiple,medium,"What is absolute zero in degrees Celsius, to the nearest degree?",-273,-100 | -460 | -373
 Science & Nature,multiple,hard,At what temperature do the Celsius and Fahrenheit scales show the same number?,-40,0 | 32 | -32
-Science & Nature,boolean,easy,Plants produce oxygen during photosynthesis.,True,False
+Science & Nature,boolean,easy,Plants produce nitrogen during photosynthesis.,False,True
 Science & Nature,boolean,medium,Viruses are made of cells.,False,True
 Science & Nature,boolean,easy,All bacteria are harmful to humans.,False,True
 Science & Nature,boolean,medium,Humans normally have 23 pairs of chromosomes.,True,False
 Science & Nature,boolean,medium,Zero is a prime number.,False,True
 Science & Nature,boolean,medium,The number 1 is a prime number.,False,True
-Science & Nature,boolean,medium,Earth's seasons are caused by the tilt of its axis.,True,False
+Science & Nature,boolean,medium,Earth's seasons are caused by changes in its distance from the Sun.,False,True
 Science & Nature,boolean,medium,The distance between Earth and the Sun is the main cause of the seasons.,False,True
 Science & Nature,boolean,hard,Venus rotates in the opposite direction to most planets in our solar system.,True,False
 Science & Nature,multiple,medium,What is the chemical symbol for zinc?,Zn,Zi | Zc | Z
@@ -1892,14 +1892,14 @@ Animals,multiple,hard,Which animal makes the longest annual migration of any bir
 Animals,multiple,hard,Which animal has the largest brain of any animal?,Sperm whale,Blue whale | African elephant | Orca
 Animals,multiple,hard,Which extinct flightless bird was native to New Zealand?,Moa,Dodo | Elephant bird | Great auk
 Animals,boolean,easy,Dolphins are fish.,False,True
-Animals,boolean,easy,A whale is a mammal.,True,False
+Animals,boolean,easy,A whale is a fish.,False,True
 Animals,boolean,easy,Penguins can fly.,False,True
 Animals,boolean,easy,Spiders have eight legs.,True,False
 Animals,boolean,medium,Goldfish have a three-second memory.,False,True
 Animals,boolean,medium,Ostriches bury their heads in the sand when frightened.,False,True
 Animals,boolean,medium,Camels store water in their humps.,False,True
 Animals,boolean,medium,Bulls are angered by the color red.,False,True
-Animals,boolean,medium,Sharks have skeletons made of cartilage instead of bone.,True,False
+Animals,boolean,medium,Sharks have skeletons made of bone.,False,True
 Animals,boolean,easy,Koalas are bears.,False,True
 Animals,boolean,medium,Giant pandas are bears.,True,False
 Animals,boolean,medium,The platypus lays eggs.,True,False
@@ -1912,7 +1912,7 @@ Animals,boolean,medium,No two tigers have exactly the same stripe pattern.,True,
 Animals,boolean,easy,Slugs are insects.,False,True
 Animals,boolean,hard,Owls can rotate their heads a full 360 degrees.,False,True
 Animals,boolean,medium,An elephant's trunk contains bones.,False,True
-Animals,boolean,easy,Frogs are amphibians.,True,False
+Animals,boolean,easy,Frogs are reptiles.,False,True
 Animals,boolean,easy,Snakes are reptiles.,True,False
 Animals,boolean,medium,All spiders spin webs to catch their prey.,False,True
 Animals,boolean,medium,Male lions do most of the hunting for their pride.,False,True
@@ -1944,7 +1944,7 @@ Science & Nature,multiple,easy,Approximately how many days does Earth take to or
 Science & Nature,multiple,easy,Approximately how many hours does Earth take to rotate once on its axis?,24,12 | 48 | 36
 Science & Nature,boolean,easy,Water is made of hydrogen and oxygen.,True,False
 Science & Nature,boolean,medium,Rust is a form of iron oxide.,True,False
-Science & Nature,boolean,medium,Salt water freezes at a lower temperature than fresh water.,True,False
+Science & Nature,boolean,medium,Salt water freezes at a higher temperature than fresh water.,False,True
 Animals,multiple,medium,What is the name of a beaver's home?,Lodge,Den | Burrow | Nest
 Animals,multiple,medium,What is a rabbit colony's underground home called?,Warren,Den | Sett | Lodge
 Animals,multiple,medium,What is a badger's home called?,Sett,Warren | Lodge | Drey
@@ -2017,12 +2017,12 @@ Science: Computers,multiple,medium,How many bits are in an IPv6 address?,128,64 
 Science: Computers,multiple,medium,What is the default port number for HTTP?,80,443 | 21 | 25
 Science: Computers,multiple,medium,What is the default port number for HTTPS?,443,80 | 8080 | 22
 Science: Computers,multiple,medium,What is the default port number for SSH?,22,23 | 21 | 25
-Science: Computers,boolean,easy,Binary code uses only the digits 0 and 1.,True,False
+Science: Computers,boolean,easy,Binary code uses only the digits 1 and 2.,False,True
 Science: Computers,boolean,easy,The Python programming language is named after a type of snake.,False,True
 Science: Computers,boolean,easy,A byte consists of 8 bits.,True,False
 Science: Computers,boolean,easy,Linux is a proprietary operating system owned by Microsoft.,False,True
 Science: Computers,boolean,easy,HTML is a programming language used to run databases.,False,True
-Science: Computers,boolean,medium,Tim Berners-Lee invented the World Wide Web while working at CERN.,True,False
+Science: Computers,boolean,medium,Tim Berners-Lee invented the World Wide Web while working at NASA.,False,True
 Science: Computers,boolean,medium,The first computer mouse was made of wood.,True,False
 Science: Computers,boolean,medium,The programming language Java is the same as JavaScript.,False,True
 Science: Computers,boolean,medium,Ada Lovelace is often credited with writing the first algorithm intended for a machine.,True,False
@@ -2173,9 +2173,9 @@ Science: Mathematics,multiple,easy,How many zeros are in one million?,6,5 | 7 | 
 Science: Mathematics,multiple,easy,How many vertices does a cube have?,8,6 | 10 | 12
 Science: Mathematics,multiple,easy,"What is the median of the numbers 3, 7, 9?",7,6 | 9 | 19
 Science: Mathematics,multiple,easy,"What is the mean of 2, 4, 6, 8?",5,4 | 6 | 5.5
-Science: Mathematics,boolean,easy,Zero is an even number.,True,False
-Science: Mathematics,boolean,easy,A square is a type of rectangle.,True,False
-Science: Mathematics,boolean,easy,The sum of the angles in a triangle is 180 degrees.,True,False
+Science: Mathematics,boolean,easy,Zero is an odd number.,False,True
+Science: Mathematics,boolean,easy,Every rectangle is a square.,False,True
+Science: Mathematics,boolean,easy,"In flat (Euclidean) geometry, the sum of the angles in a triangle is 360 degrees.",False,True
 Science: Mathematics,boolean,easy,A triangle can have two right angles in Euclidean geometry.,False,True
 Science: Mathematics,boolean,easy,Pi is a rational number.,False,True
 Science: Mathematics,multiple,medium,"What is the sum of the interior angles of a hexagon, in degrees?",720,540 | 900 | 1080
@@ -2363,7 +2363,7 @@ Science: Gadgets,boolean,easy,The PlayStation is made by Microsoft.,False,True
 Science: Gadgets,boolean,easy,Bluetooth is a short range wireless technology.,True,False
 Science: Gadgets,boolean,easy,A drone must always be controlled by a pilot sitting inside it.,False,True
 Science: Gadgets,boolean,easy,A GPS receiver determines its position using signals from satellites.,True,False
-Science: Gadgets,boolean,easy,The first Apple iPod was released in 2001.,True,False
+Science: Gadgets,boolean,easy,The first Apple iPod was released in 1995.,False,True
 Science: Gadgets,boolean,easy,The Game Boy was made by Sega.,False,True
 Science: Gadgets,boolean,medium,"The first Android phone, the HTC Dream, was released in 2008.",True,False
 Science: Gadgets,boolean,medium,The original Sony Walkman played compact discs.,False,True
@@ -2424,7 +2424,7 @@ Science: Gadgets,multiple,hard,"What was the name of the first digital watch, in
 Science: Computers,boolean,medium,The first computer programmer is commonly said to be Ada Lovelace.,True,False
 Science: Computers,boolean,easy,The Internet and the World Wide Web are the same thing.,False,True
 Science: Computers,boolean,medium,Python uses indentation to define code blocks.,True,False
-Science: Computers,boolean,medium,"In binary, the number 10 represents the decimal number 2.",True,False
+Science: Computers,boolean,medium,"In binary, the number 10 represents the decimal number 3.",False,True
 Science: Computers,boolean,hard,The first version of Unix was written in assembly language.,True,False
 Science: Computers,boolean,medium,The command line interface existed before graphical user interfaces.,True,False
 Science: Computers,boolean,easy,A megabyte is larger than a gigabyte.,False,True
@@ -2460,13 +2460,13 @@ Entertainment: Music,boolean,medium,The timpani are also called kettledrums.,Tru
 Entertainment: Music,boolean,medium,Jimi Hendrix was left-handed.,True,False
 Entertainment: Music,boolean,easy,"Mozart composed the opera ""Carmen"".",False,True
 Entertainment: Music,boolean,easy,The harp is a woodwind instrument.,False,True
-Entertainment: Music,boolean,medium,"""Amazing Grace"" was written by John Newton.",True,False
-Entertainment: Music,boolean,medium,The piano was invented in Italy.,True,False
+Entertainment: Music,boolean,medium,"""Amazing Grace"" was written by John Wesley.",False,True
+Entertainment: Music,boolean,medium,The piano was invented in Germany.,False,True
 Entertainment: Music,boolean,medium,"Elvis Presley was born in Memphis, Tennessee.",False,True
 Entertainment: Music,boolean,medium,A clarinet normally uses a single reed.,True,False
 Entertainment: Music,boolean,easy,Freddie Mercury was the drummer of Queen.,False,True
 Entertainment: Music,boolean,medium,Tchaikovsky was born in Poland.,False,True
-Entertainment: Music,boolean,medium,Chopin was born in Poland.,True,False
+Entertainment: Music,boolean,medium,Chopin was born in France.,False,True
 Entertainment: Music,boolean,easy,The oboe is a brass instrument.,False,True
 Entertainment: Music,boolean,hard,"The Beatles' first UK number one single was ""Love Me Do"".",False,True
 Entertainment: Music,boolean,medium,The band Queen was formed in London.,True,False
@@ -2480,7 +2480,7 @@ Entertainment: Music,boolean,easy,"The song ""Yesterday"" is by The Beatles.",Tr
 Entertainment: Music,boolean,easy,The tuba is higher in pitch than the trumpet.,False,True
 Entertainment: Music,boolean,easy,Sitar is an instrument from India.,True,False
 Entertainment: Music,boolean,easy,Beethoven wrote nine symphonies.,True,False
-Entertainment: Music,boolean,easy,The Magic Flute was composed by Mozart.,True,False
+Entertainment: Music,boolean,easy,The Magic Flute was composed by Beethoven.,False,True
 Entertainment: Music,boolean,medium,ABBA's name is made from the initials of the band members' first names.,True,False
 Entertainment: Music,boolean,easy,Ed Sheeran is from Ireland.,False,True
 Entertainment: Music,boolean,easy,Bob Marley was born in Jamaica.,True,False
@@ -2811,19 +2811,19 @@ Entertainment: Musicals & Theatres,boolean,easy,Kabuki is a form of theatre from
 Entertainment: Musicals & Theatres,boolean,medium,"""A Doll's House"" was written by Henrik Ibsen.",True,False
 Entertainment: Musicals & Theatres,boolean,medium,Arthur Miller was married to Marilyn Monroe.,True,False
 Entertainment: Musicals & Theatres,boolean,easy,"""Hamilton"" was written by Lin-Manuel Miranda.",True,False
-Entertainment: Musicals & Theatres,boolean,medium,"""Cabaret"" is set in Berlin.",True,False
+Entertainment: Musicals & Theatres,boolean,medium,"""Cabaret"" is set in Paris.",False,True
 Entertainment: Musicals & Theatres,boolean,easy,Romeo and Juliet is a comedy.,False,True
 Entertainment: Musicals & Theatres,boolean,medium,"Sophocles wrote ""Antigone"".",True,False
 Entertainment: Musicals & Theatres,boolean,easy,"""Macbeth"" is set in Scotland.",True,False
 Entertainment: Musicals & Theatres,boolean,hard,The Globe Theatre in London was originally built in the 1590s.,True,False
-Entertainment: Musicals & Theatres,boolean,medium,"The musical ""Cats"" is based on poems by T. S. Eliot.",True,False
+Entertainment: Musicals & Theatres,boolean,medium,"The musical ""Cats"" is based on poems by Rudyard Kipling.",False,True
 Entertainment: Musicals & Theatres,boolean,medium,"The musical ""Hairspray"" is set in Baltimore.",True,False
-Entertainment: Musicals & Theatres,boolean,easy,"""Grease"" is set in the 1950s.",True,False
+Entertainment: Musicals & Theatres,boolean,easy,"""Grease"" is set in the 1970s.",False,True
 Entertainment: Musicals & Theatres,boolean,medium,Oscar Wilde was born in Ireland.,True,False
 Entertainment: Musicals & Theatres,boolean,hard,"""The Lion King"" musical opened on Broadway in 1997.",True,False
 Entertainment: Musicals & Theatres,boolean,medium,"""Waiting for Godot"" was written by Harold Pinter.",False,True
 Entertainment: Musicals & Theatres,boolean,medium,"""The Mousetrap"" was written by Arthur Conan Doyle.",False,True
-Entertainment: Musicals & Theatres,boolean,easy,Hamlet is a play by William Shakespeare.,True,False
+Entertainment: Musicals & Theatres,boolean,easy,Hamlet is a play by Christopher Marlowe.,False,True
 Entertainment: Musicals & Theatres,boolean,easy,"""The Phantom of the Opera"" was composed by Andrew Lloyd Webber.",True,False
 Entertainment: Musicals & Theatres,boolean,medium,"""Les Miserables"" is set in Victorian England.",False,True
 Entertainment: Musicals & Theatres,multiple,hard,"Which Gilbert and Sullivan work features ""I Am the Very Model of a Modern Major-General""?",The Pirates of Penzance,The Mikado | H.M.S. Pinafore | The Gondoliers
@@ -3014,7 +3014,7 @@ Entertainment: Film,multiple,easy,Which actor provided the voice of Darth Vader 
 Entertainment: Film,boolean,easy,The 1994 film The Lion King was produced by Pixar.,False,True
 Entertainment: Film,boolean,medium,Alfred Hitchcock won the Academy Award for Best Director.,False,True
 Entertainment: Film,boolean,easy,"In the original Star Wars trilogy, Darth Vader is revealed to be Luke Skywalker's father.",True,False
-Entertainment: Film,boolean,medium,Titanic (1997) won 11 Academy Awards.,True,False
+Entertainment: Film,boolean,medium,Titanic (1997) won 5 Academy Awards.,False,True
 Entertainment: Film,boolean,medium,Psycho (1960) was filmed in color.,False,True
 Entertainment: Film,boolean,medium,Citizen Kane won the Academy Award for Best Picture.,False,True
 Entertainment: Film,boolean,medium,Snow White and the Seven Dwarfs (1937) was Walt Disney's first full-length animated feature.,True,False
@@ -3205,10 +3205,10 @@ Entertainment: Film,boolean,medium,Katharine Hepburn won four Academy Awards for
 Entertainment: Film,boolean,hard,Charlie Chaplin directed the 1940 film The Great Dictator.,True,False
 Entertainment: Film,boolean,hard,The 1927 film The Jazz Singer is widely recognized as the first feature-length film with synchronized dialogue sequences.,True,False
 Entertainment: Film,boolean,hard,Kubrick's film A Clockwork Orange is based on a novel by Anthony Burgess.,True,False
-Entertainment: Film,boolean,hard,Francis Ford Coppola's Apocalypse Now is loosely based on Joseph Conrad's Heart of Darkness.,True,False
+Entertainment: Film,boolean,hard,Francis Ford Coppola's Apocalypse Now is loosely based on Herman Melville's Moby-Dick.,False,True
 Entertainment: Film,boolean,medium,The Matrix (1999) was directed by the Wachowskis.,True,False
 Entertainment: Film,boolean,medium,The 1975 film Jaws was Steven Spielberg's first feature film.,False,True
-Entertainment: Film,boolean,medium,"In Pixar's Toy Story, Andy's toys include a Tyrannosaurus rex named Rex.",True,False
+Entertainment: Film,boolean,medium,"In Pixar's Toy Story, Andy's toys include a Stegosaurus named Rex.",False,True
 Entertainment: Film,boolean,medium,Spirited Away was produced by Studio Ghibli.,True,False
 Entertainment: Film,boolean,medium,The first Pirates of the Caribbean film was based on a Disney theme park ride.,True,False
 Entertainment: Film,boolean,medium,The Sound of Music won the Academy Award for Best Picture.,True,False
@@ -3434,14 +3434,14 @@ Entertainment: Television,boolean,easy,Friends is set in Chicago.,False,True
 Entertainment: Television,boolean,easy,SpongeBob SquarePants is an animated series.,True,False
 Entertainment: Television,boolean,easy,"In Doctor Who, the TARDIS is bigger on the inside than on the outside.",True,False
 Entertainment: Television,boolean,easy,Game of Thrones is based on a series of novels.,True,False
-Entertainment: Television,boolean,easy,The Office (US) is a remake of a British series.,True,False
+Entertainment: Television,boolean,easy,The Office (US) is a remake of an Australian series.,False,True
 Entertainment: Television,boolean,easy,Stranger Things is set in Indiana.,True,False
 Entertainment: Television,boolean,easy,"Breaking Bad is set in Albuquerque, New Mexico.",True,False
 Entertainment: Television,boolean,easy,The Big Bang Theory features a character named Sheldon Cooper.,True,False
 Entertainment: Television,boolean,easy,The Walking Dead is a comedy series.,False,True
 Entertainment: Television,boolean,medium,Seinfeld was often described as a show about nothing.,True,False
 Entertainment: Television,boolean,medium,Cheers is set in a bar in New York City.,False,True
-Entertainment: Television,boolean,medium,The sitcom M*A*S*H ran for more than 10 seasons.,True,False
+Entertainment: Television,boolean,medium,The sitcom M*A*S*H ran for only 3 seasons.,False,True
 Entertainment: Television,boolean,medium,The Sopranos aired on HBO.,True,False
 Entertainment: Television,boolean,medium,Breaking Bad aired on HBO.,False,True
 Entertainment: Television,boolean,medium,Game of Thrones aired on Netflix.,False,True
@@ -3450,13 +3450,13 @@ Entertainment: Television,boolean,medium,The Twilight Zone was created by Rod Se
 Entertainment: Television,boolean,medium,Mad Men aired on AMC.,True,False
 Entertainment: Television,boolean,medium,Stranger Things is a Netflix original series.,True,False
 Entertainment: Television,boolean,medium,The Crown is a Netflix original series.,True,False
-Entertainment: Television,boolean,medium,Fawlty Towers consists of only 12 episodes.,True,False
+Entertainment: Television,boolean,medium,Fawlty Towers consists of more than 50 episodes.,False,True
 Entertainment: Television,boolean,medium,The Mandalorian is set in the Star Wars universe.,True,False
 Entertainment: Television,boolean,medium,Futurama was created by Matt Groening.,True,False
 Entertainment: Television,boolean,hard,The first episode of The Simpsons as a regular series aired in 1989.,True,False
-Entertainment: Television,boolean,hard,The character Frasier Crane first appeared on Cheers.,True,False
+Entertainment: Television,boolean,hard,The character Frasier Crane first appeared on Wings.,False,True
 Entertainment: Television,boolean,hard,Friends ran for 10 seasons.,True,False
-Entertainment: Television,boolean,hard,The British series The Office was created by Ricky Gervais and Stephen Merchant.,True,False
+Entertainment: Television,boolean,hard,The British series The Office was created by Rowan Atkinson and Richard Curtis.,False,True
 Entertainment: Television,boolean,hard,The Wire aired on Showtime.,False,True
 Entertainment: Television,boolean,hard,The TV series Dallas was set in Houston.,False,True
 Entertainment: Television,boolean,hard,Seinfeld ran for 9 seasons.,True,False
@@ -3599,7 +3599,7 @@ Entertainment: Video Games,boolean,medium,Fortnite was first released as a battl
 Entertainment: Video Games,boolean,hard,The Sega Dreamcast was the last home console made by Sega.,True,False
 Entertainment: Video Games,boolean,medium,Mario first appeared in the arcade game Donkey Kong.,True,False
 Entertainment: Video Games,boolean,medium,The original PlayStation console used cartridges as its main game medium.,False,True
-Entertainment: Video Games,boolean,medium,The Xbox 360 was released before the PlayStation 3.,True,False
+Entertainment: Video Games,boolean,medium,The PlayStation 3 was released before the Xbox 360.,False,True
 Entertainment: Video Games,multiple,easy,"In Super Mario Bros., what is the first enemy you meet in World 1-1?",Goomba,Koopa Troopa | Piranha Plant | Bullet Bill
 Entertainment: Video Games,multiple,easy,Which power-up makes Mario temporarily invincible?,Super Star,Super Mushroom | Fire Flower | Super Leaf
 Entertainment: Video Games,multiple,easy,Which Mario Kart item targets the player in first place?,Blue Shell,Banana Peel | Green Shell | Bob-omb
@@ -3861,7 +3861,7 @@ Entertainment: Video Games,boolean,easy,Grand Theft Auto V was released on the o
 Entertainment: Video Games,boolean,medium,Mewtwo was created from the DNA of Mew in the Pokémon games.,True,False
 Entertainment: Video Games,boolean,easy,There were 151 Pokémon in the original Pokémon Red and Blue games.,True,False
 Entertainment: Video Games,boolean,easy,Crash Bandicoot is a koala.,False,True
-Entertainment: Video Games,boolean,easy,The Xbox was Microsoft's first video game console.,True,False
+Entertainment: Video Games,boolean,easy,The Xbox 360 was Microsoft's first video game console.,False,True
 Entertainment: Video Games,boolean,easy,Roblox is developed by Mojang.,False,True
 Entertainment: Video Games,boolean,easy,Portal was developed by Valve.,True,False
 Entertainment: Video Games,boolean,easy,Tracer from Overwatch is British.,True,False
@@ -3954,9 +3954,9 @@ Entertainment: Video Games,boolean,easy,Pikachu is an Electric-type Pokémon.,Tr
 Entertainment: Video Games,boolean,easy,Link is the princess of Hyrule.,False,True
 Entertainment: Video Games,boolean,medium,Super Mario Bros. was released for the Nintendo Entertainment System.,True,False
 Entertainment: Video Games,boolean,medium,The Legend of Zelda: Breath of the Wild was also released on the Wii U.,True,False
-Entertainment: Video Games,boolean,hard,The original Resident Evil was released on the PlayStation in 1996.,True,False
+Entertainment: Video Games,boolean,hard,The original Resident Evil was released on the Nintendo 64 in 1996.,False,True
 Entertainment: Video Games,boolean,medium,"In Portal, the player character is named Chell.",True,False
-Entertainment: Video Games,boolean,medium,Gordon Freeman is a theoretical physicist.,True,False
+Entertainment: Video Games,boolean,medium,Gordon Freeman is a medical doctor.,False,True
 Entertainment: Video Games,boolean,medium,The Witcher video games are based on a series of books by Andrzej Sapkowski.,True,False
 Entertainment: Video Games,boolean,easy,"In Fortnite, players can build structures.",True,False
 Entertainment: Video Games,boolean,medium,Sonic the Hedgehog is a Nintendo character.,False,True
@@ -4164,13 +4164,13 @@ Entertainment: Books,boolean,medium,"""The Hobbit"" was published before ""The L
 Entertainment: Books,boolean,easy,"Roald Dahl wrote ""The BFG"".",True,False
 Entertainment: Books,boolean,easy,"Jane Austen wrote ""Wuthering Heights"".",False,True
 Entertainment: Books,boolean,easy,Mark Twain's real name was Samuel Clemens.,True,False
-Entertainment: Books,boolean,easy,"""Moby-Dick"" is about a giant white whale.",True,False
+Entertainment: Books,boolean,easy,"""Moby-Dick"" is about a giant white shark.",False,True
 Entertainment: Books,boolean,medium,George Orwell's real name was Eric Blair.,True,False
 Entertainment: Books,boolean,medium,"The novel ""Dracula"" is told mainly through letters, diary entries and newspaper clippings.",True,False
 Entertainment: Books,boolean,medium,"""Don Quixote"" was written by Gabriel Garcia Marquez.",False,True
-Entertainment: Books,boolean,medium,Lewis Carroll's real name was Charles Dodgson.,True,False
+Entertainment: Books,boolean,medium,Lewis Carroll's real name was Charles Dickens.,False,True
 Entertainment: Books,boolean,medium,Agatha Christie created the detective Sherlock Holmes.,False,True
-Entertainment: Books,boolean,medium,"""The Catcher in the Rye"" is narrated by a character named Holden Caulfield.",True,False
+Entertainment: Books,boolean,medium,"""The Catcher in the Rye"" is narrated by a character named Jay Gatsby.",False,True
 Entertainment: Books,boolean,medium,"Leo Tolstoy wrote ""Crime and Punishment"".",False,True
 Entertainment: Books,multiple,medium,"Which Agatha Christie detective is Belgian and known for his ""little grey cells""?",Hercule Poirot,Miss Marple | Tommy Beresford | Parker Pyne
 Entertainment: Books,multiple,medium,What is the name of the elderly amateur detective created by Agatha Christie who lives in St Mary Mead?,Miss Marple,Hercule Poirot | Lady Bracknell | Miss Silver
@@ -4215,7 +4215,7 @@ Entertainment: Comics,multiple,easy,"Which strongman carries menhirs in the ""As
 Entertainment: Comics,multiple,easy,What does Popeye eat to gain super strength?,Spinach,Broccoli | Kale | Cabbage
 Entertainment: Comics,multiple,easy,Which comic character is a merc with a mouth named Wade Wilson?,Deadpool,Cable | Venom | Punisher
 Entertainment: Comics,multiple,easy,Which Marvel hero is a blind lawyer by day?,Daredevil,Doctor Strange | Moon Knight | Iron Fist
-Entertainment: Comics,boolean,easy,Stan Lee co-created Spider-Man.,True,False
+Entertainment: Comics,boolean,easy,Stan Lee co-created Superman.,False,True
 Entertainment: Comics,multiple,medium,Who created Superman?,Jerry Siegel and Joe Shuster,Bob Kane and Bill Finger | Stan Lee and Jack Kirby | Joe Simon and Jack Kirby
 Entertainment: Comics,multiple,medium,Who created Batman?,Bob Kane and Bill Finger,Jerry Siegel and Joe Shuster | Stan Lee and Steve Ditko | Will Eisner and Jack Cole
 Entertainment: Comics,multiple,medium,In which year did Superman first appear in Action Comics #1?,1938,1929 | 1945 | 1952
@@ -4340,8 +4340,8 @@ Entertainment: Japanese Anime & Manga,multiple,easy,What is the Japanese word fo
 Entertainment: Japanese Anime & Manga,multiple,easy,In which direction are traditional Japanese manga read?,Right to left,Left to right | Top to bottom only | Diagonal
 Entertainment: Japanese Anime & Manga,multiple,easy,What is the name for Japanese manga artists?,Mangaka,Animators | Sumi-e masters | Otaku
 Entertainment: Japanese Anime & Manga,boolean,easy,"The word ""otaku"" in Japanese refers to someone with an obsessive interest, often in anime or manga.",True,False
-Entertainment: Japanese Anime & Manga,boolean,easy,"""Pokemon"" originated in Japan.",True,False
-Entertainment: Japanese Anime & Manga,boolean,easy,"Studio Ghibli produced ""Spirited Away"".",True,False
+Entertainment: Japanese Anime & Manga,boolean,easy,"""Pokemon"" originated in South Korea.",False,True
+Entertainment: Japanese Anime & Manga,boolean,easy,"Toei Animation produced ""Spirited Away"".",False,True
 Entertainment: Japanese Anime & Manga,multiple,easy,"Who is the main character of ""Spy x Family"" who can read minds?",Anya Forger,Yor Forger | Loid Forger | Damian Desmond
 Entertainment: Japanese Anime & Manga,multiple,easy,"What is the main character of ""Chainsaw Man"" called?",Denji,Aki Hayakawa | Power | Makima
 Entertainment: Japanese Anime & Manga,multiple,easy,What is the name of Denji's chainsaw devil companion?,Pochita,Cerberus | Kobeni | Beam
@@ -4431,7 +4431,7 @@ Entertainment: Japanese Anime & Manga,multiple,medium,"What does ""senpai"" mean
 Entertainment: Japanese Anime & Manga,multiple,medium,"What does ""OVA"" stand for in anime?",Original Video Animation,Original Visual Art | Official Video Anthology | Online Video Anime
 Entertainment: Japanese Anime & Manga,boolean,medium,"Osamu Tezuka created ""Astro Boy"".",True,False
 Entertainment: Japanese Anime & Manga,boolean,medium,"""Your Name"" was made by Studio Ghibli.",False,True
-Entertainment: Japanese Anime & Manga,boolean,medium,"""Demon Slayer"" is also called ""Kimetsu no Yaiba"" in Japan.",True,False
+Entertainment: Japanese Anime & Manga,boolean,medium,"""Demon Slayer"" is also called ""Shingeki no Kyojin"" in Japan.",False,True
 Entertainment: Japanese Anime & Manga,multiple,hard,Which anime movie by Makoto Shinkai features a comet and body swapping?,Your Name,Weathering with You | Suzume | The Garden of Words
 Entertainment: Japanese Anime & Manga,multiple,hard,"Who wrote the manga ""20th Century Boys""?",Naoki Urasawa,Takehiko Inoue | Eiichiro Oda | Yoshihiro Togashi
 Entertainment: Japanese Anime & Manga,multiple,hard,"Who is the author of the manga ""Vagabond"", based on the life of Miyamoto Musashi?",Takehiko Inoue,Nobuhiro Watsuki | Kentaro Miura | Naoki Urasawa
@@ -4464,7 +4464,7 @@ Entertainment: Japanese Anime & Manga,multiple,easy,"In ""Spirited Away"", what 
 Entertainment: Japanese Anime & Manga,multiple,easy,"What is the name of the faceless spirit in ""Spirited Away""?",No-Face,Kaonashi Prime | Kamaji | Boh
 Entertainment: Japanese Anime & Manga,multiple,easy,"What are the giant humanoid creatures called in ""Attack on Titan""?",Titans,Giants | Kaiju | Oni
 Entertainment: Japanese Anime & Manga,multiple,easy,"In ""Detective Conan"", what is the detective's real name before he shrinks?",Shinichi Kudo,Kogoro Mouri | Heiji Hattori | Kaito Kid
-Entertainment: Japanese Anime & Manga,boolean,easy,"Hayao Miyazaki directed ""Howl's Moving Castle"".",True,False
+Entertainment: Japanese Anime & Manga,boolean,easy,"Makoto Shinkai directed ""Howl's Moving Castle"".",False,True
 Entertainment: Japanese Anime & Manga,multiple,medium,"Who is the mangaka of ""Detective Conan"" (Case Closed)?",Gosho Aoyama,Takehiko Inoue | Yoshihiro Togashi | Tsugumi Ohba
 Entertainment: Japanese Anime & Manga,multiple,medium,"Who is the mangaka of ""Haikyu!!""?",Haruichi Furudate,Takehiko Inoue | Tadatoshi Fujimaki | Eiichiro Oda
 Entertainment: Japanese Anime & Manga,multiple,medium,"Who is the author of ""Kuroko's Basketball""?",Tadatoshi Fujimaki,Takehiko Inoue | Haruichi Furudate | Yoshihiro Togashi
@@ -4656,7 +4656,7 @@ Sports,multiple,medium,Which country won the 2011 Cricket World Cup?,India,Sri L
 Sports,multiple,medium,Which country won the 2019 Cricket World Cup after a dramatic Super Over?,England,New Zealand | India | Australia
 Sports,multiple,easy,The Ashes cricket series is contested between England and which country?,Australia,India | New Zealand | South Africa
 Sports,multiple,medium,"Which Australian batsman was nicknamed ""The Don""?",Donald Bradman,Steve Waugh | Allan Border | Ricky Ponting
-Sports,boolean,easy,The Olympic Games originated in ancient Greece.,True,False
+Sports,boolean,easy,The Olympic Games originated in ancient Egypt.,False,True
 Sports,boolean,easy,"In basketball, a shot from behind the three-point line is worth four points.",False,True
 Sports,boolean,easy,Tennis is played with a shuttlecock.,False,True
 Sports,boolean,easy,Wimbledon is played on clay courts.,False,True
@@ -4664,12 +4664,12 @@ Sports,boolean,easy,"In golf, the player with the lowest score wins.",True,False
 Sports,boolean,medium,The 1994 FIFA World Cup was held in Canada.,False,True
 Sports,boolean,medium,The 2020 Summer Olympics in Tokyo took place in 2021.,True,False
 Sports,boolean,medium,The 1980 Summer Olympics took place in Moscow.,True,False
-Sports,boolean,easy,Muhammad Ali was born with the name Cassius Clay.,True,False
-Sports,boolean,medium,The first modern Olympic Games were held in Athens in 1896.,True,False
+Sports,boolean,easy,Muhammad Ali was born with the name Malcolm Little.,False,True
+Sports,boolean,medium,The first modern Olympic Games were held in Paris in 1896.,False,True
 Sports,boolean,medium,The 1936 Summer Olympics were held in Berlin.,True,False
 Sports,boolean,easy,A standard soccer match has two halves of 45 minutes each.,True,False
 Sports,boolean,easy,A standard game of volleyball is played with a puck.,False,True
-Sports,boolean,medium,The 2002 FIFA World Cup was co-hosted by Japan and South Korea.,True,False
+Sports,boolean,medium,The 2002 FIFA World Cup was co-hosted by China and Japan.,False,True
 Sports,boolean,medium,Ice hockey was an Olympic sport at the first Winter Games in 1924.,True,False
 Sports,boolean,hard,The 1900 Paris Olympics included women competitors.,True,False
 Sports,boolean,easy,A hole in one in golf means completing a hole with a single stroke.,True,False
@@ -4888,12 +4888,12 @@ Entertainment: Board Games,multiple,medium,How many checkers does each player ha
 Entertainment: Board Games,multiple,medium,What is the name of the African and Asian seed-sowing game played on a board with pits?,Mancala,Backgammon | Ludo | Go
 Entertainment: Board Games,boolean,easy,Chess is played on a board with alternating light and dark squares.,True,False
 Entertainment: Board Games,boolean,easy,"In Monopoly, you collect $200 for landing on Go to Jail.",False,True
-Entertainment: Board Games,boolean,medium,Settlers of Catan was first published in Germany.,True,False
+Entertainment: Board Games,boolean,medium,Settlers of Catan was first published in the United States.,False,True
 Entertainment: Board Games,boolean,medium,The game Battleship is played on a 5 by 5 grid.,False,True
-Entertainment: Board Games,boolean,medium,The original Monopoly board used street names from Atlantic City.,True,False
+Entertainment: Board Games,boolean,medium,The original Monopoly board used street names from Chicago.,False,True
 Entertainment: Board Games,boolean,medium,"In Go, the game ends when one player captures the opponent's king.",False,True
 Entertainment: Board Games,boolean,medium,"In the board game Clue, the secret envelope contains the murderer, weapon and room.",True,False
-Entertainment: Board Games,boolean,easy,"In chess, a pawn that reaches the other side of the board can be promoted.",True,False
+Entertainment: Board Games,boolean,easy,"In chess, a pawn that reaches the other side of the board must be removed from the game.",False,True
 Entertainment: Board Games,boolean,medium,"In chess, the king can be captured like any other piece.",False,True
 Entertainment: Cartoon & Animations,multiple,easy,What is the name of Mickey Mouse's pet dog?,Pluto,Goofy | Odie | Scooby-Doo
 Entertainment: Cartoon & Animations,multiple,easy,Who is Mickey Mouse's girlfriend?,Minnie Mouse,Daisy Duck | Clarabelle Cow | Betty Boop
@@ -4979,16 +4979,16 @@ Entertainment: Cartoon & Animations,multiple,hard,Who directed The Nightmare Bef
 Entertainment: Cartoon & Animations,multiple,medium,Which character is the skeleton lead in The Nightmare Before Christmas?,Jack Skellington,Sally | Oogie Boogie | Zero
 Entertainment: Cartoon & Animations,multiple,hard,"Which Warner Bros. animator directed What's Opera, Doc? and Duck Amuck?",Chuck Jones,Tex Avery | Friz Freleng | Bob Clampett
 Entertainment: Cartoon & Animations,boolean,easy,Mickey Mouse first appeared in 1928.,True,False
-Entertainment: Cartoon & Animations,boolean,easy,SpongeBob SquarePants is a sponge.,True,False
-Entertainment: Cartoon & Animations,boolean,medium,Toy Story was the first fully computer-animated feature film.,True,False
+Entertainment: Cartoon & Animations,boolean,easy,SpongeBob SquarePants is a starfish.,False,True
+Entertainment: Cartoon & Animations,boolean,medium,Cars was the first fully computer-animated feature film.,False,True
 Entertainment: Cartoon & Animations,boolean,medium,Shrek was produced by Pixar.,False,True
-Entertainment: Cartoon & Animations,boolean,medium,Snow White was Disney's first full-length animated feature.,True,False
-Entertainment: Cartoon & Animations,boolean,medium,Bugs Bunny is a character from Looney Tunes.,True,False
+Entertainment: Cartoon & Animations,boolean,medium,Pinocchio was Disney's first full-length animated feature.,False,True
+Entertainment: Cartoon & Animations,boolean,medium,Bugs Bunny is a character from Disney's Silly Symphonies.,False,True
 Entertainment: Cartoon & Animations,multiple,medium,What are the names of the Powerpuff Girls?,"Blossom, Bubbles and Buttercup","Blair, Bella and Bonnie | Bubbles, Bunny and Buttercup | Betty, Bella and Blossom"
 Entertainment: Cartoon & Animations,multiple,medium,"Which Looney Tunes character is ""the fastest mouse in all Mexico""?",Speedy Gonzales,Pepe Le Pew | Taz | Marvin the Martian
 Entertainment: Cartoon & Animations,multiple,easy,Which yellow henchmen appear in Despicable Me?,Minions,Smurfs | Teletubbies | Oompa Loompas
 Entertainment: Cartoon & Animations,multiple,easy,Which cartoon is about a seven-year-old girl who explores with her monkey friend Boots?,Dora the Explorer,Blue's Clues | Peppa Pig | Bluey
-Entertainment: Cartoon & Animations,boolean,easy,Elsa is a character in Disney's Frozen.,True,False
+Entertainment: Cartoon & Animations,boolean,easy,Elsa is a character in Disney's Tangled.,False,True
 Entertainment: Cartoon & Animations,boolean,easy,Homer Simpson has blue hair.,False,True
 Entertainment: Cartoon & Animations,multiple,medium,Which Looney Tunes character is a skunk?,Pepe Le Pew,Foghorn Leghorn | Yosemite Sam | Marvin the Martian
 Art,multiple,easy,"Which sculptor created ""The Thinker""?",Auguste Rodin,Donatello | Constantin Brancusi | Alberto Giacometti
@@ -5071,7 +5071,7 @@ Vehicles,multiple,medium,Which company made the German airship Hindenburg?,Zeppe
 Vehicles,multiple,hard,Which inventor created the Segway PT?,Dean Kamen,Elon Musk | Dean Hamer | Trevor Baylis
 Vehicles,multiple,medium,Which Italian manufacturer makes the Quattroporte sedan?,Maserati,Alfa Romeo | Lancia | Fiat
 Vehicles,boolean,easy,The Jeep originated from vehicles built for the U.S. military in World War II.,True,False
-Vehicles,boolean,easy,Ferrari's logo features a prancing horse.,True,False
+Vehicles,boolean,easy,Ferrari's logo features a charging bull.,False,True
 Vehicles,multiple,easy,What is the nickname of the Boeing 747?,Jumbo Jet,Dreamliner | Stratoliner | Skymaster
 Vehicles,multiple,hard,In which French town did Ettore Bugatti set up his factory?,Molsheim,Lyon | Strasbourg | Reims
 Vehicles,multiple,easy,Which company makes the Defender off-road vehicle?,Land Rover,Jeep | Toyota | Mitsubishi
@@ -5094,7 +5094,7 @@ Science: Gadgets,multiple,medium,Which organisation created the Raspberry Pi com
 Science: Gadgets,multiple,easy,Which console from Nintendo launched in 2006 with motion controls?,Wii,GameCube | Switch | Wii U
 Science: Gadgets,boolean,medium,"The first computer mouse, invented by Douglas Engelbart, had a wooden case.",True,False
 Science: Gadgets,boolean,easy,Google Glass was released by Apple.,False,True
-Science: Gadgets,boolean,easy,The Tamagotchi digital pet first went on sale in Japan.,True,False
+Science: Gadgets,boolean,easy,The Tamagotchi digital pet first went on sale in the United States.,False,True
 Science: Gadgets,multiple,hard,"Which company made the first commercially available pocket transistor radio, the TR-1, in 1954?",Regency,Sony | Zenith | Philips
 Science: Gadgets,multiple,medium,Which inventor founded the Polaroid Corporation?,Edwin Land,George Eastman | Louis Daguerre | Chester Carlson
 Science: Gadgets,multiple,medium,Which inventor created the phonograph in 1877?,Thomas Edison,Alexander Graham Bell | Guglielmo Marconi | Emile Berliner
@@ -5126,7 +5126,7 @@ Entertainment: Comics,multiple,medium,Which Marvel hero is best known as the Sor
 Entertainment: Comics,multiple,easy,"Which publisher released Spawn, created by Todd McFarlane?",Image Comics,Marvel | DC Comics | Dark Horse
 Entertainment: Comics,multiple,medium,Which creator wrote and drew the Sin City comics?,Frank Miller,Mike Mignola | Alan Moore | Jim Lee
 Entertainment: Comics,multiple,medium,Which colour is the main weakness of the Green Lantern's power ring in classic comics?,Yellow,Red | Blue | Purple
-Entertainment: Comics,boolean,medium,The cover of Captain America Comics #1 showed Captain America punching Adolf Hitler.,True,False
+Entertainment: Comics,boolean,medium,The cover of Captain America Comics #1 showed Captain America punching Benito Mussolini.,False,True
 Entertainment: Comics,multiple,hard,In which Marvel comic did Black Panther first appear in 1966?,Fantastic Four #52,Avengers #1 | Tales of Suspense #39 | Daredevil #1
 Entertainment: Comics,multiple,medium,"Who illustrated the first Hulk comic in 1962, with Stan Lee writing?",Jack Kirby,Steve Ditko | John Romita Sr. | Don Heck
 Entertainment: Comics,multiple,hard,In which comic did the Joker first appear in 1940?,Batman #1,Detective Comics #27 | Action Comics #1 | World's Finest Comics #1
@@ -5167,7 +5167,7 @@ Mythology,multiple,easy,Which three-headed dog guards the entrance to the underw
 Mythology,multiple,easy,How many labours did Hercules complete in Greek myth?,12,7 | 10 | 9
 Mythology,multiple,medium,Which Mesopotamian king is the hero of an epic that includes a great flood story?,Gilgamesh,Hammurabi | Sargon | Nebuchadnezzar
 Mythology,multiple,medium,Which Polynesian demigod is said to have pulled islands from the sea with a fish hook?,Maui,Tangaroa | Pele | Tane
-Mythology,boolean,medium,"Pandora's ""box"" was originally described as a large jar.",True,False
+Mythology,boolean,medium,"Pandora's ""box"" was originally described as a wooden chest.",False,True
 Mythology,multiple,hard,What is the collective title of the medieval Welsh prose tales that include Pwyll and Branwen?,Mabinogion,Edda | Kalevala | Mahabharata
 Mythology,multiple,easy,Which Greek goddess corresponds to the Roman Venus?,Aphrodite,Hera | Demeter | Artemis
 Mythology,multiple,medium,Which Greek muse is the muse of epic poetry?,Calliope,Clio | Erato | Thalia
@@ -5184,8 +5184,8 @@ Mythology,multiple,medium,Which wise centaur trained heroes such as Achilles?,Ch
 Mythology,multiple,medium,Which Greek god personifies sleep?,Hypnos,Thanatos | Morpheus | Phobos
 Mythology,multiple,medium,Which many-eyed giant in Greek myth was set to guard Io?,Argus Panoptes,Typhon | Polyphemus | Briareus
 Mythology,multiple,medium,Which race of supernatural beings appears in Irish mythology as the people of the goddess Danu?,Tuatha De Danann,Fomorians | Fir Bolg | Milesians
-Mythology,boolean,easy,"In Norse myth, Valkyries choose slain warriors to bring to Valhalla.",True,False
-Mythology,boolean,easy,The Roman god Janus is shown with two faces.,True,False
+Mythology,boolean,easy,"In Norse myth, Valkyries choose slain warriors to bring to Olympus.",False,True
+Mythology,boolean,easy,The Roman god Janus is shown with three faces.,False,True
 Mythology,multiple,medium,"Who was raised by a she-wolf according to Roman legend, together with his twin Romulus?",Remus,Aeneas | Numa | Tarquin
 Politics,multiple,medium,Who was the first Prime Minister of Israel?,David Ben-Gurion,Golda Meir | Yitzhak Rabin | Menachem Begin
 Politics,multiple,medium,Who was the first Prime Minister of Australia?,Edmund Barton,Alfred Deakin | Robert Menzies | Billy Hughes
@@ -5204,7 +5204,7 @@ Politics,multiple,medium,Which German chancellor was in office when the Berlin W
 Politics,multiple,medium,Who was the first U.S. Secretary of State?,Thomas Jefferson,Alexander Hamilton | James Madison | John Jay
 Politics,multiple,easy,Which state was the first to ratify the U.S. Constitution?,Delaware,Pennsylvania | Virginia | Massachusetts
 Politics,multiple,hard,Who was the first Secretary-General of the United Nations?,Trygve Lie,Dag Hammarskjold | U Thant | Kofi Annan
-Politics,boolean,medium,The parliament of Norway is called the Storting.,True,False
+Politics,boolean,medium,The parliament of Norway is called the Knesset.,False,True
 Politics,multiple,medium,What is the name of the lower house of the Indian parliament?,Lok Sabha,Rajya Sabha | Vidhan Sabha | Sansad Bhavan
 Politics,multiple,medium,Which country's legislature is the Riksdag?,Sweden,Norway | Denmark | Finland
 Mythology,multiple,easy,Which Greek hero killed the Hydra of Lerna as his second labour?,Hercules,Perseus | Theseus | Jason
