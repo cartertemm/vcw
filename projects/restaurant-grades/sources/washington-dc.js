@@ -32,13 +32,16 @@ function listDate(text) {
 	return `${match[3]}-${String(month + 1).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
 }
 
-export function parseListPage(html) {
+export function parseListPage(html, skippedTypes = new Map()) {
 	const inspections = [];
 	for (const block of html.split("<h3>").slice(1)) {
 		const restaurant = plainText(block.match(/permitID=\d+[^>]*>([^<]*)</)?.[1] ?? "");
 		const address = plainText(block.match(/<\/h3>([^<]*)</)?.[1] ?? "");
-		const type = plainText(block.match(/Type:([^<]*)/)?.[1] ?? "").toLowerCase();
-		if (!FOOD_TYPES.has(type)) continue;
+		const typeName = plainText(block.match(/Type:([^<]*)/)?.[1] ?? "");
+		if (!FOOD_TYPES.has(typeName.toLowerCase())) {
+			skippedTypes.set(typeName, (skippedTypes.get(typeName) ?? 0) + 1);
+			continue;
+		}
 		for (const link of block.matchAll(/inspectionID=(\d+)[^>]*>([^<]*)</g)) {
 			const date = listDate(link[2]);
 			if (restaurant && date) inspections.push({ inspectionId: link[1], date, restaurant, address });
@@ -53,7 +56,7 @@ export function parseReport(html) {
 	const rows = html.matchAll(/<td class="b" valign="top" style="height:18px[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>[\s\S]*?<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/g);
 	for (const row of rows) {
 		const observation = plainText(row[1]).replace(/^\d+\.\s*-\s*/, "");
-		const text = observation.replace(/\s*\(Corrected On Site\)$/i, "").replace(CORRECT_WITHIN, "");
+		const text = observation.replace(CORRECT_WITHIN, "").replace(/\s*\(Corrected On Site\)/gi, "");
 		const code = plainText(row[2]).match(/(?:^|\s)(Pf?)$/)?.[1];
 		violations.push({ text, severity: SEVERITIES[code] ?? "core" });
 		notes.push(observation);
@@ -65,13 +68,15 @@ export function parseReport(html) {
 
 export async function fetchCity(slug, { since, http, write, has, log }) {
 	const pending = new Map();
+	const skippedTypes = new Map();
 	for (const alpha of ALPHAS) {
 		const response = await http.request(`${ORIGIN}${LIST_PATH}${alpha}`);
 		if (!response.ok) throw new Error(`list ${alpha} returned ${response.status}`);
-		for (const inspection of parseListPage(response.text())) {
+		for (const inspection of parseListPage(response.text(), skippedTypes)) {
 			if (inspection.date >= since) pending.set(inspection.inspectionId, inspection);
 		}
 	}
+	for (const [type, permits] of skippedTypes) log(`skipping type: ${type || "(none)"} (${permits} permits)`);
 	log(`${pending.size} inspections since ${since}`);
 	let done = 0;
 	for (const inspection of pending.values()) {

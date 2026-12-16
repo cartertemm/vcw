@@ -17,6 +17,9 @@ test("parseListPage reads every inspection under each permit", () => {
 	assert.equal(inspections[4].restaurant, 'Z BURGER (SIGN SAYS "PIZZA")');
 	assert.equal(inspections[16].date, "2023-12-27");
 	assert.ok(!inspections.some(inspection => inspection.inspectionId === "999001"));
+	const skipped = new Map();
+	parseListPage(fixture("list.html"), skipped);
+	assert.deepEqual([...skipped], [["Grocery Store", 1]]);
 });
 
 test("parseReport reads violations, severity and notes", () => {
