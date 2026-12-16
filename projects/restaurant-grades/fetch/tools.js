@@ -33,7 +33,7 @@ export function unzipEntry(buffer, entryName) {
 }
 
 function textRuns(xml) {
-	return [...xml.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(match => decodeEntities(match[1])).join("");
+	return [...xml.matchAll(/<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/g)].map(match => decodeEntities(match[1])).join("");
 }
 
 function columnIndex(ref) {
@@ -41,25 +41,29 @@ function columnIndex(ref) {
 	return [...letters].reduce((total, letter) => total * 26 + letter.charCodeAt(0) - 64, 0) - 1;
 }
 
+function attribute(attributes, name) {
+	return attributes.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+}
+
 export async function xlsxRows(buffer) {
 	const entries = await listZip(buffer);
 	const shared = entries.includes("xl/sharedStrings.xml")
-		? [...(await unzipEntry(buffer, "xl/sharedStrings.xml")).toString("utf8").matchAll(/<si>([\s\S]*?)<\/si>/g)].map(match => textRuns(match[1]))
+		? [...(await unzipEntry(buffer, "xl/sharedStrings.xml")).toString("utf8").matchAll(/<(?:\w+:)?si>([\s\S]*?)<\/(?:\w+:)?si>/g)].map(match => textRuns(match[1]))
 		: [];
 	const sheet = (await unzipEntry(buffer, "xl/worksheets/sheet1.xml")).toString("utf8");
 	const relsName = "xl/worksheets/_rels/sheet1.xml.rels";
 	const rels = entries.includes(relsName) ? (await unzipEntry(buffer, relsName)).toString("utf8") : "";
-	const targets = Object.fromEntries([...rels.matchAll(/<Relationship\b[^>]*\bId="([^"]+)"[^>]*\bTarget="([^"]+)"/g)].map(match => [match[1], decodeEntities(match[2])]));
-	const linkByRef = Object.fromEntries([...sheet.matchAll(/<hyperlink\b[^>]*\bref="([A-Z]+\d+)"[^>]*\br:id="([^"]+)"/g)].map(match => [match[1], targets[match[2]] ?? ""]));
+	const targets = Object.fromEntries([...rels.matchAll(/<(?:\w+:)?Relationship\b([^>]*)>/g)].map(match => [attribute(match[1], "Id"), decodeEntities(attribute(match[1], "Target") ?? "")]));
+	const linkByRef = Object.fromEntries([...sheet.matchAll(/<(?:\w+:)?hyperlink\b([^>]*)>/g)].map(match => [attribute(match[1], "ref"), targets[attribute(match[1], "r:id")] ?? ""]));
 	const rows = [];
-	for (const rowMatch of sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+	for (const rowMatch of sheet.matchAll(/<(?:\w+:)?row\b[^>]*>([\s\S]*?)<\/(?:\w+:)?row>/g)) {
 		const cells = [];
 		const links = [];
-		for (const cell of rowMatch[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+		for (const cell of rowMatch[1].matchAll(/<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g)) {
 			const ref = cell[1].match(/\br="([A-Z]+\d+)"/)[1];
 			const type = cell[1].match(/\bt="([^"]+)"/)?.[1];
 			const inner = cell[2] ?? "";
-			const raw = inner.match(/<v>([\s\S]*?)<\/v>/)?.[1] ?? "";
+			const raw = inner.match(/<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/)?.[1] ?? "";
 			const value = type === "s" ? shared[Number(raw)] ?? "" : type === "inlineStr" ? textRuns(inner) : decodeEntities(raw);
 			const index = columnIndex(ref);
 			while (cells.length < index) {

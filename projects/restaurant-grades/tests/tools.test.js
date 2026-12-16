@@ -62,3 +62,16 @@ test("xlsxRows reads shared strings, numbers and hyperlinks", async () => {
 		{ cells: ["Taco & Co", "95", "link"], links: ["", "", "https://example.test/r?a=1&b=2"] }
 	]);
 });
+
+test("xlsxRows reads namespace prefixed XML with a BOM and reordered attributes", async () => {
+	const folder = join(mkdtempSync(join(tmpdir(), "rg-xlsx-")), "in");
+	mkdirSync(join(folder, "xl", "worksheets", "_rels"), { recursive: true });
+	writeFileSync(join(folder, "xl", "sharedStrings.xml"), '<x:sst xmlns:x="urn:x"><x:si><x:t>Name</x:t></x:si><x:si><x:t>Taco &amp; Co</x:t></x:si><x:si><x:r><x:t>Re</x:t></x:r><x:r><x:t>port</x:t></x:r></x:si></x:sst>');
+	writeFileSync(join(folder, "xl", "worksheets", "sheet1.xml"), '﻿<x:worksheet xmlns:x="urn:x"><x:cols><x:col min="1" max="1"/></x:cols><x:sheetData><x:row r="1"><x:c r="A1" t="s"><x:v>0</x:v></x:c><x:c r="C1" t="s"><x:v>2</x:v></x:c></x:row><x:row r="2"><x:c r="A2" t="s"><x:v>1</x:v></x:c><x:c r="B2"><x:v>95</x:v></x:c><x:c r="C2" t="inlineStr"><x:is><x:t>link</x:t></x:is></x:c></x:row></x:sheetData><x:hyperlinks><x:hyperlink ref="C2" r:id="rId1" /></x:hyperlinks></x:worksheet>');
+	writeFileSync(join(folder, "xl", "worksheets", "_rels", "sheet1.xml.rels"), '﻿<Relationships><Relationship Target="https://example.test/r?a=1&amp;b=2" TargetMode="External" Id="rId1" /></Relationships>');
+	const rows = await xlsxRows(zipFolder(folder));
+	assert.deepEqual(rows, [
+		{ cells: ["Name", "", "Report"], links: ["", "", ""] },
+		{ cells: ["Taco & Co", "95", "link"], links: ["", "", "https://example.test/r?a=1&b=2"] }
+	]);
+});
