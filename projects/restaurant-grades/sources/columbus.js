@@ -46,34 +46,36 @@ async function searchFacilities(http, query) {
 	return response.json();
 }
 
-async function collectFacilities(http, zip, facilities) {
+async function collectFacilities(http, zip) {
+	const found = new Map();
 	const pending = [{ Zip: zip, FacilityName: "" }];
 	while (pending.length) {
 		const query = pending.pop();
 		const rows = await searchFacilities(http, query);
-		for (const row of rows) facilities.set(row.FacilityId, row);
+		for (const row of rows) found.set(row.FacilityId, row);
 		if (rows.length >= RESULT_LIMIT) pending.push(...splitColumbusQuery(query));
 	}
+	return found.values();
 }
 
 export async function fetchCity(slug, { since, http, write, has, log }) {
-	const facilities = new Map();
-	for (const zip of ZIPS) {
-		await collectFacilities(http, zip, facilities);
-		log(`zip ${zip}: ${facilities.size} facilities so far`);
-	}
+	const seen = new Set();
 	let count = 0;
-	for (const facility of facilities.values()) {
-		if (!CITY_NAME.test(facility.CityStateZip)) continue;
-		const programs = await get(http, "programs", { FacilityId: facility.FacilityId });
-		for (const program of programs) {
-			const inspections = await get(http, "inspections", { ProgramId: program.ProgramId });
-			for (const fields of parseColumbusInspections(inspections, facility)) {
-				if (fields.date < since || has(fields.id)) continue;
-				write(fields);
-				count++;
+	for (const zip of ZIPS) {
+		for (const facility of await collectFacilities(http, zip)) {
+			if (seen.has(facility.FacilityId) || !CITY_NAME.test(facility.CityStateZip)) continue;
+			seen.add(facility.FacilityId);
+			const programs = await get(http, "programs", { FacilityId: facility.FacilityId });
+			for (const program of programs) {
+				const inspections = await get(http, "inspections", { ProgramId: program.ProgramId });
+				for (const fields of parseColumbusInspections(inspections, facility)) {
+					if (fields.date < since || has(fields.id)) continue;
+					write(fields);
+					count++;
+				}
 			}
 		}
+		log(`zip ${zip}: ${seen.size} facilities, ${count} inspections so far`);
 	}
 	log(`read ${count} inspections`);
 }
