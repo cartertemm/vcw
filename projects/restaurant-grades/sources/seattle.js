@@ -24,13 +24,12 @@ export function parseSeattle(rows) {
 }
 
 export async function fetchCity(slug, { since, http, write, log }) {
-	const rows = [];
-	for await (const row of socrataRows(http, {
+	const rows = await Array.fromAsync(socrataRows(http, {
 		host: "data.kingcounty.gov",
 		dataset: "r878-4sxa",
 		where: `inspection_date >= '${since}T00:00:00' AND upper(city) = 'SEATTLE'`,
 		order: ":id"
-	})) rows.push(row);
+	}));
 	const inspections = parseSeattle(rows);
 	for (const fields of inspections) write(fields);
 	log(`read ${rows.length} rows, ${inspections.length} inspections`);

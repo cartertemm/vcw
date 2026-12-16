@@ -33,10 +33,8 @@ export function parseDetroit({ establishments, violations }) {
 	return [...inspections.values()].map(fields => ({ ...fields, notes: fields.notes.filter(Boolean).join(" ") }));
 }
 
-async function collect(http, layerUrl, where, orderBy) {
-	const rows = [];
-	for await (const row of arcgisRows(http, { layerUrl, where, extra: { orderByFields: orderBy } })) rows.push(row);
-	return rows;
+function collect(http, layerUrl, where, orderBy) {
+	return Array.fromAsync(arcgisRows(http, { layerUrl, where, extra: { orderByFields: orderBy } }));
 }
 
 export async function fetchCity(slug, { since, http, write, log }) {

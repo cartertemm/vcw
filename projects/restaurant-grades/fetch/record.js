@@ -19,6 +19,11 @@ export function toIsoDate(value) {
 	return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
 }
 
+export function toUsDate(isoDate) {
+	const [year, month, day] = isoDate.split("-");
+	return `${month}/${day}/${year}`;
+}
+
 export function sentenceCase(text) {
 	if (!text || /[a-z]/.test(text)) return text;
 	return text.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (match, before, letter) => before + letter.toUpperCase());

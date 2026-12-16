@@ -37,14 +37,13 @@ export function parseNewYork(rows) {
 }
 
 export async function fetchCity(slug, { since, http, write, log }) {
-	const rows = [];
-	for await (const row of socrataRows(http, {
+	const rows = await Array.fromAsync(socrataRows(http, {
 		host: "data.cityofnewyork.us",
 		dataset: "43nn-pn8j",
 		where: `inspection_date >= '${since}T00:00:00'`,
 		order: "camis,inspection_date",
 		pageSize: PAGE_SIZE
-	})) rows.push(row);
+	}));
 	const inspections = parseNewYork(rows);
 	for (const fields of inspections) write(fields);
 	log(`read ${rows.length} rows, ${inspections.length} inspections`);

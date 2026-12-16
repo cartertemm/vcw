@@ -1,3 +1,4 @@
+import { htmlText } from "../fetch/html.js";
 import { cleanText } from "../fetch/record.js";
 
 export const cities = [{ slug: "washington-dc", name: "Washington", state: "DC", hasNotes: true }];
@@ -8,21 +9,13 @@ const REPORT_PATH = "/lib/mod/inspection/paper/_paper_food_inspection_report.cfm
 const ALPHAS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const SEVERITIES = { P: "priority", Pf: "priority foundation" };
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 const FOOD_TYPES = new Set(["restaurant total", "delicatessen", "caterer", "food service", "food establishment", "bakery", "mobile vending", "mobile-food prep", "bar"]);
 const CORRECT_WITHIN = /\s*\(\s*CORRECT [^)]*DAYS\s*\)/gi;
 const IGNORED_COMMENT = /If you have any questions.*?inquiry details\./gi;
 const CITATION = /\b25-A DCMR [\w.()-]+/g;
 
-function decode(text) {
-	return text
-		.replace(/&#(\d+);/g, (match, code) => String.fromCharCode(Number(code)))
-		.replace(/&(\w+);/g, (match, name) => ENTITIES[name] ?? match)
-		.replace(/\uFFFD/g, "'");
-}
-
 function plainText(html) {
-	return cleanText(decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")));
+	return htmlText(html).replace(/\uFFFD/g, "'");
 }
 
 function listDate(text) {

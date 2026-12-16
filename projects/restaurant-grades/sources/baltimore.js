@@ -1,3 +1,4 @@
+import { decodeEntities } from "../fetch/html.js";
 import { cleanText, toIsoDate } from "../fetch/record.js";
 import { pdfToText } from "../fetch/tools.js";
 
@@ -20,17 +21,13 @@ const GUTTER = /^\s*(?:\d{1,2}[a-z]?(?=\s{2,}|$))?\s*(?:[^\x00-\x7F](?=\s|$))?/;
 const CORRECTED_ON_SITE = /Corrected\s+On\s+Site:\s*\[[^\]]*\]/;
 const CITATION = /\[\d/;
 
-function decodeHtml(text) {
-	return text.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (match, code) => String.fromCharCode(Number(code))).replace(/&amp;/g, "&");
-}
-
 function spanText(html, id) {
 	const match = html.match(new RegExp(`id="${id}"[^>]*>([^<]*)<`));
-	return match ? cleanText(decodeHtml(match[1])) : "";
+	return match ? cleanText(decodeEntities(match[1])) : "";
 }
 
 export function parseFormState(html) {
-	return Object.fromEntries([...html.matchAll(/<input type="hidden" name="(__[A-Z]+)" id="__[A-Z]+" value="([^"]*)"/g)].map(match => [match[1], decodeHtml(match[2])]));
+	return Object.fromEntries([...html.matchAll(/<input type="hidden" name="(__[A-Z]+)" id="__[A-Z]+" value="([^"]*)"/g)].map(match => [match[1], decodeEntities(match[2])]));
 }
 
 export function parseFacilityGrid(html) {

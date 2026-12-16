@@ -3,6 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { decodeEntities } from "./html.js";
 
 const run = promisify(execFile);
 const MAX_OUTPUT_BYTES = 1024 * 1024 * 1024;
@@ -31,12 +32,8 @@ export function unzipEntry(buffer, entryName) {
 	return withTempFile(buffer, "in.zip", async path => (await run("unzip", ["-p", path, entryName], { maxBuffer: MAX_OUTPUT_BYTES, encoding: "buffer" })).stdout);
 }
 
-function decodeXml(text) {
-	return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (match, code) => String.fromCharCode(Number(code))).replace(/&amp;/g, "&");
-}
-
 function textRuns(xml) {
-	return [...xml.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(match => decodeXml(match[1])).join("");
+	return [...xml.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(match => decodeEntities(match[1])).join("");
 }
 
 function columnIndex(ref) {
@@ -52,7 +49,7 @@ export async function xlsxRows(buffer) {
 	const sheet = (await unzipEntry(buffer, "xl/worksheets/sheet1.xml")).toString("utf8");
 	const relsName = "xl/worksheets/_rels/sheet1.xml.rels";
 	const rels = entries.includes(relsName) ? (await unzipEntry(buffer, relsName)).toString("utf8") : "";
-	const targets = Object.fromEntries([...rels.matchAll(/<Relationship\b[^>]*\bId="([^"]+)"[^>]*\bTarget="([^"]+)"/g)].map(match => [match[1], decodeXml(match[2])]));
+	const targets = Object.fromEntries([...rels.matchAll(/<Relationship\b[^>]*\bId="([^"]+)"[^>]*\bTarget="([^"]+)"/g)].map(match => [match[1], decodeEntities(match[2])]));
 	const linkByRef = Object.fromEntries([...sheet.matchAll(/<hyperlink\b[^>]*\bref="([A-Z]+\d+)"[^>]*\br:id="([^"]+)"/g)].map(match => [match[1], targets[match[2]] ?? ""]));
 	const rows = [];
 	for (const rowMatch of sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
@@ -63,7 +60,7 @@ export async function xlsxRows(buffer) {
 			const type = cell[1].match(/\bt="([^"]+)"/)?.[1];
 			const inner = cell[2] ?? "";
 			const raw = inner.match(/<v>([\s\S]*?)<\/v>/)?.[1] ?? "";
-			const value = type === "s" ? shared[Number(raw)] ?? "" : type === "inlineStr" ? textRuns(inner) : decodeXml(raw);
+			const value = type === "s" ? shared[Number(raw)] ?? "" : type === "inlineStr" ? textRuns(inner) : decodeEntities(raw);
 			const index = columnIndex(ref);
 			while (cells.length < index) {
 				cells.push("");

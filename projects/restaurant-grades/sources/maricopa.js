@@ -1,3 +1,4 @@
+import { htmlText } from "../fetch/html.js";
 import { toIsoDate } from "../fetch/record.js";
 
 const HOST = "https://envapp.maricopa.gov";
@@ -18,20 +19,6 @@ const CITY_SETTINGS = {
 
 function range(first, last) {
 	return Array.from({ length: last - first + 1 }, (_, index) => first + index);
-}
-
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
-
-function decode(text) {
-	return text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (match, dec, hex, name) => {
-		if (dec) return String.fromCodePoint(Number(dec));
-		if (hex) return String.fromCodePoint(parseInt(hex, 16));
-		return ENTITIES[name.toLowerCase()] ?? match;
-	});
-}
-
-function plainText(html) {
-	return decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 }
 
 export function parseSearch(json) {
@@ -57,14 +44,14 @@ export function parsePermitPage(html) {
 
 function labelValue(html, label) {
 	const match = html.match(new RegExp(`<span class="fw-bold">${label}</span><br />([\\s\\S]*?)</div>`));
-	return match ? plainText(match[1]) : "";
+	return match ? htmlText(match[1]) : "";
 }
 
 function parseViolations(html) {
 	const section = html.match(/id="Violations">([\s\S]*?)<div class="row">/)?.[1] ?? "";
 	return section.split(/<span class="fw-bold">Violation #:<\/span>/).slice(1).map(block => {
-		const text = plainText(block.match(/<span class="fw-bold">Description:<\/span>([\s\S]*?)<\/p>/)?.[1] ?? "");
-		const comment = plainText(block.match(/<p class='mb-1'>([\s\S]*?)<\/p>/)?.[1] ?? "");
+		const text = htmlText(block.match(/<span class="fw-bold">Description:<\/span>([\s\S]*?)<\/p>/)?.[1] ?? "");
+		const comment = htmlText(block.match(/<p class='mb-1'>([\s\S]*?)<\/p>/)?.[1] ?? "");
 		const severity = comment.match(/ - (Priority Foundation|Priority|Core):/)?.[1] ?? null;
 		const note = comment.match(/Addl Notes:\s*(.*)$/)?.[1] ?? "";
 		return { text, severity, note };
@@ -73,7 +60,7 @@ function parseViolations(html) {
 
 function parseDetails(html) {
 	const details = html.match(/<div id="linkify"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-	return plainText(details)
+	return htmlText(details)
 		.replace(/Predefined Comment:/g, "")
 		.replace(/No County legal action will result from this inspection\./g, "")
 		.replace(/\s+/g, " ")

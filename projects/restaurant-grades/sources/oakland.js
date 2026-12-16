@@ -28,13 +28,12 @@ export function parseOakland(rows) {
 }
 
 export async function fetchCity(slug, { since, http, write, log }) {
-	const rows = [];
-	for await (const row of arcgisRows(http, {
+	const rows = await Array.fromAsync(arcgisRows(http, {
 		layerUrl: LAYER_URL,
 		where: `City = 'OAKLAND' AND Activity_Date >= DATE '${since}'`,
 		pageSize: PAGE_SIZE,
 		extra: { orderByFields: "OBJECTID" }
-	})) rows.push(row);
+	}));
 	const inspections = parseOakland(rows);
 	for (const fields of inspections) write(fields);
 	log(`read ${rows.length} rows, ${inspections.length} inspections`);

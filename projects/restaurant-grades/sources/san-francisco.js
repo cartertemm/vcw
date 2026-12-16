@@ -30,13 +30,12 @@ export function parseSanFrancisco(rows) {
 
 export async function fetchCity(slug, { since, http, write, log }) {
 	const today = new Date().toISOString().slice(0, 10);
-	const rows = [];
-	for await (const row of socrataRows(http, {
+	const rows = await Array.fromAsync(socrataRows(http, {
 		host: "data.sfgov.org",
 		dataset: "tvy3-wexg",
 		where: `inspection_date >= '${since}T00:00:00' AND inspection_date <= '${today}T23:59:59'`,
 		order: ":id"
-	})) rows.push(row);
+	}));
 	const inspections = parseSanFrancisco(rows);
 	for (const fields of inspections) write(fields);
 	log(`read ${rows.length} rows, ${inspections.length} inspections`);

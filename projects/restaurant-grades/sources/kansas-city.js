@@ -1,4 +1,5 @@
-import { cleanText, toIsoDate } from "../fetch/record.js";
+import { htmlText } from "../fetch/html.js";
+import { toIsoDate } from "../fetch/record.js";
 
 export const cities = [{ slug: "kansas-city", name: "Kansas City", state: "MO", hasNotes: true }];
 
@@ -6,12 +7,6 @@ const BASE = "http://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/";
 const RESULT_CAP = 250;
 const SPLIT_CHARACTERS = "abcdefghijklmnopqrstuvwxyz0123456789";
 export const TEST_ESTABLISHMENT = /paul'?s test/i;
-const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": "\"", "&#39;": "'", "&nbsp;": " " };
-
-function decode(html) {
-	return cleanText(html.replace(/<[^>]*>/g, " ").replace(/&(?:amp|lt|gt|quot|nbsp|#39);/g, entity => ENTITIES[entity]));
-}
-
 export function splitTerms(term) {
 	const prefix = term.replace(/\*$/, "");
 	return [...SPLIT_CHARACTERS].map(character => `${prefix}${character}*`);
@@ -35,16 +30,16 @@ export function parseEstablishmentPage(html) {
 }
 
 function parseViolation(row) {
-	const text = decode(row.match(/<I>([\s\S]*?)<\/I>/i)?.[1] ?? "");
-	const severity = decode(row.match(/<TD><B>([^<]*)<\/B><\/TD><TD><B>/i)?.[1] ?? "").toLowerCase() || "non-critical";
+	const text = htmlText(row.match(/<I>([\s\S]*?)<\/I>/i)?.[1] ?? "");
+	const severity = htmlText(row.match(/<TD><B>([^<]*)<\/B><\/TD><TD><B>/i)?.[1] ?? "").toLowerCase() || "non-critical";
 	const observation = row.match(/OBSERVATIONS (?:&amp;|&) CORRECTIVE ACTIONS:<\/B>([\s\S]*?)<\/TD>/i)?.[1] ?? "";
-	const note = decode(observation).replace(/\*{3}.*?\*{3}/g, "").trim();
+	const note = htmlText(observation).replace(/\*{3}.*?\*{3}/g, "").trim();
 	return { violation: { text, severity }, note };
 }
 
 export function parseInspectionPage(html) {
-	const restaurant = decode(html.match(/<TD[^>]*CLASS=h2>([\s\S]*?) - Inspection Report<\/TD>/i)?.[1] ?? "");
-	const address = decode(html.match(/<TD>Address:<\/TD><TD[^>]*>([\s\S]*?)<\/TD>/i)?.[1] ?? "");
+	const restaurant = htmlText(html.match(/<TD[^>]*CLASS=h2>([\s\S]*?) - Inspection Report<\/TD>/i)?.[1] ?? "");
+	const address = htmlText(html.match(/<TD>Address:<\/TD><TD[^>]*>([\s\S]*?)<\/TD>/i)?.[1] ?? "");
 	const parsed = html.split(/<TR onMouseOver/i).slice(1).map(parseViolation);
 	return {
 		restaurant,

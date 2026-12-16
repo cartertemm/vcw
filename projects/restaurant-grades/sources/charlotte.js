@@ -1,4 +1,5 @@
-import { cleanText, toIsoDate } from "../fetch/record.js";
+import { htmlText } from "../fetch/html.js";
+import { toIsoDate, toUsDate } from "../fetch/record.js";
 
 export const cities = [{ slug: "charlotte", name: "Charlotte", state: "NC", hasNotes: true }];
 
@@ -7,22 +8,8 @@ const FIELD = "ctl00$PageContent$";
 const RESTAURANT_TYPE = "1";
 const CITY = "CHARLOTTE";
 const PAGE_SIZE = "100";
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: "\"", nbsp: " " };
-
-function decode(html) {
-	return cleanText(html
-		.replace(/<br\s*\/?>/gi, " ")
-		.replace(/<[^>]+>/g, "")
-		.replace(/&(#\d+|\w+);/g, (match, name) => name[0] === "#" ? String.fromCharCode(Number(name.slice(1))) : ENTITIES[name] ?? match));
-}
-
 function cells(html) {
 	return [...html.matchAll(/<td class="ttc"[^>]*>([\s\S]*?)<\/td>/g)].map(match => match[1]);
-}
-
-function usDate(isoDate) {
-	const [year, month, day] = isoDate.split("-");
-	return `${month}/${day}/${year}`;
 }
 
 export function parseHiddenFields(html) {
@@ -36,12 +23,12 @@ export function parseGridPage(html) {
 		const [date, restaurant, address, stateId, , score, grade] = cells(chunk);
 		return {
 			target,
-			id: `${decode(stateId)}-${toIsoDate(decode(date))}`,
-			restaurant: decode(restaurant),
-			address: decode(address.split(/<br/i)[0]),
-			date: decode(date),
-			score: decode(score),
-			result: decode(grade)
+			id: `${htmlText(stateId)}-${toIsoDate(htmlText(date))}`,
+			restaurant: htmlText(restaurant),
+			address: htmlText(address.split(/<br/i)[0]),
+			date: htmlText(date),
+			score: htmlText(score),
+			result: htmlText(grade)
 		};
 	});
 	return { rows, totalPages: Number(html.match(/_TotalPages">(\d+)/)?.[1] ?? 0) };
@@ -49,10 +36,10 @@ export function parseGridPage(html) {
 
 export function parseViolationPage(html) {
 	if (!/action="[^"]*ShowVIOLATIONTable\.aspx/.test(html)) throw new Error("not a violation page, the session may have expired");
-	const notes = [decode(html.match(/INSPECTION_COMMENTSLabel[\s\S]*?<td class="dfv"[^>]*>([\s\S]*?)<\/td>/)?.[1] ?? "")];
+	const notes = [htmlText(html.match(/INSPECTION_COMMENTSLabel[\s\S]*?<td class="dfv"[^>]*>([\s\S]*?)<\/td>/)?.[1] ?? "")];
 	const violations = [];
 	for (const [, row] of html.matchAll(/<tr id="[^"]*INSPECTION_VIOLATIONTableControlRepeater_ctl\d+_\w+">([\s\S]*?)<\/tr>/g)) {
-		const rowCells = cells(row).map(decode);
+		const rowCells = cells(row).map(htmlText);
 		violations.push({ text: rowCells[2], severity: null });
 		notes.push(rowCells[6]);
 	}
@@ -64,8 +51,8 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	const cookie = first.headers.get("set-cookie")?.match(/ASP\.NET_SessionId=[^;]+/)?.[0];
 	if (!cookie) throw new Error("no ASP.NET session cookie");
 	const filters = {
-		[`${FIELD}INSPECTION_DATEFromFilter`]: usDate(since),
-		[`${FIELD}INSPECTION_DATEToFilter`]: usDate(new Date().toISOString().slice(0, 10)),
+		[`${FIELD}INSPECTION_DATEFromFilter`]: toUsDate(since),
+		[`${FIELD}INSPECTION_DATEToFilter`]: toUsDate(new Date().toISOString().slice(0, 10)),
 		[`${FIELD}EST_TYPE_IDFilter`]: RESTAURANT_TYPE,
 		[`${FIELD}PREMISE_CITYFilter`]: CITY,
 		[`${FIELD}Pagination$_PageSize`]: PAGE_SIZE

@@ -37,10 +37,8 @@ export function parseSanJose({ businesses, inspections, violations }) {
 	return records;
 }
 
-async function collect(http, dataset, where, order) {
-	const rows = [];
-	for await (const row of socrataRows(http, { host: HOST, dataset, where, order })) rows.push(row);
-	return rows;
+function collect(http, dataset, where, order) {
+	return Array.fromAsync(socrataRows(http, { host: HOST, dataset, where, order }));
 }
 
 export async function fetchCity(slug, { since, http, write, log }) {

@@ -1,3 +1,4 @@
+import { htmlText } from "../fetch/html.js";
 import { cleanText, sentenceCase } from "../fetch/record.js";
 
 export const cities = [{ slug: "milwaukee", name: "Milwaukee", state: "WI", hasNotes: true }];
@@ -8,16 +9,6 @@ const SEARCH_CAP = 240;
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 const CHARACTERS = `${ALPHABET}0123456789`;
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
-
-function decode(html) {
-	const text = html
-		.replace(/<[^>]*>/g, "")
-		.replace(/&#(\d+);/g, (match, code) => String.fromCodePoint(Number(code)))
-		.replace(/&([a-z]+);/gi, (match, name) => ENTITIES[name.toLowerCase()] ?? match);
-	return cleanText(text);
-}
-
 function toIsoDate(text) {
 	const match = text.match(/(\d{1,2})-([A-Za-z]{3})-(\d{4})/);
 	const month = match ? MONTHS.indexOf(match[2].toLowerCase()) : -1;
@@ -39,7 +30,7 @@ export function parseSearch(json) {
 export function parseFacilityPage(html) {
 	const dates = new Map();
 	for (const match of html.matchAll(/repeatInspections:(\d+):inspectionSummaryCF1">([^<]*)</g)) {
-		dates.set(match[1], toIsoDate(decode(match[2])));
+		dates.set(match[1], toIsoDate(htmlText(match[2])));
 	}
 	const inspections = [];
 	for (const match of html.matchAll(/repeatInspections_(\d+)__id\d+_clientSide_onclick[\s\S]*?var inspunid = "([0-9A-Fa-f]+)"/g)) {
@@ -54,9 +45,9 @@ function parseViolationBlock(block) {
 	const severity = block.match(/btn btn-xs btn-\w+">([\s\S]*?)<\/a>/);
 	const observations = [...block.matchAll(/>Observation(?:&nbsp;|\s)*(?:\([^)]*\))?:<\/span>(?:&nbsp;|\s)*<span[^>]*>([\s\S]*?)<\/span>/g)];
 	return {
-		text: description ? sentenceCase(decode(description[1])) : "",
-		severity: severity ? decode(severity[1]).toLowerCase() : null,
-		observation: observations.map(match => decode(match[1])).filter(Boolean).join(" ")
+		text: description ? sentenceCase(htmlText(description[1])) : "",
+		severity: severity ? htmlText(severity[1]).toLowerCase() : null,
+		observation: observations.map(match => htmlText(match[1])).filter(Boolean).join(" ")
 	};
 }
 
@@ -72,7 +63,7 @@ export function parseInspectionPage(html) {
 	return {
 		violations,
 		notes: notes.join(" "),
-		result: reinspection && decode(reinspection[1]).toLowerCase() === "yes" ? "Re-inspection required" : null
+		result: reinspection && htmlText(reinspection[1]).toLowerCase() === "yes" ? "Re-inspection required" : null
 	};
 }
 

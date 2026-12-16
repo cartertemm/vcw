@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { makeRecord, toIsoDate, sentenceCase, cleanText, readIds } from "../fetch/record.js";
+import { makeRecord, toIsoDate, sentenceCase, cleanText, readIds, toUsDate } from "../fetch/record.js";
 
 test("toIsoDate reads the formats sources use", () => {
 	assert.equal(toIsoDate("2026-03-04T00:00:00.000"), "2026-03-04");
@@ -65,4 +65,8 @@ test("readIds reads ids and skips a broken last line", async () => {
 	await writeFile(path, '{"id":"a"}\n{"id":"b"}\n{"id":"c');
 	assert.deepEqual([...await readIds(path)], ["a", "b"]);
 	assert.equal((await readIds(join(dir, "missing.jsonl"))).size, 0);
+});
+
+test("toUsDate turns an ISO date into M/D/YYYY with zero padding kept", () => {
+	assert.equal(toUsDate("2026-03-04"), "03/04/2026");
 });

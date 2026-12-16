@@ -1,5 +1,5 @@
 import { pdfToText } from "../fetch/tools.js";
-import { toIsoDate } from "../fetch/record.js";
+import { toIsoDate, toUsDate } from "../fetch/record.js";
 
 export const cities = [{ slug: "fresno", name: "Fresno", state: "CA", hasNotes: true }];
 
@@ -103,11 +103,6 @@ function cookieHeader(response) {
 	return response.headers.getSetCookie().map(cookie => cookie.split(";")[0]).join("; ");
 }
 
-function usDate(iso) {
-	const [year, month, day] = iso.split("-");
-	return `${month}/${day}/${year}`;
-}
-
 export async function fetchCity(slug, { since, http, write, has, log }) {
 	const home = await http.request(`${BASE}/`, { cache: false });
 	const cookie = cookieHeader(home);
@@ -118,7 +113,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 		searchCity: "",
 		searchZip: "",
 		searchDocType: REPORT_TYPE,
-		searchStartDate: usDate(since),
+		searchStartDate: toUsDate(since),
 		searchAPN: ""
 	});
 	const search = await http.request(`${BASE}/search-results/inspection`, {

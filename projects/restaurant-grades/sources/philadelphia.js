@@ -1,4 +1,5 @@
-import { cleanText, toIsoDate } from "../fetch/record.js";
+import { htmlText } from "../fetch/html.js";
+import { cleanText, toIsoDate, toUsDate } from "../fetch/record.js";
 
 export const cities = [{ slug: "philadelphia", name: "Philadelphia", state: "PA", hasNotes: true }];
 
@@ -9,15 +10,6 @@ const REPORT_BLOCK = '<div style="border:1px solid #003399;width:95%;margin-bott
 const NOTE_BLOCK = /<div style="background-color:#EFEFEF;padding:5px;">([\s\S]*?)<\/div>/g;
 const CODE_AND_NOTE = /^(\d+)\s*-?\s*([\s\S]*)$/;
 
-function decode(text) {
-	return cleanText(text.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
-}
-
-function usDate(date) {
-	const [year, month, day] = date.split("-");
-	return `${month}/${day}/${year}`;
-}
-
 export function parseZips(html) {
 	const select = html.match(/<select name="zc"[\s\S]*?<\/select>/)?.[0] ?? "";
 	return [...select.matchAll(/<option value="(\d{5})"/g)].map(match => match[1]).filter(zip => zip.startsWith(ZIP_PREFIX));
@@ -27,8 +19,8 @@ export function parseSearchPage(html) {
 	const total = Number(html.match(/<b>(\d+) Facilit/)?.[1] ?? 0);
 	const facilities = [...html.matchAll(/<a href="estab\.cfm\?facilityID=([^"&]+)"><b>([\s\S]*?)<\/b><\/a>[\s\S]*?<div style="margin-bottom:10px;">([\s\S]*?)<br \/>([\s\S]*?)<div/g)].map(match => ({
 		facilityId: match[1],
-		restaurant: decode(match[2]),
-		address: [decode(match[3]), decode(match[4])].filter(Boolean).join(", ")
+		restaurant: htmlText(match[2]),
+		address: [htmlText(match[3]), htmlText(match[4])].filter(Boolean).join(", ")
 	}));
 	return { total, facilities };
 }
@@ -51,7 +43,7 @@ export function parseFacilityPage(html) {
 		const inspectionId = block.match(/inspectionID=([0-9A-Fa-f-]+)/)?.[1];
 		const date = toIsoDate(block.match(/Inspection Date:<\/b>\s*([\d/]+)/)?.[1]);
 		if (!inspectionId || !date) continue;
-		inspections.push({ inspectionId, date, restaurant: decode(block.match(/<b>([\s\S]*?)<\/b><\/div>/)?.[1] ?? ""), ...parseBlock(block) });
+		inspections.push({ inspectionId, date, restaurant: htmlText(block.match(/<b>([\s\S]*?)<\/b><\/div>/)?.[1] ?? ""), ...parseBlock(block) });
 	}
 	return inspections;
 }
@@ -75,7 +67,7 @@ async function getText(http, path) {
 }
 
 export async function fetchCity(slug, { since, http, write, has, log }) {
-	const today = usDate(new Date().toISOString().slice(0, 10));
+	const today = toUsDate(new Date().toISOString().slice(0, 10));
 	const home = await getText(http, "");
 	const zips = parseZips(home ?? "");
 	log(`${zips.length} zips`);
@@ -83,7 +75,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	let inspections = 0;
 	for (const zip of zips) {
 		for (let start = 1, total = Infinity; start <= total; start += PAGE_SIZE) {
-			const query = `search.cfm?1=1&sd=${usDate(since)}&ed=${today}&kw1=&kw2=&rel1=F.organization_facility&rel2=F.organization_facility&zc=${zip}&facType=Any&dtRng=YES&pre=Contains&subType=Any&start=${start}`;
+			const query = `search.cfm?1=1&sd=${toUsDate(since)}&ed=${today}&kw1=&kw2=&rel1=F.organization_facility&rel2=F.organization_facility&zc=${zip}&facType=Any&dtRng=YES&pre=Contains&subType=Any&start=${start}`;
 			const html = await getText(http, query);
 			if (!html) {
 				log(`search page failed for zip ${zip} start ${start}, skipping rest of zip`);

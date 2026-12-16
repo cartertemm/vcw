@@ -30,12 +30,11 @@ export function parseMinneapolis(rows) {
 }
 
 export async function fetchCity(slug, { since, http, write, log }) {
-	const rows = [];
-	for await (const row of arcgisRows(http, {
+	const rows = await Array.fromAsync(arcgisRows(http, {
 		layerUrl: LAYER_URL,
 		where: `DateOfInspection >= DATE '${since}' AND FacilityCategory = 'RESTAURANT'`,
 		extra: { orderByFields: "InspectionIDNumber,ViolationIDNumber" }
-	})) rows.push(row);
+	}));
 	log(`read ${rows.length} rows`);
 	for (const fields of parseMinneapolis(rows)) write(fields);
 }
