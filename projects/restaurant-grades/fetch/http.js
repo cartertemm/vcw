@@ -69,13 +69,13 @@ function makeResponse(status, headers, body, url) {
 	};
 }
 
-export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), now = Date.now }) {
+export function createHttp({ cacheDir, minGapMs = MIN_GAP_MS, fetchImpl = globalThis.fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), now = Date.now }) {
 	const robotsByOrigin = new Map();
 	const nextSlotByHost = new Map();
 
 	async function waitTurn(host) {
 		const slot = Math.max(now(), nextSlotByHost.get(host) ?? 0);
-		nextSlotByHost.set(host, slot + MIN_GAP_MS);
+		nextSlotByHost.set(host, slot + minGapMs);
 		const delay = slot - now();
 		if (delay > 0) await sleep(delay);
 	}

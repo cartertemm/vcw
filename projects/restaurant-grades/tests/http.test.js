@@ -20,14 +20,15 @@ function fakeServer(routes) {
 	return { calls, fetchImpl };
 }
 
-async function setup(routes) {
+async function setup(routes, options = {}) {
 	const server = fakeServer(routes);
 	const sleeps = [];
 	const http = createHttp({
 		cacheDir: await mkdtemp(join(tmpdir(), "rg-cache-")),
 		fetchImpl: server.fetchImpl,
 		sleep: async ms => { sleeps.push(ms); },
-		now: () => 0
+		now: () => 0,
+		...options
 	});
 	return { http, calls: server.calls, sleeps };
 }
@@ -62,6 +63,12 @@ test("requests to one host are spaced 1 second apart", async () => {
 	const { http, sleeps } = await setup({ "/a": [200, "a"], "/b": [200, "b"], "/c": [200, "c"] });
 	await Promise.all(["/a", "/b", "/c"].map(path => http.request(`https://example.test${path}`)));
 	assert.deepEqual(sleeps, [1000, 2000, 3000]);
+});
+
+test("a longer gap spaces requests further apart", async () => {
+	const { http, sleeps } = await setup({ "/a": [200, "a"], "/b": [200, "b"] }, { minGapMs: 5000 });
+	await Promise.all(["/a", "/b"].map(path => http.request(`https://example.test${path}`)));
+	assert.deepEqual(sleeps, [5000, 10000]);
 });
 
 test("a repeated request comes from the cache", async () => {

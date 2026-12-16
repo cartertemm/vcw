@@ -78,7 +78,8 @@ async function main() {
 	if (unknown.length) throw new Error(`Unknown city: ${unknown.join(", ")}. Known: ${all.map(entry => entry.city.slug).join(", ")}`);
 	const chosen = wanted.length ? all.filter(entry => wanted.includes(entry.city.slug)) : all;
 	const since = windowStart(new Date());
-	const http = createHttp({ cacheDir: join(RAW_DIR, "cache") });
+	const gapArg = args.find(arg => arg.startsWith("--gap="));
+	const http = createHttp({ cacheDir: join(RAW_DIR, "cache"), ...(gapArg && { minGapMs: Number(gapArg.slice("--gap=".length)) * 1000 }) });
 	console.log(`Fetching ${chosen.length} cities, inspections since ${since}.`);
 	const results = await Promise.all(chosen.map(({ source, city }) => runCity({ source, city, rawDir: RAW_DIR, since, http, force: wanted.length > 0 })));
 	for (const result of results) {
