@@ -8,57 +8,58 @@ const GUID_PATTERN = /InspRpt\/(?:%7B|\{)([0-9A-F-]+)(?:%7D|\})/i;
 const EXCEL_EPOCH_DAYS = 25569;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LEFT_COLUMN_WIDTH = 15;
+const RIGHT_COLUMN_INDENT = 30;
 const LAST_PRIORITY_ITEM = 20;
 const LAST_PRIORITY_FOUNDATION_ITEM = 33;
 
 const ITEM_NAMES = [
 	"Proper cooling time and temperature",
-	"Proper cold holding temperature",
-	"Proper hot holding temperature",
+	"Proper Cold Holding temperature (41F/ 45F)",
+	"Proper Hot Holding temperature (135F)",
 	"Proper cooking time and temperature",
-	"Proper reheating procedure for hot holding",
-	"Time as a public health control",
-	"Food and ice from an approved source",
-	"Food received at proper temperature",
-	"Food separated and protected",
-	"Food contact surfaces cleaned and sanitized",
-	"Proper disposition of returned or reconditioned food",
-	"Management and employee knowledge, responsibilities and reporting",
-	"Proper use of restriction and exclusion",
-	"Hands cleaned and properly washed, gloves used properly",
-	"No bare hand contact with ready to eat foods",
-	"Pasteurized foods used",
-	"Food additives approved and properly stored",
+	"Proper reheating procedure for hot holding (165F in 2 Hours)",
+	"Time as a Public Health Control; procedures & records",
+	"Food and ice obtained from approved source; Food in good condition, safe, and unadulterated; parasite destruction",
+	"Food Received at proper temperature",
+	"Food Separated & protected, prevented during food preparation, storage, display, and tasting",
+	"Food contact surfaces and Returnables; Cleaned and Sanitized at ppm/temperature",
+	"Proper disposition of returned, previously served, reconditioned",
+	"Management, food employees and conditional employees; knowledge, responsibilities, and reporting",
+	"Proper use of restriction and exclusion; No discharge from eyes, nose, and mouth",
+	"Hands cleaned and properly washed/ Gloves used properly",
+	"No bare hand contact with ready to eat foods or approved alternate method properly followed (APPROVED Y/N)",
+	"Pasteurized foods used; prohibited food not offered Pasteurized eggs used when required",
+	"Food additives; approved and properly stored; Washing Fruits & Vegetables",
 	"Toxic substances properly identified, stored and used",
-	"Water from approved source, plumbing installed",
-	"Approved sewage and wastewater disposal",
-	"Person in charge present, knowledge shown and duties performed",
-	"Food handler, no unauthorized persons",
-	"Hot and cold water available",
-	"Required records available, package food labeling",
-	"Compliance with variance, specialized process and HACCP plan",
-	"Consumer advisories posted",
-	"Proper cooling method used, equipment adequate",
-	"Proper date marking and disposition",
-	"Thermometers provided, accurate and calibrated",
-	"Food establishment permit current and posted",
-	"Adequate handwashing facilities",
-	"Food and non-food contact surfaces cleanable and properly designed",
-	"Warewashing facilities installed and maintained",
-	"No evidence of insects, rodents or other animals",
-	"Personal cleanliness, eating, drinking or tobacco use",
-	"Wiping cloths properly used and stored",
+	"Water from approved source; Plumbing installed; proper backflow device",
+	"Approved Sewage/Wastewater Disposal System, proper disposal",
+	"Person in charge present, demonstration of knowledge, and perform duties/ Certified Food Manager (CFM)",
+	"Food Handler/ no unauthorized persons/ personnel",
+	"Hot and Cold Water available; adequate pressure, safe",
+	"Required records available (shellstock tags; parasite destruction); Package food labeling",
+	"Compliance with Variance, Specialized Process, and HACCP plan; Variance obtained for specialized processing methods; manufacturer instructions (APPROVED Y/N)",
+	"Posting of Consumer Advisories; raw or under cooked foods (Disclosure/Reminder/Buffet Plate)/ Allergen Label",
+	"Proper cooling method used; Equipment Adequate to Maintain Product Temperature",
+	"Proper Date Marking and disposition",
+	"Thermometers provided, accurate, and calibrated; Chemical/ Thermal test strips",
+	"Food Establishment Permit (Current and Valid, & Posted)",
+	"Adequate handwashing facilities: Accessible and properly supplied, used",
+	"Food and Non-food Contact surfaces cleanable, properly designed, constructed, and used",
+	"Warewashing Facilities; installed, maintained, used/service sink or curb cleaning facility provided",
+	"No Evidence of Insect contamination, rodent/other animals",
+	"Personal Cleanliness/ eating, drinking or tobacco use",
+	"Wiping Cloths; properly used and stored",
 	"Environmental contamination",
 	"Approved thawing method",
-	"Utensils, equipment and linens properly used and stored",
-	"Single-service and single-use articles",
-	"Original container labeling",
-	"Non-food contact surfaces clean",
-	"Adequate ventilation and lighting",
-	"Garbage and refuse properly disposed",
-	"Physical facilities installed, maintained and clean",
-	"Toilet facilities",
-	"Other violations"
+	"Utensils, equipment, & linens; properly used, stored, dried, & handled/ In use utensils; properly used",
+	"Single-service & single-use articles; properly stored and used",
+	"Original container labeling (Bulk Food)",
+	"Non-Food Contact surfaces clean",
+	"Adequate ventilation and lighting; designated areas used",
+	"Garbage and Refuse properly disposed; facilities maintained",
+	"Physical facilities installed, maintained, and clean",
+	"Toilet Facilities; properly constructed, supplied, and clean",
+	"Other Violations"
 ];
 
 const BOILERPLATE = [
@@ -118,10 +119,10 @@ function observationLines(text) {
 	const lines = text.split(/\r?\n/);
 	const start = lines.findIndex(line => /OBSERVATIONS AND CORRECTIVE ACTIONS/.test(line));
 	if (start < 0) return [];
-	const rest = lines.slice(start + 1);
-	const end = rest.findIndex(line => /Title: Person in Charge/.test(line));
-	const kept = end < 0 ? rest : rest.slice(0, end + 1);
-	return kept.map(line => line.replace(/\s+(?:Print:\s+)?Title: Person in Charge.*/, ""));
+	return lines
+		.slice(start + 1)
+		.map(line => line.replace(/\s+(?:Print:\s+)?(?:Title: Person in Charge|Samples NO # Collected:).*/, ""))
+		.filter(line => line.slice(LEFT_COLUMN_WIDTH).search(/\S/) < RIGHT_COLUMN_INDENT);
 }
 
 export function parseSanAntonioReport(text) {
@@ -154,6 +155,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 				continue;
 			}
 			const { violations, notes } = parseSanAntonioReport(await pdfToText(report.body));
+			if (!violations.length && notes && Number(inspection.score) < 100) log(`no item numbers found for ${inspection.guid}`);
 			write({ id: inspection.guid, restaurant: inspection.restaurant, address: inspection.address, date: inspection.date, score: inspection.score, result: null, violations, notes });
 			if (++count % 100 === 0) log(`${count} reports`);
 		}

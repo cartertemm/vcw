@@ -34,17 +34,21 @@ test("parseSanAntonioReport returns nothing for a clean report", () => {
 test("parseSanAntonioReport reads item numbers and remarks", () => {
 	assert.deepEqual(parseSanAntonioReport(fixture("r1.txt")), {
 		violations: [
-			{ text: "Warewashing facilities installed and maintained", severity: "priority foundation" },
-			{ text: "Physical facilities installed, maintained and clean", severity: "core" }
+			{ text: "Warewashing Facilities; installed, maintained, used/service sink or curb cleaning facility provided", severity: "priority foundation" },
+			{ text: "Physical facilities installed, maintained, and clean", severity: "core" }
 		],
 		notes: "No detectible level of sanitizer at dish machine. Ensure adequate level of sanitizer Cleaning needed under/behind equipment. FLoor grout missing missing in areas causing accumulation of liquid/food debris. Repair damaged base board in warewashing area."
 	});
 });
 
+test("parseSanAntonioReport keeps remarks that sit beside the signature block", () => {
+	assert.ok(parseSanAntonioReport(fixture("r4.txt")).notes.endsWith("4-301.11 Cooling, heating, and holding capacities. Equipment"));
+});
+
 test("parseSanAntonioReport drops form boilerplate", () => {
 	const report = parseSanAntonioReport(fixture("r3.txt"));
 	assert.deepEqual(report.violations.map(violation => violation.severity), ["priority", "core"]);
-	assert.equal(report.notes, "Food grilled chicken and sausage temped below 135F on serving line and grilled chicken, stuffing and brisket in warmer temped below 135F as well. Ensure food is being kept above 135F and food is reheated to 165F always.");
+	assert.equal(report.notes, "Food grilled chicken and sausage temped below 135F on serving line and grilled chicken, stuffing and brisket in warmer temped below 135F as well. Ensure food is being kept above 135F and food is reheated to 165F always. Clean under side of heat lamp above serving line.");
 	assert.ok(!/placards|If you have any questions/i.test(parseSanAntonioReport(fixture("r2.txt")).notes));
 });
 
