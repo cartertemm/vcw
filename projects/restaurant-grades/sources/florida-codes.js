@@ -1,5 +1,3 @@
-export const cities = [];
-
 export const VIOLATION_TEXT = {
 	1: "Approved source",
 	2: "Original container: properly labeled, date marking, consumer advisory",

@@ -1,4 +1,4 @@
-import { listZip, unzipEntry } from "../fetch/tools.js";
+import { xlsxRows } from "../fetch/tools.js";
 import { csvObjects } from "../fetch/csv.js";
 import { VIOLATION_TEXT } from "./florida-codes.js";
 
@@ -27,37 +27,9 @@ function currentHeader(name) {
 	return violation ? `Violation ${violation[1]}` : PRIOR_YEAR_HEADERS[name] ?? name;
 }
 
-function cellValue(attributes, inner, shared) {
-	const type = attributes.match(/\bt="([^"]+)"/)?.[1];
-	const raw = inner.match(/<v>([\s\S]*?)<\/v>/)?.[1] ?? "";
-	return type === "s" ? shared[Number(raw)] ?? "" : decodeXml(raw);
-}
-
-function decodeXml(text) {
-	return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (match, code) => String.fromCharCode(Number(code))).replace(/&amp;/g, "&");
-}
-
-function columnIndex(ref) {
-	return [...ref.match(/^[A-Z]+/)[0]].reduce((total, letter) => total * 26 + letter.charCodeAt(0) - 64, 0) - 1;
-}
-
-function sharedStrings(xml) {
-	return [...xml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(match => decodeXml([...match[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(run => run[1]).join("")));
-}
-
-export function* xlsxObjects(sheet, shared) {
-	let header = null;
-	for (const rowMatch of sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
-		const cells = [];
-		for (const cell of rowMatch[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-			cells[columnIndex(cell[1].match(/\br="([A-Z]+\d+)"/)[1])] = cellValue(cell[1], cell[2] ?? "", shared);
-		}
-		if (!header) {
-			header = Array.from(cells, value => currentHeader((value ?? "").trim()));
-			continue;
-		}
-		yield Object.fromEntries(header.map((key, index) => [key, cells[index] ?? ""]));
-	}
+export function* xlsxObjects(rows) {
+	const header = rows[0].cells.map(value => currentHeader(value.trim()));
+	for (const row of rows.slice(1)) yield Object.fromEntries(header.map((key, index) => [key, row.cells[index]]));
 }
 
 function inCity(row, city) {
@@ -90,13 +62,10 @@ let priorYearRows = null;
 
 async function readPriorYear(http, log) {
 	const response = await http.request(PRIOR_YEAR_URL);
-	const buffer = response.body;
-	const entries = await listZip(buffer);
-	const shared = entries.includes("xl/sharedStrings.xml") ? sharedStrings((await unzipEntry(buffer, "xl/sharedStrings.xml")).toString("utf8")) : [];
-	const sheet = (await unzipEntry(buffer, "xl/worksheets/sheet1.xml")).toString("utf8");
+	const rows = await xlsxRows(response.body);
 	const byCity = new Map(cities.map(city => [city.name, []]));
 	let total = 0;
-	for (const row of xlsxObjects(sheet, shared)) {
+	for (const row of xlsxObjects(rows)) {
 		total++;
 		for (const city of cities) {
 			if (inCity(row, city)) byCity.get(city.name).push(row);

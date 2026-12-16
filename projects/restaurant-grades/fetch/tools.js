@@ -73,7 +73,7 @@ export async function xlsxRows(buffer) {
 		}
 		rows.push({ cells, links });
 	}
-	const width = Math.max(0, ...rows.map(row => row.cells.length));
+	const width = rows.reduce((most, row) => Math.max(most, row.cells.length), 0);
 	for (const row of rows) {
 		while (row.cells.length < width) {
 			row.cells.push("");

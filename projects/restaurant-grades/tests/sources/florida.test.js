@@ -7,9 +7,14 @@ import { cities, parseFloridaRow, xlsxObjects } from "../../sources/florida.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/florida/${name}`, import.meta.url), "utf8");
 const csvRows = csvObjects(fixture("miami.csv"));
-const sharedXml = fixture("prior-shared.xml");
-const shared = [...sharedXml.matchAll(/<si><t[^>]*>([\s\S]*?)<\/t><\/si>/g)].map(match => match[1]);
-const xlsxRowsList = [...xlsxObjects(fixture("prior-sheet.xml"), shared)];
+const PRIOR_HEADER = ["DISTRICT", "CNTY_DESC", "DBA_NAME", "LOC_ADDRESS", "LOC_CITY", "INSP_NO", "VISIT_NO", "DISPOSITION", "INSP_DATE", "V_03"];
+const priorRows = [
+	PRIOR_HEADER,
+	["D5", "Duval", "FANCY SUSHI ASIAN FUSION", "8324 MERCHANTS WAY 1", "JACKSONVILLE", "3687957", "1", "Inspection Completed - No Further Action", "12/31/2025", "1"],
+	["D3", "Hillsborough", "TACOS EL FLAKO TRUCK", "2908 W HILLSBOROUGH AVE", "TAMPA", "1331926", "1", "Emergency Order Callback Complied", "12/30/2025", "0"],
+	["D4", "Lake", "MCDONALDS RESTAURANTS OF FLORIDA INC LLC", "16832 CORNER CENTER DR", "CLERMONT", "3688039", "1", "Warning Issued", "12/29/2025", "0"]
+].map(cells => ({ cells, links: cells.map(() => "") }));
+const xlsxRowsList = [...xlsxObjects(priorRows)];
 
 test("has the official wording for every violation still in use", () => {
 	assert.equal(VIOLATION_TEXT[1], "Approved source");
@@ -48,7 +53,7 @@ test("skips other cities and other counties", () => {
 });
 
 test("reads prior year rows with their own column names", () => {
-	assert.equal(xlsxRowsList.length, 4);
+	assert.equal(xlsxRowsList.length, 3);
 	const jacksonville = parseFloridaRow(xlsxRowsList[0], "Jacksonville");
 	assert.equal(jacksonville.id, "3687957-1");
 	assert.equal(jacksonville.restaurant, "FANCY SUSHI ASIAN FUSION");
@@ -56,7 +61,8 @@ test("reads prior year rows with their own column names", () => {
 	assert.equal(jacksonville.date, "12/31/2025");
 	assert.equal(jacksonville.result, "Inspection Completed - No Further Action");
 	assert.equal(parseFloridaRow(xlsxRowsList[0], "Tampa"), null);
-	assert.equal(parseFloridaRow(xlsxRowsList[3], "Tampa"), null);
+	assert.equal(parseFloridaRow(xlsxRowsList[2], "Tampa"), null);
+	assert.equal(parseFloridaRow(xlsxRowsList[1], "Tampa").violations.length, 0);
 });
 
 test("lists three Florida cities without notes", () => {

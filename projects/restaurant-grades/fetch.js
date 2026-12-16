@@ -55,7 +55,7 @@ async function loadCities() {
 	const entries = [];
 	for (const file of files) {
 		const source = await import(pathToFileURL(join(SOURCES_DIR, file)).href);
-		for (const city of source.cities) entries.push({ source, city });
+		for (const city of source.cities ?? []) entries.push({ source, city });
 	}
 	return entries;
 }
