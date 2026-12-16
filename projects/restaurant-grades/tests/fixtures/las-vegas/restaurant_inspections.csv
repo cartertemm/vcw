@@ -1,0 +1,5 @@
+serial_number;permit_number;facility_id;owner_id;inspection_date;inspection_time;employee_id;inspection_type_id;inspection_demerits;inspection_grade;inspection_grade_new;permit_status;inspection_result;violations;record_updated;
+1030372;PR0009085;FA0005736;;2026-11-06 00:00:00;2026-11-06 14:45:00;INSPD;916;5;A;A;;"A" Grade;92116;2026-12-01 19:51:39;
+118676;PR0152161;FA0103872;;2026-11-04 00:00:00;2026-11-04 18:29:00;INSPC;916;5;A;A;;"A" Grade;92116,92125;2026-12-01 19:51:39;
+1000011;PR0001599;FA0003396;;2026-10-22 00:00:00;2026-10-22 10:05:00;INSPA;916;0;A;A;;"A" Grade;;2026-12-01 19:51:39;
+34467112;FOOD-P-26-0000014;FA0108133;;2026-06-02 00:00:00;2026-06-02 12:49:00;INSPB;916;3;A;A;;"A" Grade;92139;2026-12-01 19:51:39;
