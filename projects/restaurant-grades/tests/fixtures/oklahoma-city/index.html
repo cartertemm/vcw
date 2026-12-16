@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>OKC-County Health Dept</title>
+ 
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+   
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet" />
+
+    <!-- vendor css -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link href="//cdn.datatables.net/2.1.4/css/dataTables.dataTables.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js" integrity="sha512-+k1pnlgt4F1H8L7t3z95o3/KO+o78INEcXTbnoJQ/F2VqDVhWoaiVml/OEHv9HsVgxUaVW+IbiZPUJQfF/YxZw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <link href="/assets/css/plugins/perfect-scrollbar.css" rel="stylesheet" />
+
+</head>
+<body>
+    
+        
+
+<header class="navbar pcoded-header navbar-expand-lg navbar-light header-dark">
+    <div class="m-header">
+    </div>
+    <div class="collapse navbar-collapse">
+        <span><b>Live</b></span>
+        <ul class="navbar-nav ml-auto">
+            <li>
+                <div class="dropdown">
+                    <div class="noti-head">
+                            <a class="d-inline-block m-b-0" href="/"> Login</a>
+
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+
+
+</header>
+
+
+    <!-- [ navigation menu ] end -->
+    <!-- [ Main Content ] start -->
+        <div b-56ijrt3efs class="main-container">
+            <div b-56ijrt3efs class="content">
+                
+<link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/blitzer/jquery-ui.css" rel="stylesheet" type="text/css" />
+
+<form method="post">
+    <style>
+        input.input-validation-error {
+            border-color: red;
+        }
+    </style>
+
+    <div class="text-center">
+        <h1 class="display-4">Welcome</h1>
+        <img src="/Image/OKC_Risk_Level.jpg" width="400" height="150" alt="OKC-County Health Dept">
+        <h3>OKC-County Health Dept</h3>
+    </div>   <br />
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header text-center" style="background-color: #3aa6c1; color: #37474f;">
+                        <h4>Search Panel For Inspection</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted text-center">
+                           
+                        </p>
+                        <hr />
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Type</label>
+                                <select id="drpEmpList" class="form-control form-select" name="Form" style="border:1px solid #226987;" onchange="this.form.submit();">
+                                    <option value="">--Select--</option>
+                                    <option value="1">Food Establishment</option>
+                                    <option value="2">Unattended Food Establishment</option>
+                                    <option value="3">Child Care Establishment</option>
+                                    <option value="4">Hotel Establishment</option>
+                                </select>
+                                <input type="hidden" id="hdndrpEmpList" name="TempData[Form]" value="" />
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="form-label">Establishment Name / Address</label>
+                                <input type="text" placeholder="Search by Establishment Name and Address" class="form-control" style="border:1px solid #226987;" id="txtEstablishment" name="EstName" />
+                                <input type="hidden" id="hdnestablishment" />
+                            </div>
+                        </div>
+                        <table id="tblInspection" class="table table-bordered table-striped dataTable dtr-inline" width="100%" aria-describedby="example2_info">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col"> Establishment Name</th>
+                                    <th scope="col">Address</th>
+                                </tr>
+                            </thead>
+                          
+                        </table>
+                    <div class="col-md-12 text-center">
+                            <p style="font-size: 11px;">When searching by address please include street direction and leave off street suffix (i.e. Ave, St, Pl, Blvd) for better search results. Example: 110 E Main or 1000 N May</p>
+                        </div>
+                        <div class="form-group mb-3">
+                            <button type="submit" class="btn btn-block mb-2" style="background-color: #3aa6c1; color: #FFFFFF;" formaction="/">Back to list</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8BJ7nNo1UEJHtfOJaQt43ZuGGLbsehNo_r6bRAawSt5AeKE96C2Chvhs9eNSjU2jGnjpsfg2Wxe6h3ASKJbwU1W3C55jXPO69s8aHtb1A-wEbfpBq5_cCdYjWEEugY-h8tzPU9VTJYC_GF5DJstpGNM" /></form>
+
+                
+
+            </div>
+        </div>
+    <footer b-56ijrt3efs class="fixed-bottom border-top bg-white">
+
+        <span b-56ijrt3efs style="color:#000000;font-size:13px; font-weight:bold;margin-right:20px; justify-content:flex-end;display:flex; margin-bottom:10px">
+            Powered By &nbsp;
+            <a b-56ijrt3efs href="https://inspect2go.com"><img b-56ijrt3efs src="/image/image_2025_03_26T15_57_42_496Z.png" alt="Inspect2Go Logo" class="img-fluid footer-logo" style="max-height:22px;padding-top:5px;"></a>
+        </span>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="/assets/js/plugins/bootstrap.min.js"></script>
+    <script src="/assets/js/pcoded.js"></script>
+    <script src="/assets/js/plugins/perfect-scrollbar.min.js"></script>
+
+    <!-- Apex Chart -->
+    <script src="/assets/js/plugins/apexcharts.min.js"></script>    <!-- custom-chart js -->
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script type="text/javascript" src="//cdn.datatables.net/2.1.4/js/dataTables.min.js"></script>
+    <script type="text/javascript" src="/Javascripts/dataTables.buttons.js"></script>
+
+    <script type="text/javascript" src="/Javascripts/buttons.print.js"></script>
+    <script type="text/javascript" src="/Javascripts/jszip.min.js"></script>
+    <script type="text/javascript" src="/Javascripts/pdfmake.min.js"></script>
+    <script type="text/javascript" src="/Javascripts/vfs_fonts.js"></script>
+    <script type="text/javascript" src="/Javascripts/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="/Javascripts/buttons.colVis.min.js"></script>
+    <script type="text/javascript" src="/Javascripts/dataTables.fixedColumns.min.js"></script>
+    <script type="text/javascript" src="/Javascripts/jSignature.min.js"></script>
+
+    <script src="/Javascripts/moment.min.js"></script>
+    <script src="/Javascripts/daterangepicker.js"></script>
+
+    
+
+        <script src="/js/Publicreport.js"></script>
+        <script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.min.js" type="text/javascript"></script>
+        <script src="/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+
+</body>
+
+
+</html>
+
