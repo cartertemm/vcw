@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { csvObjects } from "../../fetch/csv.js";
 import { VIOLATION_TEXT } from "../../sources/florida-codes.js";
-import { cities, parseFloridaRow, xlsxObjects } from "../../sources/florida.js";
+import { cities, parseFloridaRow, priorYearFile, xlsxObjects } from "../../sources/florida.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/florida/${name}`, import.meta.url), "utf8");
 const csvRows = csvObjects(fixture("miami.csv"));
@@ -72,4 +72,10 @@ test("lists three Florida cities without notes", () => {
 
 test("skips a row with no business name", () => {
 	assert.equal(parseFloridaRow({ ...csvRows[0], "Business (DBA-Does Business As) Name": " " }, "Miami"), null);
+});
+
+test("the prior year file is the fiscal year that holds the window start", () => {
+	assert.equal(priorYearFile("2025-12-15"), "fdinspi_2526.xlsx");
+	assert.equal(priorYearFile("2026-06-30"), "fdinspi_2526.xlsx");
+	assert.equal(priorYearFile("2026-07-01"), "fdinspi_2627.xlsx");
 });

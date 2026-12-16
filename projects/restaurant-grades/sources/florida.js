@@ -9,7 +9,7 @@ export const cities = [
 ];
 
 const BASE_URL = "https://www2.myfloridalicense.com";
-const PRIOR_YEAR_URL = `${BASE_URL}/hr/inspections/fdinspi_2526.xlsx`;
+const FISCAL_YEAR_START_MONTH = 7;
 const VIOLATION_COUNT = 58;
 const PRIOR_YEAR_HEADERS = {
 	CNTY_DESC: "County Name",
@@ -58,10 +58,17 @@ export function parseFloridaRow(row, cityName) {
 	};
 }
 
+export function priorYearFile(since) {
+	const year = Number(since.slice(0, 4));
+	const start = Number(since.slice(5, 7)) >= FISCAL_YEAR_START_MONTH ? year : year - 1;
+	const twoDigits = value => String(value % 100).padStart(2, "0");
+	return `fdinspi_${twoDigits(start)}${twoDigits(start + 1)}.xlsx`;
+}
+
 let priorYearRows = null;
 
-async function readPriorYear(http, log) {
-	const response = await http.request(PRIOR_YEAR_URL);
+async function readPriorYear(http, since, log) {
+	const response = await http.request(`${BASE_URL}/hr/inspections/${priorYearFile(since)}`);
 	const rows = await xlsxRows(response.body);
 	const byCity = new Map(cities.map(city => [city.name, []]));
 	let total = 0;
@@ -75,16 +82,16 @@ async function readPriorYear(http, log) {
 	return byCity;
 }
 
-function loadPriorYear(http, log) {
-	priorYearRows ??= readPriorYear(http, log);
+function loadPriorYear(http, since, log) {
+	priorYearRows ??= readPriorYear(http, since, log);
 	return priorYearRows;
 }
 
-export async function fetchCity(slug, { http, write, log }) {
+export async function fetchCity(slug, { since, http, write, log }) {
 	const city = cities.find(entry => entry.slug === slug);
 	const response = await http.request(`${BASE_URL}/sto/file_download/extracts/${city.district}fdinspi.csv`);
 	const current = csvObjects(response.text());
-	const previous = (await loadPriorYear(http, log)).get(city.name);
+	const previous = (await loadPriorYear(http, since, log)).get(city.name);
 	let count = 0;
 	for (const row of [...previous, ...current]) {
 		const fields = parseFloridaRow(row, city.name);
