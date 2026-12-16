@@ -37,7 +37,7 @@ export function parseCsv(text, delimiter = ",") {
 }
 
 export function csvObjects(text, delimiter = ",") {
-	const [header, ...rows] = parseCsv(text.replace(/^﻿/, ""), delimiter);
+	const [header, ...rows] = parseCsv(text.replace(/^\uFEFF/, ""), delimiter);
 	const keys = header.map(key => key.trim());
 	return rows.filter(row => row.some(Boolean)).map(row => Object.fromEntries(keys.map((key, index) => [key, row[index] ?? ""])));
 }
