@@ -22,7 +22,15 @@ async function exists(path) {
 
 async function summarize(path) {
 	const text = await readFile(path, "utf8").catch(() => "");
-	const dates = text.split("\n").filter(Boolean).map(line => JSON.parse(line).date).sort();
+	const dates = [];
+	for (const line of text.split("\n")) {
+		if (!line) continue;
+		try {
+			dates.push(JSON.parse(line).date);
+		} catch {
+		}
+	}
+	dates.sort();
 	return { count: dates.length, from: dates[0] ?? null, to: dates.at(-1) ?? null };
 }
 

@@ -73,3 +73,11 @@ test("runCity skips and counts bad records and still finishes", async () => {
 	assert.equal(result.badRecords, 2);
 	assert.deepEqual((await lines(join(rawDir, "testville.jsonl"))).map(record => record.id), ["1", "4"]);
 });
+
+test("runCity summary skips a torn jsonl line", async () => {
+	const rawDir = await mkdtemp(join(tmpdir(), "rg-raw-"));
+	await writeFile(join(rawDir, "testville.jsonl"), JSON.stringify({ id: "1", date: "2026-05-01" }) + "\n{\"id\": \"2\", \"da");
+	await writeFile(join(rawDir, "testville.done"), "");
+	const result = await runCity({ source: source([]), city, rawDir, since: "2025-12-15", http: {} });
+	assert.deepEqual(result, { slug: "testville", status: "skipped", count: 1, from: "2026-05-01", to: "2026-05-01" });
+});
