@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Grades</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+	<h1>Restaurant Grades</h1>
+	<p class="intro">Big US cities, ranked by how gross their restaurant inspections were over the last year. An AI read what the inspectors wrote and gave each city a score from 0 to 100. Higher is grosser. It's a side project, so don't take it as health advice.</p>
+	<p class="picker"><label for="city-picker">Go to a city</label> <select id="city-picker"><option value="">Pick one</option></select></p>
+	<h2>The ranking</h2>
+	<p class="sort">Sort by <button type="button" data-sort="score" aria-pressed="true">Score</button> <button type="button" data-sort="name" aria-pressed="false">City name</button></p>
+	<table class="ranking">
+		<caption id="ranking-caption">Grossest first</caption>
+		<thead>
+			<tr>
+				<th scope="col">Rank</th>
+				<th scope="col">City</th>
+				<th scope="col">Score</th>
+				<th scope="col">Inspections</th>
+				<th scope="col">Pests found</th>
+				<th scope="col">In short</th>
+			</tr>
+		</thead>
+		<tbody id="ranking-body"></tbody>
+	</table>
+	<div id="cities"></div>
+	<h2>How this works</h2>
+	<p>Every city here posts its restaurant inspections online, either as open data or on a public search site. We pulled the last 12 months for each one.</p>
+	<p>An AI read through what the inspectors wrote, sorted the problems into worst (pests, sick workers, sewage), bad (food at the wrong temperature, dirty surfaces) and minor (paperwork, floors), and scored each city by how often the worst stuff showed up.</p>
+	<p>Cities don't write things up the same way. Some inspectors write a paragraph, some write three words, and some cities only use a fixed list of violation phrases. Those cities are marked, and their scores are rougher.</p>
+	<p>A lot of big cities are missing because their data is old, behind a site that blocks bots, or not online at all.</p>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
