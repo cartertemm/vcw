@@ -96,6 +96,15 @@ export function parseBaltimoreReport(text) {
 	return { violations, notes: capitalRuns(section).join(" ").replace(/\s+([.,])/g, "$1") };
 }
 
+export function inspectionIds(inspections, counts = new Map()) {
+	return inspections.map(inspection => {
+		const key = `${inspection.restaurant}|${inspection.address}|${inspection.date}`;
+		const count = (counts.get(key) ?? 0) + 1;
+		counts.set(key, count);
+		return count === 1 ? key : `${key}|${count}`;
+	});
+}
+
 export async function fetchCity(slug, { since, http, write, has, log }) {
 	const cookies = new Map();
 	async function send(path, form) {
@@ -117,20 +126,36 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 				url = new URL(location, url).href;
 				continue;
 			}
-			if (!response.ok) throw new Error(`${response.status} from ${url}`);
+			if (response.status >= 500) throw new Error(`${response.status} from ${url}`);
 			return response;
 		}
 		throw new Error(`more than ${MAX_REDIRECTS} redirects from ${BASE_URL}${path}`);
 	}
+	async function sendForPage(path, form) {
+		const response = await send(path, form);
+		if (!response.ok) throw new Error(`${response.status} from ${response.url}`);
+		return response.text();
+	}
 	async function readFacility(facility, resultsState) {
-		let detail = (await send("", { ...resultsState, __EVENTTARGET: facility.target, __EVENTARGUMENT: "" })).text();
+		const counts = new Map();
+		let response = await send("", { ...resultsState, __EVENTTARGET: facility.target, __EVENTARGUMENT: "" });
 		for (let page = 1; ; page++) {
+			if (!response.ok) {
+				log(`skipped reports page ${page} for ${facility.restaurant}: ${response.status}`);
+				return;
+			}
+			const detail = response.text();
 			const detailState = parseFormState(detail);
 			const inspections = parseDetailGrid(detail);
-			for (const inspection of inspections) {
-				const id = `${inspection.restaurant}|${inspection.address}|${inspection.date}`;
+			const ids = inspectionIds(inspections, counts);
+			for (const [index, inspection] of inspections.entries()) {
+				const id = ids[index];
 				if (inspection.date < since || has(id)) continue;
 				const report = await send("Detail.aspx", { ...detailState, __EVENTTARGET: inspection.target, __EVENTARGUMENT: "" });
+				if (!report.ok) {
+					log(`skipped report ${id}: ${report.status}`);
+					continue;
+				}
 				if (report.body.subarray(0, 4).toString() !== "%PDF") {
 					log(`no PDF report for ${id}`);
 					continue;
@@ -138,15 +163,15 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 				write({ id, restaurant: inspection.restaurant, address: inspection.address, date: inspection.date, score: null, result: null, ...parseBaltimoreReport(await pdfToText(report.body)) });
 			}
 			if (!inspections.length || inspections.at(-1).date < since || !hasPage(detail, DETAIL_GRID, page + 1)) return;
-			detail = (await send("Detail.aspx", { ...detailState, __EVENTTARGET: DETAIL_GRID, __EVENTARGUMENT: `Page$${page + 1}` })).text();
+			response = await send("Detail.aspx", { ...detailState, __EVENTTARGET: DETAIL_GRID, __EVENTARGUMENT: `Page$${page + 1}` });
 		}
 	}
-	const homeState = parseFormState((await send("")).text());
+	const homeState = parseFormState(await sendForPage(""));
 	const visitedNames = new Set();
 	for (let number = 1; number <= DISTRICT_COUNT; number++) {
 		const district = String(number).padStart(2, "0");
 		let page = 1;
-		let results = (await send("", { ...homeState, [DISTRICT_FIELD]: district, "ctl00$FeaturedContent$Button1": "Search" })).text();
+		let results = await sendForPage("", { ...homeState, [DISTRICT_FIELD]: district, "ctl00$FeaturedContent$Button1": "Search" });
 		while (true) {
 			const resultsState = parseFormState(results);
 			for (const facility of parseFacilityGrid(results)) {
@@ -156,7 +181,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 			}
 			if (!hasPage(results, RESULTS_GRID, page + 1)) break;
 			page++;
-			results = (await send("", { ...resultsState, [DISTRICT_FIELD]: district, __EVENTTARGET: RESULTS_GRID, __EVENTARGUMENT: `Page$${page}` })).text();
+			results = await sendForPage("", { ...resultsState, [DISTRICT_FIELD]: district, __EVENTTARGET: RESULTS_GRID, __EVENTARGUMENT: `Page$${page}` });
 		}
 		log(`district ${district}: ${page} pages, ${visitedNames.size} names read so far`);
 	}

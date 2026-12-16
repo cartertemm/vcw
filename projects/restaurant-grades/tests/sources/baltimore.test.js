@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { hasPage, parseBaltimoreReport, parseDetailGrid, parseFacilityGrid, parseFormState } from "../../sources/baltimore.js";
+import { hasPage, inspectionIds, parseBaltimoreReport, parseDetailGrid, parseFacilityGrid, parseFormState } from "../../sources/baltimore.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/baltimore/${name}`, import.meta.url), "utf8");
 const results = fixture("results.html");
@@ -34,6 +34,23 @@ test("reads each inspection with its own name and address on the detail page", (
 	assert.deepEqual(rows[1], { target: "ctl00$MainContent$GridViewReport$ctl03$LinkButtonID", date: "2026-08-21", restaurant: "2AM PROJECT", address: "2339 FREDERICK AVE" });
 	assert.equal(rows[18].date, "2024-01-16");
 	assert.equal(hasPage(detail, "ctl00$MainContent$GridViewReport", 2), false);
+});
+
+test("numbers same-day inspections at one address in list order", () => {
+	const ids = inspectionIds(parseDetailGrid(detail));
+	assert.deepEqual(ids.slice(2, 6), [
+		"2AM PROJECT|7000 REISTERSTOWN RD|2026-03-25",
+		"2AM PROJECT|2018 N CHARLES ST|2026-02-27",
+		"2AM PROJECT|2018 N CHARLES ST|2026-02-27|2",
+		"2AM PROJECT|2018 N CHARLES ST|2026-02-26"
+	]);
+	assert.equal(new Set(ids).size, ids.length);
+});
+
+test("keeps counting repeats across detail pages", () => {
+	const counts = new Map();
+	const row = { restaurant: "A", address: "1 MAIN ST", date: "2026-01-01" };
+	assert.deepEqual([...inspectionIds([row], counts), ...inspectionIds([row], counts)], ["A|1 MAIN ST|2026-01-01", "A|1 MAIN ST|2026-01-01|2"]);
 });
 
 test("splits the report into violations and inspector notes", () => {
