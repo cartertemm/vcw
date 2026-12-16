@@ -1,6 +1,6 @@
 import { cleanText } from "../fetch/record.js";
 
-export const cities = [{ slug: "washington-dc", name: "Washington, DC", state: "DC", hasNotes: true }];
+export const cities = [{ slug: "washington-dc", name: "Washington", state: "DC", hasNotes: true }];
 
 const ORIGIN = "https://dc.healthinspections.us";
 const LIST_PATH = "/?a=inspections&alpha=";

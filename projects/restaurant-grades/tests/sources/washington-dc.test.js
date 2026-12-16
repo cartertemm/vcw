@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseListPage, parseReport } from "../../sources/washington-dc.js";
+import { cities, parseListPage, parseReport } from "../../sources/washington-dc.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/washington-dc/${name}`, import.meta.url), "utf8");
 
@@ -40,4 +40,8 @@ test("parseReport marks priority and core violations", () => {
 	assert.equal(report.violations[1].text, "There is no thermometer provided inside or outside of refrigerator salad reach in.");
 	assert.ok(!report.notes.includes("DCMR"));
 	assert.ok(!report.notes.includes("inquiry details"));
+});
+
+test("the city name does not repeat the state", () => {
+	assert.deepEqual(cities.map(({ name, state }) => `${name}, ${state}`), ["Washington, DC"]);
 });
