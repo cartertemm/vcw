@@ -37,6 +37,10 @@ test("pdfToText reads text from a PDF", async () => {
 	assert.match(await pdfToText(minimalPdf("Observed mice")), /Observed mice/);
 });
 
+test("pdfToText accepts raw mode without layout", async () => {
+	assert.match(await pdfToText(minimalPdf("Observed mice"), { layout: false, raw: true }), /Observed mice/);
+});
+
 test("unzipEntry and listZip read a zip", async () => {
 	const folder = join(mkdtempSync(join(tmpdir(), "rg-zip-")), "in");
 	mkdirSync(folder);

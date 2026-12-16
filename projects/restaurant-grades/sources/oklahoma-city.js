@@ -10,9 +10,11 @@ const LAST_PRIORITY_ITEM = 35;
 const REQUESTS_PER_SESSION = 400;
 const FORM_HEADER = { "Content-Type": "application/x-www-form-urlencoded" };
 const AJAX_HEADER = { "X-Requested-With": "XMLHttpRequest" };
-const TRAILING_DATE = /\s{2,}\d{2}\/\d{2}\/\d{4}\s*$/;
+const TRAILING_DATE = /\s\d{2}\/\d{2}\/\d{4}\s*$/;
 const DATE_ONLY = /^\s*\d{2}\/\d{2}\/\d{4}\s*$/;
-const PAGE_HEADER = /^(Oklahoma State|123 Robert|Oklahoma City OK|Phone \(405\)|Cons\s*um\s*er|Establ\s*i\s*shment#?\s|Item Number|Violations cited|\s*Corrected By)/;
+const PAGE_HEADER = /^(Oklahoma State|123 Robert|Oklahoma City OK|Phone \(405\)|Consumer|Food Inspection Report|State Code|Page \d+ of|Establishment .*\bDate \d|Item Number|Violations cited|Corrected By|Temperature Observations)/;
+const LAST_ITEM = 58;
+const PDF_MODE = { layout: false, raw: true };
 const LABEL_SEPARATOR = "_";
 
 export function parseToken(html) {
@@ -44,23 +46,25 @@ function sectionLines(text, startPattern, endPattern) {
 
 function parseObservations(text) {
 	const violations = [];
-	for (const line of sectionLines(text, /Corre\s*ctiv\s*e Action/, /PPM Val/)) {
-		if (!line.trim() || DATE_ONLY.test(line) || PAGE_HEADER.test(line) || /Corre\s*ctiv\s*e Action/.test(line)) continue;
+	for (const line of sectionLines(text, /Corrective Action/, /PPM Value/)) {
+		if (!line.trim() || DATE_ONLY.test(line) || PAGE_HEADER.test(line) || /Corrective Action/.test(line)) continue;
 		const body = line.replace(TRAILING_DATE, "");
-		const item = body.match(/^\s*(\d{1,2})\s{2,}(\S.*)$/);
-		if (item) violations.push({ number: Number(item[1]), text: item[2] });
+		const item = body.match(/^\s*(\d{1,2})\s+(\S.*)$/);
+		const number = item ? Number(item[1]) : 0;
+		const last = violations.at(-1)?.number ?? 0;
+		if (number > last && number <= LAST_ITEM) violations.push({ number, text: item[2] });
 		else if (violations.length) violations.at(-1).text += ` ${body}`;
 	}
 	return violations.map(({ number, text }) => ({ text: cleanText(text), severity: number <= LAST_PRIORITY_ITEM ? "priority" : "core" }));
 }
 
 function parseComments(text) {
-	const lines = sectionLines(text, /Ge\s*ne\s*ral Comme\s*nts:/, /RS\/RPS#/);
+	const lines = sectionLines(text, /General Comments:/, /Inspector Signature|RS\/RPS#/);
 	return cleanText(lines.filter(line => !PAGE_HEADER.test(line)).join(" "));
 }
 
 function parseResult(text) {
-	const followUp = text.match(/Fol\s*l\s*ow-Up:\s*(Yes|No)/)?.[1];
+	const followUp = text.match(/Follow-Up:\s*(Yes|No)/)?.[1];
 	if (!followUp) return null;
 	return followUp === "Yes" ? "Follow-up needed" : "No follow-up";
 }
@@ -133,7 +137,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	for (const place of places.values()) {
 		for (const inspection of parseGetAll(await session.getAll(place.estId))) {
 			if (!inspection.date || inspection.date < since || has(inspection.id)) continue;
-			const report = parseOkcReport(await pdfToText(await session.report(inspection.id)));
+			const report = parseOkcReport(await pdfToText(await session.report(inspection.id), PDF_MODE));
 			write({ id: inspection.id, restaurant: place.restaurant, address: place.address, date: inspection.date, score: null, ...report });
 		}
 		if (++done % 100 === 0) log(`checked ${done} of ${places.size} places`);

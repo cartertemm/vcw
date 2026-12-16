@@ -79,7 +79,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	const index = await http.request(`${HOST}index.cfm`, { cache: false });
 	const Cookie = index.headers.getSetCookie().map(cookie => cookie.split(";")[0]).join("; ");
 	const page = async path => (await http.request(`${HOST}${path}`, { headers: { Cookie } })).text();
-	const today = new Date().toISOString().slice(0, 10);
+	const today = new Date().toLocaleDateString("en-CA");
 	let total = Infinity;
 	let facilities = 0;
 	let inspections = 0;

@@ -18,8 +18,9 @@ async function withTempFile(buffer, name, work) {
 	}
 }
 
-export function pdfToText(buffer) {
-	return withTempFile(buffer, "in.pdf", async path => (await run("pdftotext", ["-layout", "-enc", "UTF-8", path, "-"], { maxBuffer: MAX_OUTPUT_BYTES })).stdout);
+export function pdfToText(buffer, { layout = true, raw = false } = {}) {
+	const modes = [...(layout ? ["-layout"] : []), ...(raw ? ["-raw"] : [])];
+	return withTempFile(buffer, "in.pdf", async path => (await run("pdftotext", [...modes, "-enc", "UTF-8", path, "-"], { maxBuffer: MAX_OUTPUT_BYTES })).stdout);
 }
 
 export function listZip(buffer) {

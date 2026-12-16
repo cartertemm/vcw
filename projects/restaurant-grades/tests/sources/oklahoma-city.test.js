@@ -26,10 +26,11 @@ test("parseGetAll lists inspections with iso dates", () => {
 test("parseOkcReport reads a 2026 report", () => {
 	assert.deepEqual(parseOkcReport(fixture("report-2026.txt")), {
 		violations: [
-			{ text: "Expi red l i cense", severity: "priority" },
-			{ text: "hand soap empty i n bathroom. (PIC repl aced empty bottl e wi th new bottl e of soap)", severity: "priority" }
+			{ text: "OSDH license is expired.", severity: "priority" },
+			{ text: "Unable to run water due to the plumbing issues currently happening.", severity: "priority" },
+			{ text: "No running water due to plumbing issues.", severity: "priority" }
 		],
-		notes: "Expi red l i cense hand soap empty i n bathroom. (PIC repl aced empty bottl e wi th new bottl e of soap) D iscussed products overfilling and not being cooled properly.",
+		notes: "OSDH license is expired. Unable to run water due to the plumbing issues currently happening. No running water due to plumbing issues. [See attached for signed report] Establishment is closed due to plumbing problems & sewage backup issues. No food is being served.",
 		result: "Follow-up needed"
 	});
 });
@@ -37,13 +38,13 @@ test("parseOkcReport reads a 2026 report", () => {
 test("parseOkcReport reads core items and joins comments", () => {
 	const report = parseOkcReport(fixture("report-2018.txt"));
 	assert.equal(report.violations.length, 9);
-	assert.deepEqual(report.violations[1], { text: "No thermometer to check i nternal temperatures of foods, j ust a surface temperature thermometer.", severity: "priority" });
+	assert.deepEqual(report.violations[1], { text: "No thermometer to check internal temperatures of foods, just a surface temperature thermometer.", severity: "priority" });
 	assert.deepEqual(report.violations[8], { text: "Lint build up on light fixtures", severity: "core" });
 	assert.ok(report.notes.endsWith("Recheck 8/6"));
 	assert.ok(!report.notes.includes("08/06/2018"));
 });
 
 test("parseOkcReport handles a report with no violations", () => {
-	const text = "Fol l ow-Up: No\n Obse rv ations And Corre ctiv e Action\nItem Number   Violations cited must be corrected\nPPM Val ue :\n Ge ne ral Comme nts:\n\n RS/RPS#: 1";
+	const text = "Follow-Up: No\nObservations And Corrective Action\nItem Number Violations cited must be corrected\nPPM Value :\nGeneral Comments:\nInspector Signature\nRS/RPS#: 1";
 	assert.deepEqual(parseOkcReport(text), { violations: [], notes: "", result: "No follow-up" });
 });
