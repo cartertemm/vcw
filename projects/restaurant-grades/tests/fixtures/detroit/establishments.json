@@ -1,0 +1,23 @@
+[
+ {
+  "establishment_id": 500,
+  "establishment_name": "McShane's",
+  "address": "1460 MICHIGAN AVE",
+  "establishment_type": "Food Service Establishment",
+  "city": "Detroit"
+ },
+ {
+  "establishment_id": 1082,
+  "establishment_name": "Salvation Army",
+  "address": "1627 W Fort St",
+  "establishment_type": "Food Service Establishment",
+  "city": "Detroit"
+ },
+ {
+  "establishment_id": 208,
+  "establishment_name": "Colin Powell Academy",
+  "address": "4800 COPLIN STREET",
+  "establishment_type": "Non-DPSCD",
+  "city": "Detroit"
+ }
+]
