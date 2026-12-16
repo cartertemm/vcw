@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseDocuments, parseFresnoReport, parseSearchResults, parseToken } from "../../sources/fresno.js";
+import { fetchCity, parseDocuments, parseFresnoReport, parseSearchResults, parseToken } from "../../sources/fresno.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/fresno/${name}`, import.meta.url), "utf8");
 
@@ -44,4 +44,21 @@ test("parseFresnoReport handles items across a page break and general comments",
 
 test("parseFresnoReport handles a report with no violations", () => {
 	assert.deepEqual(parseFresnoReport(fixture("ace-sushi.txt")), { violations: [], notes: "", result: null });
+});
+
+test("fetchCity skips a document that is not a PDF and writes nothing", async () => {
+	const response = (body, headers = {}) => ({ status: 200, headers: new Headers(headers), body: Buffer.from(body), text: () => body });
+	const http = {
+		request: async url => {
+			if (url.endsWith("/")) return response("", { "set-cookie": "a=b" });
+			if (url.includes("/search-results/inspection/facility")) return response(fixture("facility.html"));
+			if (url.includes("/search-results/inspection")) return response(fixture("search.html"));
+			return response("<html>Session expired</html>", { "content-type": "text/html" });
+		}
+	};
+	const written = [];
+	const logs = [];
+	await fetchCity("fresno", { since: "2020-01-01", http, write: record => written.push(record), has: () => false, log: message => logs.push(message) });
+	assert.deepEqual(written, []);
+	assert.ok(logs.some(message => message.includes("not a PDF") && message.includes("text/html") && message.includes("Session expired")));
 });

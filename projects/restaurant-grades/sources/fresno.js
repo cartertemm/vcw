@@ -8,6 +8,8 @@ const CITY_FILTER = "FRESNO";
 const REPORT_TYPE = "Inspection Reports";
 const FOOD_TITLE = /food|^$/i;
 const DATA_MARKER = '"data":{"Data":';
+const PDF_MAGIC = "%PDF";
+const BODY_PREVIEW_CHARS = 120;
 const PAGE_LINE = /^\s*Page \d+ of \d+\s*$|^\s*FA\d+ \/ FOOD\d+/;
 
 export function parseToken(html) {
@@ -130,6 +132,10 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 		for (const doc of parseDocuments(page.text())) {
 			if (doc.date < since || has(doc.id)) continue;
 			const pdf = await http.request(`${BASE}${doc.url}`, { cache: false, headers: { cookie } });
+			if (!pdf.body.subarray(0, PDF_MAGIC.length).equals(Buffer.from(PDF_MAGIC))) {
+				log(`skipped ${doc.id}: not a PDF (status ${pdf.status}, content-type ${pdf.headers.get("content-type")}): ${pdf.text().slice(0, BODY_PREVIEW_CHARS)}`);
+				continue;
+			}
 			const report = parseFresnoReport(await pdfToText(pdf.body));
 			write({ id: doc.id, restaurant: facility.name, address: facility.address, date: doc.date, score: null, ...report });
 			count++;
