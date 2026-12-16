@@ -1,0 +1,152 @@
+[
+ {
+  "id": "9110e517-4622-4075-b579-921262330b0f",
+  "description": "PIC present, demonstrates knowledge, and performs duties",
+  "result": "In Compliance",
+  "isCritical": true,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "afd224a6-337f-4345-ad18-3f5f5433d588",
+   "description": "Supervision"
+  },
+  "cannedComments": null
+ },
+ {
+  "id": "737ca9ab-b432-4816-bba8-8e0ade6ec5b4",
+  "description": "Certified Food Protection Manager",
+  "result": "In Compliance",
+  "isCritical": false,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "afd224a6-337f-4345-ad18-3f5f5433d588",
+   "description": "Supervision"
+  },
+  "cannedComments": null
+ },
+ {
+  "id": "d9d7eb8a-7c50-4819-9200-d4680e45cacd",
+  "description": "Management and food employee knowledge, and conditional employee; Knowledge, responsibility and reporting",
+  "result": "Corrected During Inspection",
+  "isCritical": true,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "f07badc9-3ee9-406b-860f-596c382b94cd",
+   "description": "Employee Health"
+  },
+  "cannedComments": [
+   {
+    "id": "706b44c9-521a-4c45-9a08-c6e5ceecb786",
+    "description": "2-102.11(C)  Responding correctly to the inspector's questions as they relate to the specific FOOD operation.  The areas of knowledge include: (3) Describing the symptoms associated with the diseases that are transmissible through FOOD;",
+    "severity": "Priority Foundation",
+    "locationComment": "EMPLOYEE HEALTH KNOWLEDGE",
+    "observationComment": "all employees to review and sign / date form 1B provided",
+    "responseComment": null,
+    "readings": null
+   }
+  ]
+ },
+ {
+  "id": "96929766-7467-44d1-8204-60e721ddfdad",
+  "description": "Food received at proper temperature",
+  "result": "Not Observed",
+  "isCritical": true,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "7eb38959-4b03-42b9-ba92-b4b54f7175af",
+   "description": "Approved Source"
+  },
+  "cannedComments": null
+ },
+ {
+  "id": "ddccb1f6-3b24-43c8-aa84-6ce84fd88f4c",
+  "description": "Proper cooking time and temperatures ",
+  "result": "Not Observed",
+  "isCritical": false,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "188f53cc-3ced-418a-9d9c-795f18f2d27d",
+   "description": "Time Temperature Control for Safety Food (TCS Food) "
+  },
+  "cannedComments": null
+ },
+ {
+  "id": "fe8bd578-439a-45a2-9f1c-7484fb48d485",
+  "description": "Proper reheating procedures for hot holding ",
+  "result": "Not Observed",
+  "isCritical": false,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "188f53cc-3ced-418a-9d9c-795f18f2d27d",
+   "description": "Time Temperature Control for Safety Food (TCS Food) "
+  },
+  "cannedComments": null
+ },
+ {
+  "id": "22502acc-0a71-4ce9-9fa2-cdb683f7662a",
+  "description": "Proper cooling time and temperatures ",
+  "result": "Out of Compliance",
+  "isCritical": false,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "188f53cc-3ced-418a-9d9c-795f18f2d27d",
+   "description": "Time Temperature Control for Safety Food (TCS Food) "
+  },
+  "cannedComments": [
+   {
+    "id": "05af5609-8580-48e3-b209-2d5b7620deea",
+    "description": "3-501.14 (A) Cooked TIME/TEMPERATURE CONTROL FOR SAFETY FOOD shall be cooled: (1) Within 2 hours from 57ºC (135ºF) to 21ºC (70°F); and (2) Within a total of 6 hours from 57ºC (135ºF) to 5ºC (41°F) or less.  ",
+    "severity": "Priority",
+    "locationComment": "COOLING OF FOODS",
+    "observationComment": "OSERVED LARGE STOCK POT OF CHICKEN STOCK IN WALKIN, MADE YESTERDAY AND NO STATED COOLING PROCEDURES USED TO COOL TO MEET TIME TEMPERATURE REQUIRED.  PROVIDED HANDOUT AND DISCUSSED COOLING PROCEDURES REQUIRED.   DISCARDED THIS FOOD",
+    "responseComment": null,
+    "readings": [
+     "10/29/2025 12:02:29 PM -07:00 - chicken stock, center: 65 °F",
+     "10/29/2025 12:02:30 PM -07:00 - \"  \" edgr of pot: 56 °F"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b5ebe9ed-ed71-4776-90fb-d8aa2cc7bb47",
+  "description": "Approved thawing methods used",
+  "result": "Not Observed",
+  "isCritical": false,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "0140fb5c-d212-4116-95e8-14ea786d867e",
+   "description": "Food Temperature Control"
+  },
+  "cannedComments": null
+ },
+ {
+  "id": "0bf4f31f-71e0-4320-9ac5-6f9b0409ad23",
+  "description": "Single-use/single-service articles; properly stored, used",
+  "result": "Out of Compliance",
+  "isCritical": false,
+  "writtenComment": null,
+  "responseComment": null,
+  "category": {
+   "id": "3ff32f54-0461-49cb-874b-aa565718fe64",
+   "description": "Proper Use of Utensils"
+  },
+  "cannedComments": [
+   {
+    "id": "6f0d4075-df23-4b69-9228-f68aaf64ea53",
+    "description": "4-903.12 (A) Except as specified in  (B) of this section, cleaned and SANITIZED EQUIPMENT, UTENSILS, laundered LINENS, and SINGLE­SERVICE and SINGLE-USE ARTICLES may not be stored: (1) In locker rooms; (2) In toilet rooms; (3) In garbage rooms; (4) In mechanical rooms; (5) Under sewer lines that are not shielded to intercept potential drips; (6) Under leaking water lines including leaking automatic fire sprinkler heads or under lines on which water has condensed; (7) Under open stairwells; or (8) Under other sources of contamination.",
+    "severity": "Core",
+    "locationComment": "GROCERY TYPE BAGS",
+    "observationComment": null,
+    "responseComment": null,
+    "readings": null
+   }
+  ]
+ }
+]
