@@ -46,14 +46,17 @@ async function searchFacilities(http, query) {
 	return response.json();
 }
 
-async function collectFacilities(http, zip) {
+async function collectFacilities(http, zip, log) {
 	const found = new Map();
 	const pending = [{ Zip: zip, FacilityName: "" }];
 	while (pending.length) {
 		const query = pending.pop();
 		const rows = await searchFacilities(http, query);
 		for (const row of rows) found.set(row.FacilityId, row);
-		if (rows.length >= RESULT_LIMIT) pending.push(...splitColumbusQuery(query));
+		if (rows.length < RESULT_LIMIT) continue;
+		const parts = splitColumbusQuery(query);
+		if (!parts.length) log(`search capped at ${RESULT_LIMIT}: ${JSON.stringify(query)}`);
+		pending.push(...parts);
 	}
 	return found.values();
 }
@@ -62,7 +65,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	const seen = new Set();
 	let count = 0;
 	for (const zip of ZIPS) {
-		for (const facility of await collectFacilities(http, zip)) {
+		for (const facility of await collectFacilities(http, zip, log)) {
 			if (seen.has(facility.FacilityId) || !CITY_NAME.test(facility.CityStateZip)) continue;
 			seen.add(facility.FacilityId);
 			const programs = await get(http, "programs", { FacilityId: facility.FacilityId });
