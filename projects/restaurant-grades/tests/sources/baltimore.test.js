@@ -46,13 +46,18 @@ test("parseBaltimoreReport removes email addresses", () => {
 	});
 });
 
-test("fetchCity reads recent facilities, skips old reports and stops at facilities with no reports", async () => {
+test("fetchCity searches each council district, reads each facility once and stops at facilities with no reports", async () => {
 	const requests = [];
+	const searches = [];
 	const response = body => ({ ok: true, status: 200, headers: new Headers(), body: Buffer.from(body), json: () => JSON.parse(body) });
 	const http = {
 		request: async (url, { body } = {}) => {
 			requests.push(url);
-			if (url.endsWith("/search")) return response(fixture(`search-${JSON.parse(body).page}.json`));
+			if (url.endsWith("/search")) {
+				const search = JSON.parse(body);
+				searches.push(`${search.filters.CityCouncilDistrict}:${search.page}`);
+				return response(fixture(`search-${search.page}.json`));
+			}
 			if (url.endsWith("/reports")) return response(fixture("reports.json"));
 			return response("<html>error</html>");
 		}
@@ -61,7 +66,9 @@ test("fetchCity reads recent facilities, skips old reports and stops at faciliti
 	const written = [];
 	await fetchCity("baltimore", { since: "2026-09-01", http, write: record => written.push(record), has: id => id === "ec69a37a-6b80-4cb8-a7cd-98289dac51d0", log: message => logs.push(message) });
 	assert.deepEqual(written, []);
-	assert.equal(requests.filter(url => url.endsWith("/search")).length, 2);
+	assert.deepEqual(searches.slice(0, 4), ["01:1", "01:2", "02:1", "02:2"]);
+	assert.equal(searches.length, 28);
+	assert.equal(searches.at(-1), "14:2");
 	assert.deepEqual(requests.filter(url => url.endsWith("/reports")).map(url => url.split("/").at(-2)), ["9deb1443-fea3-40d8-a7f0-2bd8f5a32ba2", "c0240f0b-9732-4fac-9a3a-7d42c83bc89e"]);
 	assert.equal(requests.filter(url => url.endsWith("/download")).length, 2);
 	assert.equal(logs.filter(message => message === "report d602db9b-4b7b-465c-96b8-368cf4bacec1 is not a PDF").length, 2);

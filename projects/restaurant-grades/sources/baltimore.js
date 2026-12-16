@@ -5,6 +5,7 @@ export const cities = [{ slug: "baltimore", name: "Baltimore", state: "MD", hasN
 
 const API = "https://baltimoreportal.jadian.com/api/public-portal";
 const PAGE_SIZE = 100;
+const DISTRICT_COUNT = 14;
 const JSON_HEADERS = { "Content-Type": "application/json", Accept: "application/json" };
 const PDF_MAGIC = "%PDF";
 const LOG_EVERY = 100;
@@ -85,13 +86,17 @@ async function getOk(http, url, options) {
 	return response;
 }
 
-async function* searchFacilities(http) {
+async function* searchDistrict(http, district) {
 	for (let page = 1; ; page++) {
-		const body = JSON.stringify({ filters: {}, page, pageSize: PAGE_SIZE });
+		const body = JSON.stringify({ filters: { CityCouncilDistrict: district }, page, pageSize: PAGE_SIZE });
 		const { total, facilities } = parseSearch((await getOk(http, `${API}/search`, { method: "POST", headers: JSON_HEADERS, body })).json());
 		yield* facilities;
 		if (!facilities.length || facilities.at(-1).reportCount === 0 || page * PAGE_SIZE >= total) return;
 	}
+}
+
+async function* searchFacilities(http) {
+	for (let number = 1; number <= DISTRICT_COUNT; number++) yield* searchDistrict(http, String(number).padStart(2, "0"));
 }
 
 export async function fetchCity(slug, { since, http, write, has, log }) {
