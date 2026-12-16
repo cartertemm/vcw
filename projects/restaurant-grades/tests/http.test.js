@@ -13,8 +13,8 @@ function fakeServer(routes) {
 		const isQueue = Array.isArray(route) && typeof route[0] !== "number";
 		const next = isQueue ? route.shift() : route;
 		if (next instanceof Error) throw next;
-		const [status, body] = next ?? [404, ""];
-		return new Response(body, { status });
+		const [status, body, headers] = next ?? [404, ""];
+		return new Response(body, { status, headers });
 	};
 	return { calls, fetchImpl };
 }
@@ -92,4 +92,55 @@ test("5xx and network errors are retried", async () => {
 test("a 4xx robots.txt means no rules", async () => {
 	const { http } = await setup({ "/robots.txt": [404, ""], "/a": [200, "ok"] });
 	assert.equal((await http.request("https://example.test/a")).text(), "ok");
+});
+
+test("a redirect is followed and its hop waits its turn", async () => {
+	const { http, calls, sleeps } = await setup({ "/a": [302, "", { location: "/b" }], "/b": [200, "done"] });
+	assert.equal((await http.request("https://example.test/a")).text(), "done");
+	assert.deepEqual(calls.map(call => new URL(call.url).pathname), ["/robots.txt", "/a", "/b"]);
+	assert.equal(calls[1].options.redirect, "manual");
+	assert.deepEqual(sleeps, [1000, 2000]);
+});
+
+test("a redirect to a path robots.txt disallows throws BlockedError", async () => {
+	const { http, calls } = await setup({ "/robots.txt": [200, "User-agent: *\nDisallow: /private"], "/a": [302, "", { location: "/private/x" }] });
+	await assert.rejects(http.request("https://example.test/a"), BlockedError);
+	assert.equal(calls.some(call => call.url.endsWith("/private/x")), false);
+});
+
+test("a 302 after POST becomes GET with no body and keeps other headers", async () => {
+	const { http, calls } = await setup({ "/a": [302, "", { location: "/b" }], "/b": [200, "ok"] });
+	await http.request("https://example.test/a", { method: "POST", body: "x=1", headers: { "Content-Type": "application/x-www-form-urlencoded", Cookie: "s=1" } });
+	const hop = calls[2].options;
+	assert.equal(calls[1].options.method, "POST");
+	assert.equal(hop.method, "GET");
+	assert.equal(hop.body, undefined);
+	assert.equal(hop.headers["Content-Type"], undefined);
+	assert.equal(hop.headers.Cookie, "s=1");
+});
+
+test("a 307 after POST keeps method and body", async () => {
+	const { http, calls } = await setup({ "/a": [307, "", { location: "/b" }], "/b": [200, "ok"] });
+	await http.request("https://example.test/a", { method: "POST", body: "x=1", headers: { "Content-Type": "text/plain" } });
+	assert.equal(calls[2].options.method, "POST");
+	assert.equal(calls[2].options.body, "x=1");
+	assert.equal(calls[2].options.headers["Content-Type"], "text/plain");
+});
+
+test("response url is the final URL", async () => {
+	const { http } = await setup({ "/a": [301, "", { location: "/b?q=1" }], "/b": [200, "ok"] });
+	assert.equal((await http.request("https://example.test/a")).url, "https://example.test/b?q=1");
+	assert.equal((await http.request("https://example.test/a")).url, "https://example.test/a");
+});
+
+test("more than 5 redirects throws", async () => {
+	const { http } = await setup({ "/a": [[302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }], [302, "", { location: "/a" }]] });
+	await assert.rejects(http.request("https://example.test/a"), /redirect/i);
+});
+
+test("a timeout is retried and requests carry a signal", async () => {
+	const { http, calls, sleeps } = await setup({ "/a": [new DOMException("timed out", "TimeoutError"), [200, "ok"]] });
+	assert.equal((await http.request("https://example.test/a")).text(), "ok");
+	assert.ok(calls[1].options.signal instanceof AbortSignal);
+	assert.ok(sleeps.includes(2000));
 });

@@ -7,6 +7,10 @@ export const MIN_GAP_MS = 1000;
 const ROBOTS_AGENT = "restaurant-grades";
 const RETRIES = 3;
 const RETRY_BASE_MS = 2000;
+const REQUEST_TIMEOUT_MS = 60000;
+const MAX_REDIRECTS = 5;
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const METHOD_CHANGING_REDIRECTS = new Set([301, 302, 303]);
 const STOP_STATUSES = new Set([403, 418, 429]);
 
 export class BlockedError extends Error {}
@@ -52,9 +56,10 @@ export function isAllowed(rules, path) {
 	return !best || best.allow;
 }
 
-function makeResponse(status, headers, body) {
+function makeResponse(status, headers, body, url) {
 	return {
 		status,
+		url,
 		ok: status >= 200 && status < 300,
 		headers,
 		body,
@@ -79,7 +84,7 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 			await waitTurn(url.host);
 			let response;
 			try {
-				response = await fetchImpl(url, { method, body, redirect: "follow", headers: { ...headers, "User-Agent": USER_AGENT } });
+				response = await fetchImpl(url, { method, body, redirect: "manual", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), headers: { ...headers, "User-Agent": USER_AGENT } });
 			} catch (error) {
 				if (attempt >= RETRIES) throw error;
 				await sleep(RETRY_BASE_MS * 2 ** attempt);
@@ -93,8 +98,25 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 		}
 	}
 
+	async function sendFollowing(startUrl, startOptions, checkUrl) {
+		let url = startUrl;
+		let options = startOptions;
+		for (let hop = 0; ; hop++) {
+			if (hop > 0) await checkUrl(url);
+			const response = await send(url, options);
+			const location = response.headers.get("location");
+			if (!REDIRECT_STATUSES.has(response.status) || !location) return { response, url };
+			if (hop >= MAX_REDIRECTS) throw new Error(`more than ${MAX_REDIRECTS} redirects from ${startUrl}`);
+			url = new URL(location, url);
+			if (METHOD_CHANGING_REDIRECTS.has(response.status) && options.method !== "GET" && options.method !== "HEAD") {
+				const headers = Object.fromEntries(Object.entries(options.headers).filter(([name]) => name.toLowerCase() !== "content-type"));
+				options = { method: "GET", headers };
+			}
+		}
+	}
+
 	async function loadRobots(origin) {
-		const response = await send(new URL("/robots.txt", origin), { method: "GET", headers: {} });
+		const { response } = await sendFollowing(new URL("/robots.txt", origin), { method: "GET", headers: {} }, async () => {});
 		if (response.status >= 400 && response.status < 500) return [];
 		if (!response.ok) throw new BlockedError(`robots.txt returned ${response.status} for ${origin}`);
 		return parseRobots(await response.text());
@@ -105,23 +127,27 @@ export function createHttp({ cacheDir, fetchImpl = globalThis.fetch, sleep = ms 
 		return robotsByOrigin.get(url.origin);
 	}
 
+	async function assertAllowed(url) {
+		if (!isAllowed(await rulesFor(url), url.pathname + url.search)) throw new BlockedError(`robots.txt disallows ${url}`);
+	}
+
 	async function request(input, { method = "GET", headers = {}, body, cache = true } = {}) {
 		const url = new URL(input);
 		const key = createHash("sha1").update(`${method} ${url} ${body ?? ""}`).digest("hex");
 		const cachePath = join(cacheDir, url.host, key);
 		if (cache) {
 			const hit = await readFile(cachePath).catch(() => null);
-			if (hit) return makeResponse(200, new Headers(), hit);
+			if (hit) return makeResponse(200, new Headers(), hit, url.href);
 		}
-		if (!isAllowed(await rulesFor(url), url.pathname + url.search)) throw new BlockedError(`robots.txt disallows ${url}`);
-		const response = await send(url, { method, headers, body });
-		if (STOP_STATUSES.has(response.status)) throw new BlockedError(`${response.status} from ${url}`);
+		await assertAllowed(url);
+		const { response, url: finalUrl } = await sendFollowing(url, { method, headers, body }, assertAllowed);
+		if (STOP_STATUSES.has(response.status)) throw new BlockedError(`${response.status} from ${finalUrl}`);
 		const data = Buffer.from(await response.arrayBuffer());
 		if (cache && response.ok) {
 			await mkdir(dirname(cachePath), { recursive: true });
 			await writeFile(cachePath, data);
 		}
-		return makeResponse(response.status, response.headers, data);
+		return makeResponse(response.status, response.headers, data, finalUrl.href);
 	}
 
 	return { request };

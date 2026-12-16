@@ -1,4 +1,3 @@
-import { MIN_GAP_MS } from "../fetch/http.js";
 import { cleanText, toIsoDate } from "../fetch/record.js";
 
 export const cities = [{ slug: "charlotte", name: "Charlotte", state: "NC", hasNotes: true }];
@@ -91,8 +90,6 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 		for (const { target, ...fields } of parsed.rows) {
 			if (has(fields.id)) continue;
 			write({ ...fields, ...parseViolationPage(await post(grid, { __EVENTTARGET: target })) });
-			// The postback answers with a redirect that fetch follows, so it is two requests.
-			await new Promise(resolve => setTimeout(resolve, MIN_GAP_MS));
 		}
 		log(`page ${page} of ${totalPages}`);
 	}
