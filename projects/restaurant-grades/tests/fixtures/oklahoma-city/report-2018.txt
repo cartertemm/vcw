@@ -37,7 +37,7 @@ A
  CDC Risk Factors & Food Code Interventions CDI R
 Supervision/Licenses
 1 IN Valid license to operate; non-transf erable
-2 · IN PIC present,demonstration of
+2 ï¿½ IN PIC present,demonstration of
 knowledge,Perf orms duties
 3 NA Special processes (Variance, ROP, shellf ish
 tanks, HACCP)
@@ -47,9 +47,9 @@ Ill workersï¿½PIC & EMP responsibilities: Report
 symptoms & diagnosis; Restrict/Exclude
 (removal, retain or adjust)
 Control of Hands as a Vehicle of Contamination
-5 · IN Hands clean, washed, maintained; Hand
+5 ï¿½ IN Hands clean, washed, maintained; Hand
 antiseptics
-6 · IN
+6 ï¿½ IN
 No Bare Hand Contact with Ready-to-Eat f oods
 Or alternate methods; Glove limitations;
 7 OT
@@ -57,14 +57,14 @@ Adequate hand wash f acilities: supplied,
 accessible; Toilets properly supplied
 COS
 Approved Source
-8 · IN Food, water,ice: obtained f rom approved source
-9 · IN Food in good condition, saf e, unadulterated,
+8 ï¿½ IN Food, water,ice: obtained f rom approved source
+9 ï¿½ IN Food in good condition, saf e, unadulterated,
 segregated
-10 · NA
+10 ï¿½ NA
 Required records (shellstock tags, parasite
 destruction)
 Protection from Contamination
-11 · IN
+11 ï¿½ IN
 Food separated/protected; Proper tasting
 procedures; Self -serve operations; Single service
 use when required
@@ -88,16 +88,16 @@ N
 A
  CDC Risk Factors & Food Code Interventions CDI R
 Time/Temperature Control for Safety (TCS)
-17 · NO Cooking time & temperatures; Plant f ood
+17 ï¿½ NO Cooking time & temperatures; Plant f ood
 cooking
-18 · NO Reheating procedures f or hot holding
-19 · NA Cooling time & temp; cooling methods
-20 · NO Hot holding temps; received at proper temp
-21 · IN Cold holding temps; received at proper temp
+18 ï¿½ NO Reheating procedures f or hot holding
+19 ï¿½ NA Cooling time & temp; cooling methods
+20 ï¿½ NO Hot holding temps; received at proper temp
+21 ï¿½ IN Cold holding temps; received at proper temp
 22 IN Date marking and disposition
-23 · NA Time as public health control,
+23 ï¿½ NA Time as public health control,
 procedures/records
-24 · NA Non-continuous cooking process / partial cook
+24 ï¿½ NA Non-continuous cooking process / partial cook
 25 IN
 Adequate f acilities/equipment to maintain f ood
 temps

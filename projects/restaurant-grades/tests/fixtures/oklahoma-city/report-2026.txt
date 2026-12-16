@@ -35,7 +35,7 @@ A
  CDC Risk Factors & Food Code Interventions CDI R
 Supervision/Licenses
 1 OT Valid license to operate; non-transf erable
-2 · IN PIC present,demonstration of knowledge,Perf orms
+2 ï¿½ IN PIC present,demonstration of knowledge,Perf orms
 duties
 3 Special processes (Variance, ROP, shellf ish tanks,
 HACCP)
@@ -45,21 +45,21 @@ Ill workersï¿½PIC & EMP responsibilities: Report
 symptoms & diagnosis; Restrict/Exclude (removal,
 retain or adjust)
 Control of Hands as a Vehicle of Contamination
-5 · IN Hands clean, washed, maintained; Hand antiseptics
-6 · No Bare Hand Contact with Ready-to-Eat f oods Or
+5 ï¿½ IN Hands clean, washed, maintained; Hand antiseptics
+6 ï¿½ No Bare Hand Contact with Ready-to-Eat f oods Or
 alternate methods; Glove limitations;
 7 OT
 Adequate hand wash f acilities: supplied,
 accessible; Toilets properly supplied
 Approved Source
-8 · Food, water,ice: obtained f rom approved source
-9 ·
+8 ï¿½ Food, water,ice: obtained f rom approved source
+9 ï¿½
 Food in good condition, saf e, unadulterated,
 segregated
-10 · Required records (shellstock tags, parasite
+10 ï¿½ Required records (shellstock tags, parasite
 destruction)
 Protection from Contamination
-11 ·
+11 ï¿½
 Food separated/protected; Proper tasting
 procedures; Self -serve operations; Single service
 use when required
@@ -83,14 +83,14 @@ N
 A
  CDC Risk Factors & Food Code Interventions CDI R
 Time/Temperature Control for Safety (TCS)
-17 · Cooking time & temperatures; Plant f ood cooking
-18 · Reheating procedures f or hot holding
-19 · Cooling time & temp; cooling methods
-20 · Hot holding temps; received at proper temp
-21 · Cold holding temps; received at proper temp
+17 ï¿½ Cooking time & temperatures; Plant f ood cooking
+18 ï¿½ Reheating procedures f or hot holding
+19 ï¿½ Cooling time & temp; cooling methods
+20 ï¿½ Hot holding temps; received at proper temp
+21 ï¿½ Cold holding temps; received at proper temp
 22 Date marking and disposition
-23 · Time as public health control, procedures/records
-24 · Non-continuous cooking process / partial cook
+23 ï¿½ Time as public health control, procedures/records
+24 ï¿½ Non-continuous cooking process / partial cook
 25 Adequate f acilities/equipment to maintain f ood
 temps
 26 Probe thermometers provided & accurate
