@@ -1,0 +1,35 @@
+[
+ {
+  "business_id": "PR0364232",
+  "inpsection_id": "DA01RTB8R",
+  "date": "20261112",
+  "score": "96",
+  "result": "G",
+  "type": "ROUTINE INSPECTION"
+ },
+ {
+  "business_id": "PR0451534",
+  "inpsection_id": "DA0D0NNDB",
+  "date": "20261124",
+  "result": "G",
+  "type": "FOLLOW-UP INSPECTION",
+  "inspection_comment": "This is the first follow up inspection. \n\nObservations: \n\nK05: Staff were observed washing hands properly. \n\nK06: The handwash sink in the service area was unobstructed and stocked. \n\nK07: PHFs in the display case cooler measured at 40F. \n\nK14: Quaternary ammonia sanitizer solution measured at 300 ppm. Per PIC, they dispensing system will not be used and staff were trained on manual preparation. \n\nK21: Hot water measured at 120F. \n\nK32: PIC has pulled product from being prepackaged. Per PIC, they are in communication with corporate for labelling. \n\nK40: Wiping cloths were all in containers with sanitizer. \n\nK41: The ice machines that were not approved were disconnected. \n\nK43: The restroom door is now self-closing. \n\nContinue to correct any and all pending violations."
+ },
+ {
+  "business_id": "PR0376624",
+  "inpsection_id": "DA0EBTA1F",
+  "date": "20261123",
+  "score": "92",
+  "result": "G",
+  "type": "ROUTINE INSPECTION"
+ },
+ {
+  "business_id": "PR0367995",
+  "inpsection_id": "DA0SHVIVT",
+  "date": "20261203",
+  "score": "90",
+  "result": "G",
+  "type": "ROUTINE INSPECTION",
+  "inspection_comment": "Notes: \n\n Dom inquired about required cleaning frequency and methods required for soda guns and nozzles. \n      \n     - Soda nozzles must be cleaned at a frequency specified by the manufacturer, or, absent manufacturer specifications, at a frequency necessary to preclude accumulation of soil or mold. Soda nozzle head can be detached and sanitized in the dishwasher or manual warewashing sink (solution @ 100 ppm of chlorine or 200 ppm of quaternary ammonia). The soda gun itself can be cleaned in place with a sanitizer measuring at 100 ppm of chlorine or 200 ppm of quaternary ammonia."
+ }
+]

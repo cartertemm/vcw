@@ -1,0 +1,34 @@
+[
+ {
+  "business_id": "PR0364232",
+  "name": "SIAM THAI RESTAURANT",
+  "address": "17120 MONTEREY RD",
+  "city": "MORGAN HILL",
+  "state": "CA",
+  "postal_code": "95037"
+ },
+ {
+  "business_id": "PR0367995",
+  "name": "SP2",
+  "address": "72 N ALMADEN AV",
+  "city": "SAN JOSE",
+  "state": "CA",
+  "postal_code": "95110"
+ },
+ {
+  "business_id": "PR0376624",
+  "name": "POPEYE'S CHICKEN & BISCUITS #9153",
+  "address": "1551 SARATOGA AV",
+  "city": "SAN JOSE",
+  "state": "CA",
+  "postal_code": "95129"
+ },
+ {
+  "business_id": "PR0451534",
+  "name": "DUMONT",
+  "address": "28 N ALMADEN AV # 40",
+  "city": "SAN JOSE",
+  "state": "CA",
+  "postal_code": "95131"
+ }
+]

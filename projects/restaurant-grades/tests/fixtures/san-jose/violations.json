@@ -1,0 +1,65 @@
+[
+ {
+  "inspection_id": "DA01RTB8R",
+  "description": "Floor, walls, ceilings: built,maintained, clean",
+  "code": "K45",
+  "critical": false,
+  "violation_comment": "Observed missing tiles under 3 comp sink. [CA] Replace tiles."
+ },
+ {
+  "inspection_id": "DA01RTB8R",
+  "description": "Food storage: food storage containers identified",
+  "code": "K30",
+  "critical": false,
+  "violation_comment": "Observed canned and bottled non-PHF drinks stored in outside tent. [CA] Store all food and beverages inside approved/permitted facility."
+ },
+ {
+  "inspection_id": "DA0EBTA1F",
+  "description": "Hot and cold water available",
+  "code": "K21",
+  "critical": false,
+  "violation_comment": "Delayed hot water. Both handwash sinks and 3-compartment sink in kitchen took about 3 minutes to reach minimum required temperatures of 100F.\n\n[CA] Hot water generation and distribution systems shall be sufficient to meet the peak hot water demands throughout the food facility.\nNote: Recommend maintenance on water heater/ recirculation pump so hot water is readily available at all sinks."
+ },
+ {
+  "inspection_id": "DA0EBTA1F",
+  "description": "Floor, walls, ceilings: built,maintained, clean",
+  "code": "K45",
+  "critical": false,
+  "violation_comment": "1. Soiled cardboard next to fryers against wall.\n2. Flour and breading food debris build up throughout kitchen.\n\n[CA] Walls and/or floors in food preparation area shall be kept clean."
+ },
+ {
+  "inspection_id": "DA0EBTA1F",
+  "description": "Sewage and wastewater properly disposed",
+  "code": "K22",
+  "critical": false,
+  "violation_comment": "Mop sink filled with 2 inches of standing waste water (no over over flow). PIC stated mop sink was clogged.\n\n[CA] Liquid waste shall drain properly through approved plumbing in janitorial sink."
+ },
+ {
+  "inspection_id": "DA0SHVIVT",
+  "description": "Toilet facilities: properly constructed, supplied, cleaned",
+  "code": "K43",
+  "critical": false,
+  "violation_comment": "1. The restroom door to the women's restroom lacks a self closing device. \n\n2. The restroom door to the men's restroom lacks a self closing device. \n\nNote: The men's restroom has a barn style door. Per Tom, it has been installed for several years. \n\n[CA] Toilet rooms shall be separated by well-fitted, self-closing doors that prevent the passage of flies, dust, or odors."
+ },
+ {
+  "inspection_id": "DA0SHVIVT",
+  "description": "Food contact surfaces clean, sanitized",
+  "code": "K14",
+  "critical": false,
+  "violation_comment": "1. Chlorine solution measured at less than 50 ppm at the undercounter dishwasher in the main bar. \n\n2. Chlorine solution measured at less than 50 ppm at the undercounter dishwasher in the outside bar. \n\n[CA] Maintain chlorine in mechanical warewash machine at 50 PPM.\n\n[COS] Dom primed each machine and solution measured at 50 ppm."
+ },
+ {
+  "inspection_id": "DA0SHVIVT",
+  "description": "Adequate handwash facilities supplied, accessible",
+  "code": "K06",
+  "critical": false,
+  "violation_comment": "1. The handwash station in the back of house area lacked paper towels in the dispenser. \n\nNote: There was a paper towel dispenser at the prep sink that was stocked with paper towels. \n\n[CA] Handwashing facilities shall be equipped with handwashing cleanser and single-use sanitary towels in dispensers.\n\n2. Paper towels at the restrooms were not in dispensers and subject to contamination. \n\n[CA] Single-use sanitary towels shall be provided in dispensers; heated-air hand drying device may be substituted for single-use towels."
+ },
+ {
+  "inspection_id": "DA0SHVIVT",
+  "description": "Plumbing approved, installed, in good repair; proper backflow devices",
+  "code": "K41",
+  "critical": false,
+  "violation_comment": "The waste pipe of the three compartment sink in the outside bar has a severe leak. \n\nNote: Per Tom, they will have maintenance repair it tomorrow morning as they plan to operate the outside bar at 10pm tomorrow. A follow up inspection to verify will be conducted. \n\n[CA] Repair plumbing fixture before opening the outside bar."
+ }
+]
