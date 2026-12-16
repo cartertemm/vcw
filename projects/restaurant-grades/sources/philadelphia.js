@@ -45,8 +45,8 @@ function parseBlock(block) {
 	return { violations, notes: notes.join(" "), result: null };
 }
 
-export function parseInspectionPage(html) {
-	return parseBlock(html.split(REPORT_BLOCK)[1] ?? "");
+export function parseFacilityName(html) {
+	return decode(html.match(/<div id="demographic"[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/)?.[1] ?? "");
 }
 
 export function parseFacilityPage(html) {
@@ -76,7 +76,10 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 		for (let start = 1, total = Infinity; start <= total; start += PAGE_SIZE) {
 			const query = `search.cfm?1=1&sd=${usDate(since)}&ed=${today}&kw1=&kw2=&rel1=F.organization_facility&rel2=F.organization_facility&zc=${zip}&facType=Any&dtRng=YES&pre=Contains&subType=Any&start=${start}`;
 			const html = await getText(http, query);
-			if (!html) break;
+			if (!html) {
+				log(`search page failed for zip ${zip} start ${start}, skipping rest of zip`);
+				break;
+			}
 			const page = parseSearchPage(html);
 			total = page.total;
 			for (const facility of page.facilities) {
@@ -84,8 +87,13 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 				seen.add(facility.facilityId);
 				const facilityHtml = await getText(http, `estab.cfm?facilityID=${facility.facilityId}`);
 				if (!facilityHtml) continue;
+				const ownName = parseFacilityName(facilityHtml).toLowerCase();
 				for (const inspection of parseFacilityPage(facilityHtml)) {
-					if (inspection.restaurant.toLowerCase() !== facility.restaurant.toLowerCase() || inspection.date < since || has(inspection.inspectionId)) continue;
+					if (ownName && inspection.restaurant.toLowerCase() !== ownName) {
+						log(`skipped inspection ${inspection.inspectionId} of "${inspection.restaurant}" on page of "${ownName}"`);
+						continue;
+					}
+					if (inspection.date < since || has(inspection.inspectionId)) continue;
 					write({ id: inspection.inspectionId, restaurant: facility.restaurant, address: facility.address, date: inspection.date, score: null, result: inspection.result, violations: inspection.violations, notes: inspection.notes });
 					inspections++;
 				}

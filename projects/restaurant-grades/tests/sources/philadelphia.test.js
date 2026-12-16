@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseFacilityPage, parseInspectionPage, parseSearchPage, parseZips } from "../../sources/philadelphia.js";
+import { parseFacilityName, parseFacilityPage, parseSearchPage, parseZips } from "../../sources/philadelphia.js";
 
 const load = name => readFileSync(new URL(`../fixtures/philadelphia/${name}`, import.meta.url), "utf8");
 
@@ -24,20 +24,15 @@ test("lists inspections of the facility and skips blank ones", () => {
 	]);
 });
 
-test("parses an inspection page", () => {
-	assert.deepEqual(parseInspectionPage(load("inspection.html")), {
-		violations: [
-			{ text: "Code 45", severity: null },
-			{ text: "Code 54", severity: null }
-		],
-		notes: "prep sync on Frontline prep area observed with basin that is not 10 inches deep - inoperative cold hold unit observed in the rear of food prep area One burnt out light and exhausted hood observed - One dim light exhaust hood observed",
-		result: null
-	});
+test("reads the facility name from the page header", () => {
+	assert.equal(parseFacilityName(load("facility.html")), "2401 Walnut Restaurant and Bar");
 });
 
-test("facility inspections carry the same violations as the inspection page", () => {
+test("reads violations and notes of an inspection", () => {
 	const [first] = parseFacilityPage(load("facility.html"));
-	assert.deepEqual({ violations: first.violations, notes: first.notes, result: first.result }, parseInspectionPage(load("inspection.html")));
+	assert.deepEqual(first.violations, [{ text: "Code 45", severity: null }, { text: "Code 54", severity: null }]);
+	assert.equal(first.notes, "prep sync on Frontline prep area observed with basin that is not 10 inches deep - inoperative cold hold unit observed in the rear of food prep area One burnt out light and exhausted hood observed - One dim light exhaust hood observed");
+	assert.equal(first.result, null);
 });
 
 test("keeps only 191xx zips from the home page", () => {
