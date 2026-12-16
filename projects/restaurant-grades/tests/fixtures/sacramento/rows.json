@@ -1,0 +1,96 @@
+[
+	{
+		"OBJECTID": 72,
+		"Facility_ID": "FA0001028",
+		"Facility_Name": "5 SIPS COFFEE & TEA",
+		"Facility_Address": "2104 11th Ave, Sacramento 95818-4359",
+		"Description": "FOOD PREP ESTAB ",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "PASS",
+		"Inspection_Date": 1797206400000,
+		"Violation_Description": null
+	},
+	{
+		"OBJECTID": 97,
+		"Facility_ID": "FA0001045",
+		"Facility_Name": "BETTER TRADE MARKET",
+		"Facility_Address": "4000 12th Ave, Sacramento 95817-3708",
+		"Description": "RETAIL MARKET (LESS THAN 6000 SQ FT)",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "PASS",
+		"Inspection_Date": 1796342400000,
+		"Violation_Description": "HANDWASHING FACILITIES"
+	},
+	{
+		"OBJECTID": 141,
+		"Facility_ID": "FA0001059",
+		"Facility_Name": "BUDDYS SUPERMARKET",
+		"Facility_Address": "5984 14th Ave, Sacramento 95820-3208",
+		"Description": "RETAIL MARKET (15000+SQ.FT)",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "PASS",
+		"Inspection_Date": 1796342400000,
+		"Violation_Description": "HANDWASHING FACILITIES"
+	},
+	{
+		"OBJECTID": 142,
+		"Facility_ID": "FA0001059",
+		"Facility_Name": "BUDDYS SUPERMARKET",
+		"Facility_Address": "5984 14th Ave, Sacramento 95820-3208",
+		"Description": "RETAIL MARKET (6000-14999 SQ.FT.)",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "PASS",
+		"Inspection_Date": 1796342400000,
+		"Violation_Description": "HANDWASHING FACILITIES"
+	},
+	{
+		"OBJECTID": 149,
+		"Facility_ID": "FA0001060",
+		"Facility_Name": "THE VILLAGE EXPRESS",
+		"Facility_Address": "5990 14th Ave Ste B, Sacramento 95820-3200",
+		"Description": "FOOD PREP ESTAB ",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "CONDITIONAL PASS",
+		"Inspection_Date": 1796342400000,
+		"Violation_Description": "HANDWASHING PROCEDURES, HANDWASHING FACILITIES"
+	},
+	{
+		"OBJECTID": 150,
+		"Facility_ID": "FA0001060",
+		"Facility_Name": "THE VILLAGE EXPRESS",
+		"Facility_Address": "5990 14th Ave Ste B, Sacramento 95820-3200",
+		"Description": "RESTAURANT",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "CONDITIONAL PASS",
+		"Inspection_Date": 1796342400000,
+		"Violation_Description": "HANDWASHING PROCEDURES, HANDWASHING FACILITIES"
+	},
+	{
+		"Facility_ID": "FA0002039",
+		"Facility_Name": "WELL SEASON SEAFOOD RESTAURANT",
+		"Facility_Address": "9089 Bruceville Rd, Elk Grove 95758-5902",
+		"Description": "RESTAURANT",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "PASS",
+		"Inspection_Date": 1781740800000,
+		"Violation_Description": "HANDWASHING FACILITIES"
+	},
+	{
+		"Facility_ID": "FA0001084",
+		"Facility_Name": "ERNESTO'S",
+		"Facility_Address": "1901 16th St, Sacramento 95811-7204",
+		"Description": "RESTAURANT WITH BAR",
+		"Inspection_Service": "INSPECTION",
+		"Inspection_Type": "ROUTINE",
+		"Inspection_Result": "CONDITIONAL PASS",
+		"Inspection_Date": 1791158400000,
+		"Violation_Description": "FOOD IN GOOD CONDITION, SAFE, AND UNADULTERATED, HANDWASHING FACILITIES, HOT AND COLD HOLDING TEMPERATURES"
+	}
+]
