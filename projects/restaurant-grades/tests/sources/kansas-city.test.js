@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseEstablishmentPage, parseInspectionPage, parseSearch, splitTerms } from "../../sources/kansas-city.js";
+import { TEST_ESTABLISHMENT, parseEstablishmentPage, parseInspectionPage, parseSearch, splitTerms } from "../../sources/kansas-city.js";
 
 const fixture = name => readFileSync(new URL(`../fixtures/kansas-city/${name}.html`, import.meta.url), "utf8");
 
@@ -59,4 +59,8 @@ test("splits a term into two character prefixes", () => {
 	assert.equal(terms.length, 36);
 	assert.deepEqual([terms[0], terms[25], terms[26], terms[35]], ["aa*", "az*", "a0*", "a9*"]);
 	assert.equal(splitTerms("ap*")[0], "apa*");
+});
+
+test("matches the site test record", () => {
+	assert.ok(TEST_ESTABLISHMENT.test("A test - Pauls test"));
 });

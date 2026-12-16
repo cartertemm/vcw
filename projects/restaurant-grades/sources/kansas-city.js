@@ -5,7 +5,7 @@ export const cities = [{ slug: "kansas-city", name: "Kansas City", state: "MO", 
 const BASE = "http://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/";
 const RESULT_CAP = 250;
 const SPLIT_CHARACTERS = "abcdefghijklmnopqrstuvwxyz0123456789";
-const TEST_ESTABLISHMENT = /paul'?s test/i;
+export const TEST_ESTABLISHMENT = /paul'?s test/i;
 const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": "\"", "&#39;": "'", "&nbsp;": " " };
 
 function decode(html) {
@@ -66,14 +66,11 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 
 	async function readEstablishment(id) {
 		const page = await http.request(`${BASE}vw_InspectionsPubSumm-NT?OpenView&RestrictToCategory=${id}`);
-		if (!page.ok) return log(`establishment ${id} returned ${page.status}`);
+		if (!page.ok) throw new Error(`establishment ${id} returned ${page.status}`);
 		for (const { unid, date } of parseEstablishmentPage(page.text()).inspections) {
 			if (date < since || has(unid)) continue;
 			const detail = await http.request(`${BASE}(ag_dspPubDetail)?OpenAgent&pUNID=${unid}`);
-			if (!detail.ok) {
-				log(`inspection ${unid} returned ${detail.status}`);
-				continue;
-			}
+			if (!detail.ok) throw new Error(`inspection ${unid} returned ${detail.status}`);
 			const fields = parseInspectionPage(detail.text());
 			if (!fields.restaurant || TEST_ESTABLISHMENT.test(fields.restaurant)) continue;
 			write({ id: unid, ...fields, date, score: null, result: null });
@@ -84,10 +81,7 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 	while (terms.length) {
 		const term = terms.shift();
 		const response = await http.request(searchUrl(term));
-		if (!response.ok) {
-			log(`search ${term} returned ${response.status}`);
-			continue;
-		}
+		if (!response.ok) throw new Error(`search ${term} returned ${response.status}`);
 		const { count, establishmentIds } = parseSearch(response.text());
 		if (count >= RESULT_CAP) terms.push(...splitTerms(term));
 		for (const id of establishmentIds) {
