@@ -1,0 +1,129 @@
+{
+	"slug": "philadelphia",
+	"name": "Philadelphia",
+	"state": "PA",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-15",
+	"inspections": 7068,
+	"restaurants": 4465,
+	"violations": 49828,
+	"pestShare": 0.198,
+	"score": 84,
+	"short": "Mouse droppings and roaches turn up in about one in five inspections.",
+	"summary": "Inspectors in Philadelphia found signs of pests in roughly one of every five inspections, mostly mouse droppings, dead roaches and flies. Hot water that was missing or too cool at hand sinks came up a lot, and so did pink slime in ice machines. Corner stores, dollar stores and small delis were hit hardest, but bars and restaurants showed up too.",
+	"worstNotes": [
+		{
+			"restaurant": "Joy Cafe",
+			"date": "2026-05-27",
+			"note": "Cold prep cooler observed with dead roach under food storage. - Multiple roaches observed crawling on bagels in food prep area."
+		},
+		{
+			"restaurant": "Global Food Services Unit #7",
+			"date": "2026-06-09",
+			"note": "Observed evidence of rodent activity (mouse droppings) in the front storage, rear prep, and rear storage areas. - Observed evidence of rodent activity (live mouse) in the rear storage area. - Observed evidence of rodent activity (rat droppings) in the rear storage area. - Observed evidence of insect activity (large flies) in the ware washing/rear prep area. - Observed evidence of insect activity (live cockroach) in the rear storage area."
+		},
+		{
+			"restaurant": "Asad Khan / Commissary #B-5",
+			"date": "2026-03-04",
+			"note": "Observed evidence of rodent activity throughout the facility (live mouse, mouse droppings, rat droppings)."
+		},
+		{
+			"restaurant": "Girard Beer Distributor",
+			"date": "2026-12-12",
+			"note": "Rat feces were observed on multiple surfaces throughout the retail/storage areas."
+		},
+		{
+			"restaurant": "Kitchen & Kocktails By Kevin Kelley",
+			"date": "2026-10-07",
+			"note": "Heavy infestation, visible physical evidence of small fly activity observed in the bar area, ware wash, prep area, and hot food cooking area."
+		},
+		{
+			"restaurant": "Blankenburg School",
+			"date": "2026-10-07",
+			"note": "Sewage leaking into the food prep and storage area is grounds for contamination."
+		},
+		{
+			"restaurant": "Delia's Family Restaurant",
+			"date": "2026-04-08",
+			"note": "Person in charge of the food facility was allowing the facility to open and operate with sewage leaking in the basement area."
+		},
+		{
+			"restaurant": "1518 Bar and Grill",
+			"date": "2026-11-17",
+			"note": "Establishment ran out of hot water during time of inspection. Corrective action was taken and water heater was turned up and hot water was restored. Moldy eggplants observed in walk-in cooler."
+		},
+		{
+			"restaurant": "El Sabor Restaurant",
+			"date": "2026-02-25",
+			"note": "Observed several live cockroaches on the floor surfaces underneath the handwashing sink in the food prep area."
+		},
+		{
+			"restaurant": "39th Street Grocery",
+			"date": "2026-07-27",
+			"note": "Visible physical evidence of rodent activity (Dead rat and rat feces) observed in the basement area."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "Grupo Velez Food Market Inc",
+			"address": "2163 N 21st ST, PHILADELPHIA, PA 19121",
+			"inspections": 8,
+			"why": "Dead roaches on the basement floor again and again, plus a sewage puddle and a live roach."
+		},
+		{
+			"restaurant": "Domino's Pizza",
+			"address": "2701 N Broad ST, PHILADELPHIA, PA 19132",
+			"inspections": 8,
+			"why": "Mouse droppings on baking sheets and no hot water at the hand sink on several visits."
+		},
+		{
+			"restaurant": "Lincoln Fried Chicken",
+			"address": "801 E Chelten AVE, Philadelphia, PA 19138",
+			"inspections": 7,
+			"why": "Mouse droppings in a box of pies, mold on food, and flies in the walk-in."
+		},
+		{
+			"restaurant": "CVS Pharmacy",
+			"address": "1919 Market ST Retail 1, Philadelphia, PA 19103",
+			"inspections": 6,
+			"why": "Mouse droppings on most visits, plus a mouse carcass and dead roaches."
+		},
+		{
+			"restaurant": "Toska Restaurant & Brewery",
+			"address": "7136 Germantown AVE, Philadelphia, PA 19119",
+			"inspections": 6,
+			"why": "Mouse droppings by the pizza oven and flies in the shrimp and flour."
+		},
+		{
+			"restaurant": "Oriental Kitchen",
+			"address": "919 N 18th ST, PHILADELPHIA, PA 19130",
+			"inspections": 6,
+			"why": "Live roaches, mouse droppings and fruit flies over and over."
+		},
+		{
+			"restaurant": "Family Dollar",
+			"address": "7310 Frankford AVE, Philadelphia, PA 19136",
+			"inspections": 6,
+			"why": "Mouse droppings on pet food shelves and a dead mouse on a trap."
+		},
+		{
+			"restaurant": "G Twon Deli Inc.",
+			"address": "5620 Germantown AVE, PHILADELPHIA, PA 19144",
+			"inspections": 6,
+			"why": "Mouse droppings on most visits and no hot water in the building."
+		},
+		{
+			"restaurant": "Family Dollar",
+			"address": "1700 Washington AVE BLDG, PHILADELPHIA, PA 19146",
+			"inspections": 5,
+			"why": "Mouse feces in multiple areas on repeat visits, plus dead roaches."
+		},
+		{
+			"restaurant": "Fizo's Little Village",
+			"address": "224 E Tabor RD, PHILADELPHIA, PA 19120",
+			"inspections": 6,
+			"why": "Mouse droppings and a dead mouse in the kitchen and classroom."
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"slug": "jacksonville",
+	"name": "Jacksonville",
+	"state": "FL",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 6576,
+	"restaurants": 2988,
+	"violations": 29423,
+	"pestShare": 0.18,
+	"score": 77,
+	"short": "Roach and rodent problems turn up in about 1 in 5 inspections.",
+	"summary": "Inspectors in Jacksonville flagged pests, sewage problems or emergency orders in roughly 1 in 5 inspections. Dirty surfaces, wrong food temperatures and hand sink problems come up all the time. Some places got shut down again and again in the same year.",
+	"worstNotes": [
+		{
+			"restaurant": "COCOS EL MEMO 5431",
+			"date": "2026-08-21",
+			"note": "Employee health knowledge; ill/symptomatic employee present / Water source safe, hot (100°F) and cold under pressure / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "LA NOPALERA MEXICAN RESTAURANT",
+			"date": "2026-04-15",
+			"note": "Water source safe, hot (100°F) and cold under pressure / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "CIELO AZUL COCINA MEXICANA",
+			"date": "2026-04-14",
+			"note": "Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "AL ASALAH SHAWRMA",
+			"date": "2026-08-12",
+			"note": "Employee health knowledge; ill/symptomatic employee present / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "PIKY RUMBA FOOD TRUCK",
+			"date": "2026-02-20",
+			"note": "Employee health knowledge; ill/symptomatic employee present / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "TONY'S CANTINA MEXICAN GRILL",
+			"date": "2026-08-17",
+			"note": "Water source safe, hot (100°F) and cold under pressure / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "STONER'S PIZZA JOINT JACKSONVILLE SOUTHSIDE",
+			"date": "2026-08-20",
+			"note": "Water source safe, hot (100°F) and cold under pressure / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "BEIRUT RESTAURANT & SPIRIT",
+			"date": "2026-07-27",
+			"note": "Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "DICK'S WINGS & GRILL",
+			"date": "2026-07-17",
+			"note": "Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "SALSAS MEXICAN RESTAURANT",
+			"date": "2026-07-31",
+			"note": "Employee health knowledge; ill/symptomatic employee present / Sewage and wastewater disposed properly / No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "FLAVORIKAN",
+			"address": "1803 E DUVAL ST",
+			"inspections": 20,
+			"why": "Emergency orders on 13 of 20 inspections."
+		},
+		{
+			"restaurant": "CASA DORA ITALIAN CAFE",
+			"address": "108 E FORSYTH ST",
+			"inspections": 13,
+			"why": "Bad findings on 11 of 13 inspections."
+		},
+		{
+			"restaurant": "BLIND MONKEY CATERING",
+			"address": "117 W DUVAL ST",
+			"inspections": 13,
+			"why": "Emergency orders on 9 of 13 visits."
+		},
+		{
+			"restaurant": "RAMADA BY WYNDHAM JAX HOTEL AND CC",
+			"address": "3130 HARTLEY RD",
+			"inspections": 14,
+			"why": "Bad findings on 10 of 14 inspections."
+		},
+		{
+			"restaurant": "KAZU SUSHI BURRITO",
+			"address": "117 W ADAMS ST",
+			"inspections": 12,
+			"why": "Emergency orders on 7 of 12 visits."
+		},
+		{
+			"restaurant": "POPEYES LOUISIANA KITCHEN 1369",
+			"address": "6310 103 ST",
+			"inspections": 15,
+			"why": "Pests or other big problems on 11 of 15 visits."
+		},
+		{
+			"restaurant": "HOT WOK",
+			"address": "3715 EMERSON ST",
+			"inspections": 9,
+			"why": "Emergency orders on 7 of 9 visits."
+		},
+		{
+			"restaurant": "MR FRIED",
+			"address": "2011 EMERSON ST",
+			"inspections": 10,
+			"why": "Bad findings on 6 of 10 visits and a pile of violations."
+		},
+		{
+			"restaurant": "THE DOUGH SHOW",
+			"address": "12681 BARTRAM PARK BLVD",
+			"inspections": 15,
+			"why": "Bad findings on 8 of 15 visits and over 100 violations."
+		},
+		{
+			"restaurant": "TACO WAY",
+			"address": "8618 BAYMEADOWS RD",
+			"inspections": 10,
+			"why": "Bad findings on 7 of 10 visits, five emergency orders."
+		}
+	]
+}

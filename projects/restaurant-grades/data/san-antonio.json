@@ -1,0 +1,129 @@
+{
+	"slug": "san-antonio",
+	"name": "San Antonio",
+	"state": "TX",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-04",
+	"inspections": 10907,
+	"restaurants": 7415,
+	"violations": 22319,
+	"pestShare": 0.07,
+	"score": 55,
+	"short": "Roaches and rodent droppings turn up a lot, plus the odd sewage backup and no hot water.",
+	"summary": "San Antonio inspectors find roaches, live or dead, and rodent droppings in about one in fourteen inspections. Some places get shut down over pests, sewage backups or no hot water. Bad hand sink water, warm food and mold in ice machines come up all the time too.",
+	"worstNotes": [
+		{
+			"restaurant": "CHURCHS FRIED CHICKEN #",
+			"date": "2026-12-03",
+			"note": "The establishment is being closed due to a back up of sewage water in the building. The permit is suspended. ..."
+		},
+		{
+			"restaurant": "BEST DAMN WING COMPANY",
+			"date": "2026-09-24",
+			"note": "OBSERVED A LIVE SMALL ROACH AND 7 DEAD LARGE ROACHES INSIDE OF FOOD AND FOOD CONTAINER STORAGE ROOM."
+		},
+		{
+			"restaurant": "CHICAS BAKERY Y MAS",
+			"date": "2026-10-06",
+			"note": "... droppings were also observed on shelves next to clean lids and canned/bagged foods. ... Observed dead roaches in reach in freezer along door and bottom shelf. Roach droppings observed along bottom of door along rubber seal."
+		},
+		{
+			"restaurant": "LALA'S MEXICAN RESTAURANT",
+			"date": "2026-10-06",
+			"note": "OBSERVED APPROXIMATELY 2 LIVE ROACHES AND ONE DEAD ROACH UNDERNEATH THE 3 COMPARTMENT SINK; ..."
+		},
+		{
+			"restaurant": "OVERTYME SPORTS BAR & GRILL",
+			"date": "2026-09-16",
+			"note": "Live roaches observed in corner of kitchen by right side door near Tandoori oven and Blodgett brand double oven. Flies also observed in men's restroom."
+		},
+		{
+			"restaurant": "SMOKE SKYBAR",
+			"date": "2026-08-22",
+			"note": "ESTABLISHMENT IS CLOSED DUE TO PEST PROBLEM. ESTABLISHMENT MUST REMAIN CLOSED UNTIL A HEALTH INSPECTOR MAKES LOCATION AND APPROVES ESTABLISHMENT TO RE-OPEN."
+		},
+		{
+			"restaurant": "SPARKS #",
+			"date": "2026-09-09",
+			"note": "RODENT DROPPINGS OBSERVED IN A FEW PLACES AS WELL AS CHEW MARKS. OBSERVED NUMEROUS HOLES AND HIDING PLACES."
+		},
+		{
+			"restaurant": "TAQUERIA LOS DOS LAREDOS",
+			"date": "2025-12-19",
+			"note": "Observed: Dry food items with rodent droppings in them. Items were disposed of in trash bin by staff."
+		},
+		{
+			"restaurant": "KABUL INTERNATIONAL FOOD MARTKET AND RESTAURANT",
+			"date": "2026-09-08",
+			"note": "Observation : A couple of live roaches observed at time of visit. Live ants observed in back of kitchen on floor."
+		},
+		{
+			"restaurant": "TOASTED CAFÉ",
+			"date": "2026-10-19",
+			"note": "ENSURE THAT ESTABLISHMENT HAS HOT/COLD RUNNING WATER. (NO HOT WATER) FOOD PERMIT IS SUSPENDED UNTIL HOT WATER IS RESTORED."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "SMOKE SKYBAR",
+			"address": "1100 HOUSTON ST E San Antonio, TX 782020",
+			"inspections": 2,
+			"why": "Live roaches in the kitchen twice, and it got closed over pests."
+		},
+		{
+			"restaurant": "TAQUERIA LOS DOS LAREDOS",
+			"address": "414 NEW BRNFLS S San Antonio, TX 78203",
+			"inspections": 3,
+			"why": "Rodent droppings in dry food, then a live roach near the prep line months later."
+		},
+		{
+			"restaurant": "TONY'S CAFE",
+			"address": "4705 ROOSEVELT AV San Antonio, TX 782213211",
+			"inspections": 3,
+			"why": "Rodent droppings found at all three inspections."
+		},
+		{
+			"restaurant": "CHICAS BAKERY Y MAS",
+			"address": "9155 ZARZAMORA ST S San Antonio, TX 782242339",
+			"inspections": 2,
+			"why": "Rodent droppings, flour bags chewed open and dead roaches in the freezer."
+		},
+		{
+			"restaurant": "CUATRO HERMANOS RESTAURANT",
+			"address": "227 ARANSAS AVE San Antonio, TX 782101964",
+			"inspections": 2,
+			"why": "A roach in the mop sink and another in storage, in two separate inspections."
+		},
+		{
+			"restaurant": "BEST DAMN WING COMPANY",
+			"address": "3857 SOUTHCROSS E San Antonio, TX 782223549",
+			"inspections": 1,
+			"why": "Live and dead roaches in the food and container storage room."
+		},
+		{
+			"restaurant": "CHAS SUPER MARKET",
+			"address": "1431 PINE ST N San Antonio, TX 782081932",
+			"inspections": 2,
+			"why": "Live roaches in the kitchen, and the kitchen was closed over pests."
+		},
+		{
+			"restaurant": "THE KING OF PADEL",
+			"address": "314 NOLAN San Antonio, TX 78202",
+			"inspections": 2,
+			"why": "Rodent droppings in the kitchen, then no hot water in the kitchen or bar."
+		},
+		{
+			"restaurant": "KABUL INTERNATIONAL FOOD MARTKET AND RESTAURANT",
+			"address": "8931 WURZBACH RD San Antonio, TX 782401036",
+			"inspections": 2,
+			"why": "Live roaches and live ants in the kitchen."
+		},
+		{
+			"restaurant": "CHURCHS FRIED CHICKEN #",
+			"address": "7307 N FM 1604 W San Antonio, TX 78255",
+			"inspections": 2,
+			"why": "Shut down when sewage backed up in the building."
+		}
+	]
+}

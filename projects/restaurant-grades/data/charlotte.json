@@ -1,0 +1,129 @@
+{
+	"slug": "charlotte",
+	"name": "Charlotte",
+	"state": "NC",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-15",
+	"inspections": 5632,
+	"restaurants": 2422,
+	"violations": 30042,
+	"pestShare": 0.092,
+	"score": 66,
+	"short": "Roaches turn up a lot, and a broken walk-in cooler often shuts a place down.",
+	"summary": "Most Charlotte inspections are routine, but roaches show up again and again, sometimes on ice machines and prep surfaces. Broken coolers and no hot water got a bunch of places to close on the spot. Moldy produce in the walk-in and flies in the kitchen come up a lot too.",
+	"worstNotes": [
+		{
+			"restaurant": "SOMA BISTRO CURRY N CAKE",
+			"date": "2026-02-11",
+			"note": "NOTE: Roaches found on food contact surfaces and prep surfaces. EHS observed severe roach infestation during visit. IMMEDIATE SUSPENSION ISSUED."
+		},
+		{
+			"restaurant": "CRU",
+			"date": "2026-10-22",
+			"note": "Immediate suspension due to sewage backing up from floor drain during inspection. Establishment is not permitted to operate until suspension is lifted by EHS. ..."
+		},
+		{
+			"restaurant": "CEDARLAND RESTAURANT",
+			"date": "2026-11-16",
+			"note": "FACILITY VOLUNTARILY CLOSED TODAY AND TOMORROW DUE TO A NON-FUNCTIONING WIC AND MEAT COOLER. LARGE DISCARD OF ALL TCS FOODS IN THESE UNITS."
+		},
+		{
+			"restaurant": "DRAGON BUFFET",
+			"date": "2026-12-02",
+			"note": "Observed live roaches in the walls of the facility. Service the establishment for pests."
+		},
+		{
+			"restaurant": "SUMMER HOUSE",
+			"date": "2026-06-05",
+			"note": "Observed an un-used cabinet with a lot of rodent feces. PIC advised that several weeks ago they had a rodent issue, but it’s resolved now."
+		},
+		{
+			"restaurant": "STARBUCKS #10389",
+			"date": "2026-02-06",
+			"note": "Crack has been an entry point for maggots as recent SR has shown. Did not notice any maggots or signs of maggots but conversation with staff indicated they still see them periodically."
+		},
+		{
+			"restaurant": "ROMEO & JULIET BRAZILIAN CAFE",
+			"date": "2026-05-22",
+			"note": "Observed no hot water through out the facility. The facility voluntarily closed. Will open when the water heater is repaired."
+		},
+		{
+			"restaurant": "BOARDWALK BILLY`S RAW BAR&RIBS",
+			"date": "2026-07-31",
+			"note": "NOTE: Facility had previous issues with grease trap/ sewage backup. Facility closed due to back up issue."
+		},
+		{
+			"restaurant": "TGI FRIDAYS #1742",
+			"date": "2026-11-06",
+			"note": "Observed roach on the front line. EHS came previously for a complaint and saw several roaches. Manager stated that they are still working on the issue."
+		},
+		{
+			"restaurant": "PICASSO'S SPORTS CAFE",
+			"date": "2026-09-24",
+			"note": "Observed trap full of dead roaches near prep sink."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "SOMA BISTRO CURRY N CAKE",
+			"address": "2015 E ARBORS DR 240",
+			"inspections": 5,
+			"why": "Roaches on food surfaces got it shut down, and live roaches were still there two weeks later."
+		},
+		{
+			"restaurant": "CEDARLAND RESTAURANT",
+			"address": "4832 CENTRAL AV",
+			"inspections": 3,
+			"why": "Closed twice when the coolers died, and roaches and fruit flies showed up in the last two visits."
+		},
+		{
+			"restaurant": "LEMPIRA RESTAURANT",
+			"address": "5906 SOUTH BV",
+			"inspections": 2,
+			"why": "Live roaches on the ice machine in both inspections."
+		},
+		{
+			"restaurant": "COTTAGE",
+			"address": "6701 N TRYON ST SUITE D",
+			"inspections": 3,
+			"why": "Live and dead roaches on the floor in the spring, more dead ones in the fall."
+		},
+		{
+			"restaurant": "PICASSO'S SPORTS CAFE",
+			"address": "230 E W T HARRIS BV",
+			"inspections": 2,
+			"why": "A trap full of dead roaches by the prep sink, and a live one behind the pizza station."
+		},
+		{
+			"restaurant": "WHISKY RIVER/ PZA/ STARBUCKS CONCOURSE E",
+			"address": "5501 JOSH BIRMINGHAM PY E ROTUNDA",
+			"inspections": 3,
+			"why": "Roaches by the dish machine in July and again in November."
+		},
+		{
+			"restaurant": "NEW CENTURY ORIENTAL DELI",
+			"address": "4500 N TRYON ST SUITE C",
+			"inspections": 3,
+			"why": "Closed once, and later 5 to 10 roaches around the dry storage buckets plus flies."
+		},
+		{
+			"restaurant": "JERSEY MIKES SUBMARINES",
+			"address": "9211 N TRYON ST SUITE 12",
+			"inspections": 3,
+			"why": "A roach crawling on a table in October, and more roaches found back in April."
+		},
+		{
+			"restaurant": "GOLDEN BAKERY",
+			"address": "3145 N SHARON AMITY RD",
+			"inspections": 2,
+			"why": "A live roach fell out of a box in December, and moldy pepper sat in the display case in July."
+		},
+		{
+			"restaurant": "TGI FRIDAYS #1742",
+			"address": "409 W W T HARRIS BV",
+			"inspections": 3,
+			"why": "A roach on the front line, and inspectors had already seen several during a complaint visit."
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"slug": "kansas-city",
+	"name": "Kansas City",
+	"state": "MO",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-15",
+	"inspections": 10511,
+	"restaurants": 4216,
+	"violations": 21243,
+	"pestShare": 0.062,
+	"score": 52,
+	"short": "Mouse droppings and live roaches show up in about one in sixteen inspections, and the reports are long and picky.",
+	"summary": "Kansas City inspectors write detailed notes, and most of them are about grease, buildup, leaks and food at the wrong temperature. Mouse droppings, roaches and swarms of gnats come up in roughly one report in sixteen. A handful of places had roaches or droppings on inspection after inspection, and a few had no hot water or moldy food in the cooler.",
+	"worstNotes": [
+		{
+			"restaurant": "Burrito Bros.",
+			"date": "2026-08-19",
+			"note": "Observed 10x live roaches in trash can next to consumer self service station. Observed 10x live roaches on cabinet walls under soda machine. Observed 10x live roaches on soda boxes inside cabinet under soda station. Observed live activity of roaches on top of prep table in back area. Observed live activity of roaches behind make table in back kitchen area. Observed 10x live roaches on unused reach-in cooler in back prep area. Observed multiple dead roaches inside unused reach-in cooler in back area. Observed roach activity on walls and piping near ceiling in back prep area. ... Observed 10x baby roaches on floor in front of house area. Observed large infestation of roaches under steam table in front of house area. Observed roach activity behind TRUE cooler in consumer area. Observed roach activity behind reach-in cooler in front of house area."
+		},
+		{
+			"restaurant": "Bloom Baking Company",
+			"date": "2026-08-06",
+			"note": "Inspector observed roaches as well in open sticky traps behind 1 door white fridge basement. Inspector observed live roaches in middle of concrete area between floors from basement and main floor. Inspector observed live and dead roaches under 3 compartment sink. Inspector observed dead roaches trapped in spider web in middle of ceiling in white pipe basement from 3 compartment sink hole."
+		},
+		{
+			"restaurant": "OurHouseKC",
+			"date": "2026-11-19",
+			"note": "Observed mice droppings in walk in cooler, on food trays in walk in cooler, under shelves in walk in cooler, throughout basement, under equipment in kitchen, under warewashing area, and under front counter. Observed live roaches behind bar."
+		},
+		{
+			"restaurant": "P. F. Chang's China Bistro",
+			"date": "2026-11-13",
+			"note": "Observed multiple open face sticky traps throughout downstairs. Observed mouse snap strap under right bar area. Observed dead roaches throughout downstairs. Observed dead mouse in right back corner of chemical storage area downstairs. Observed mouse droppings near chemical area downstairs. ..."
+		},
+		{
+			"restaurant": "Charlie D's Seafood & Chicken",
+			"date": "2026-11-17",
+			"note": "... Observed mouse droppings behind water heater . Observed mouse droppings behind the ice machine. Observed mouse droppings on equipment in storage area. Observed mouse droppings under the dry storage rack. Observed mouse droppings in office room. ..."
+		},
+		{
+			"restaurant": "Queen Bakery and Sweets",
+			"date": "2026-05-11",
+			"note": "Observed 10x live German Roaches in sticky trap by reach-in freezers. Observed mouse droppings behind reach-in freezers. Observed 8x live roaches behind reach-in cooler in kitchen area."
+		},
+		{
+			"restaurant": "Billie's Grocery",
+			"date": "2026-08-24",
+			"note": "Observed 5 live roaches behind the grill. Observed a live roach on the side of the grill. Observed 2 live roaches under the rack by the grill. Observed a live roach on floor near pick up station. Observed a live roach near the microwave."
+		},
+		{
+			"restaurant": "American Food and Vending @ Boone Elementary",
+			"date": "2026-05-15",
+			"note": "Observed mouse droppings in the following locations: under the three compartment sink, under the prep table near the main cook line, under the shelves of the dry storage room, under the dish machine in the ware wash area, and in the maintenance closet near the rear exit door. Observed one live mouse in the ware wash area."
+		},
+		{
+			"restaurant": "Black Garlic Restaurant",
+			"date": "2026-08-18",
+			"note": "... Observed live mouse in dry storage area. Observed mice droppings throughout kitchen and storage areas. ..."
+		},
+		{
+			"restaurant": "Arthur Bryants",
+			"date": "2026-10-16",
+			"note": "Observed multiple live flies throughout establishment. Observed mouse droppings on floor in basement. Observed multiple dead flies and roaches on floor in basement."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "Burrito Bros.",
+			"address": "407 Main St Kansas City MO 64105",
+			"inspections": 14,
+			"why": "Live roaches in six inspections, including a large infestation in August."
+		},
+		{
+			"restaurant": "Ugly Joe's",
+			"address": "1227 W 103rd St Kansas City MO 64114",
+			"inspections": 16,
+			"why": "Rodent droppings and fruit flies kept coming back."
+		},
+		{
+			"restaurant": "OurHouseKC",
+			"address": "1815 W 39th St Kansas City MO 64111",
+			"inspections": 16,
+			"why": "Mice droppings on food trays in the walk in, live roaches, and a gnawed ham."
+		},
+		{
+			"restaurant": "Green River Chinese",
+			"address": "2120 E 12th St Kansas City MO 64127",
+			"inspections": 11,
+			"why": "Live and dead roaches in the kitchen in five inspections."
+		},
+		{
+			"restaurant": "Peking Chinese Restaurant",
+			"address": "3609 Broadway Blvd Kansas City MO 64111",
+			"inspections": 8,
+			"why": "Mice droppings throughout the kitchen and no proof of pest control."
+		},
+		{
+			"restaurant": "ONE STOP",
+			"address": "3350 Toost Kansas MO 64109",
+			"inspections": 7,
+			"why": "Mouse droppings in a box next to the chips, found five times in a few weeks."
+		},
+		{
+			"restaurant": "The Social Room",
+			"address": "4057 Pennsylvania Kansas City MO 64111",
+			"inspections": 9,
+			"why": "Mice droppings by the prep area and gnats around the floor drains."
+		},
+		{
+			"restaurant": "Teetasty (African Restaurant & Bar)",
+			"address": "3711 Southwest Trafficway Kansas City MO 64111",
+			"inspections": 7,
+			"why": "Live roaches in the kitchen and dead ones on the walls, plus rodent droppings."
+		},
+		{
+			"restaurant": "Max's Burgers and Gyros",
+			"address": "8240 Wornall Rd. Kansas City MO 64114",
+			"inspections": 6,
+			"why": "Mouse droppings throughout the prep room and live and dead cockroaches."
+		},
+		{
+			"restaurant": "Summit Grill and Bar- South of Summit",
+			"address": "520 W. 75th St. Kansas City MO 64114",
+			"inspections": 8,
+			"why": "Mouse droppings all over upstairs and a dead mouse under a booth."
+		}
+	]
+}

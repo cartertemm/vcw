@@ -1,0 +1,129 @@
+{
+	"slug": "washington-dc",
+	"name": "Washington",
+	"state": "DC",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-15",
+	"inspections": 5126,
+	"restaurants": 2535,
+	"violations": 13897,
+	"pestShare": 0.109,
+	"score": 66,
+	"short": "Mice droppings, roaches and the odd live rat turn up in about one in nine inspections.",
+	"summary": "Inspectors in Washington kept finding mice and rodent droppings under shelves in dry storage, plus the odd roach on a trap or a dishwasher. A few places got shut down for rodents or for having no hot water at all, and mold on ice chutes showed up now and then. Most other finds were written up as something to fix within days.",
+	"worstNotes": [
+		{
+			"restaurant": "COMPLIMENTS ONLY",
+			"date": "2026-09-08",
+			"note": "There is a dead rat in the rear parking lot. There is uncovered trash in the rear area. There is rat feces on the steps leading to the back doors of the restaurant."
+		},
+		{
+			"restaurant": "BEN'S ACROSS THE STREET",
+			"date": "2026-02-27",
+			"note": "A live rat and holes were observed on the exterior of the establishment."
+		},
+		{
+			"restaurant": "1500 MARKET & DELI",
+			"date": "2026-04-10",
+			"note": "There is rat feces on the ground near the 3-compartment sink."
+		},
+		{
+			"restaurant": "HILTON/ WASH DC CAPITOL HILL RESTAURANT",
+			"date": "2026-10-27",
+			"note": "OBSERVED LIVE ROACH ABOVE MAIN DISHWASHER. OBSERVED RODENT DROPPINGS UPSTAIRS DRY STORAGE AREA"
+		},
+		{
+			"restaurant": "FAT PETE'S BBQ",
+			"date": "2026-08-25",
+			"note": "One dead mouse observed inside the service station cabinet and glue trapped insects on the floor at dry storage area."
+		},
+		{
+			"restaurant": "CITY TAP HOUSE",
+			"date": "2026-07-18",
+			"note": "Observed dead glue trapped mice on the floor in storeroom. PIC removed from the place and discarded in the outside trash can."
+		},
+		{
+			"restaurant": "WONDERMART",
+			"date": "2026-10-14",
+			"note": "Mice droppings were observed directly on and around the damaged packages and shelving su..."
+		},
+		{
+			"restaurant": "ASIA KITCHEN",
+			"date": "2026-09-09",
+			"note": "Observed 2 roaches on the paper towel dispenser and freezer and mice droppings under the shelving unit."
+		},
+		{
+			"restaurant": "CURRY & PIE IN GEORGETOWN",
+			"date": "2026-05-12",
+			"note": "Two dead roaches found inside a non-functional ice machine."
+		},
+		{
+			"restaurant": "WASHINGTON HOSPITAL CENTER, MAIN KITCHEN",
+			"date": "2026-07-23",
+			"note": "Observed dead and trapped roaches under the 3-compartment sink."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "CITY TAP HOUSE",
+			"address": "901 9TH ST NW WASHINGTON, DC 20001",
+			"inspections": 3,
+			"why": "Mice droppings and dead mice in the storeroom, rodent activity in the pizza room, and mold on the ice chute."
+		},
+		{
+			"restaurant": "WONDERMART",
+			"address": "2743 MARTIN LUTHER KING JR AVE SE WASHINGTON, DC 20020",
+			"inspections": 3,
+			"why": "Mice droppings on chip bags on the shelves and a dead rodent on a glue trap."
+		},
+		{
+			"restaurant": "7-ELEVEN 22464E",
+			"address": "333 HAWAII AVE NE WASHINGTON, DC 20011",
+			"inspections": 4,
+			"why": "Mice droppings three times, and flies in the coffee area."
+		},
+		{
+			"restaurant": "PH0 54",
+			"address": "1197 20TH ST NW WASHINGTON, DC 20036",
+			"inspections": 5,
+			"why": "Rodent droppings in the kitchen and storage area, and no hot water at the hand sinks twice."
+		},
+		{
+			"restaurant": "DOLPHIN FISH & CHICKEN",
+			"address": "333 HAWAII AVE NE WASHINGTON, DC 20011",
+			"inspections": 4,
+			"why": "Roaches and rodent droppings on both visits."
+		},
+		{
+			"restaurant": "BRIDGEPOINT HOSPITAL CAPITOL HILL",
+			"address": "223 7TH ST NE WASHINGTON, DC 20002",
+			"inspections": 6,
+			"why": "Mouse droppings under the hot bar and in the kitchen, plus no hot water at hand sinks."
+		},
+		{
+			"restaurant": "ASIA KITCHEN",
+			"address": "1209 BRENTWOOD RD NE WASHINGTON, DC 20018",
+			"inspections": 6,
+			"why": "Roaches on the dispenser and freezer, and mice droppings twice."
+		},
+		{
+			"restaurant": "FAR EAST TACO GRILLE",
+			"address": "635 FLORIDA AVE NE WASHINGTON, DC 20002",
+			"inspections": 5,
+			"why": "Mice droppings twice and no hot water at the hand sinks and dish sink."
+		},
+		{
+			"restaurant": "WASHINGTON HOSPITAL CENTER, MAIN KITCHEN",
+			"address": "110 IRVING ST NW WASHINGTON, DC 20010",
+			"inspections": 8,
+			"why": "Mice droppings, dead roaches, mold in the ice maker and no hot water in the kitchen."
+		},
+		{
+			"restaurant": "COMPLIMENTS ONLY",
+			"address": "526 8TH ST SE WASHINGTON, DC 20003",
+			"inspections": 3,
+			"why": "Dead rat and rat feces outside, mold in the ice maker, and no hot water at the hand sinks twice."
+		}
+	]
+}

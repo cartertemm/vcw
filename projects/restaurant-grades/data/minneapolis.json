@@ -1,0 +1,129 @@
+{
+	"slug": "minneapolis",
+	"name": "Minneapolis",
+	"state": "MN",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-04",
+	"inspections": 1734,
+	"restaurants": 1343,
+	"violations": 8207,
+	"pestShare": 0.066,
+	"score": 54,
+	"short": "Mouse droppings and dead roaches show up again and again, and a couple of places got shut down.",
+	"summary": "About one in twelve Minneapolis inspections turned up something truly gross, mostly mouse droppings in dry storage, plus the odd live mouse or roach. A few places had emergency closures, and some had no hot water or mold in the ice machine. Most of the rest was paperwork and dirty floors, with some warm food and missing sanitizer test kits.",
+	"worstNotes": [
+		{
+			"restaurant": "NORMANDY KITCHEN",
+			"date": "2026-07-24",
+			"note": "A large amount of dead cockroaches were found in the office/ wine storage room. ... A dead mouse was found in the back storage area. ... There were a large number of dead cockroaches and mouse droppings downstairs."
+		},
+		{
+			"restaurant": "BLOOMINGTON MARKET LLC",
+			"date": "2026-03-23",
+			"note": "Observed large amount of mouse feces throughout dry storage area, on top of food packages, in produce, under equipment in kitchen area, packages of food with holes from mice. ... These conditions support emergency closure of a food establishment"
+		},
+		{
+			"restaurant": "BLOOMINGTON MARKET LLC",
+			"date": "2026-04-06",
+			"note": "Observed live two live mice at time of inspection. ... Observed two live mice in kitchen area. ... Emergency closure ordered at time of inspection."
+		},
+		{
+			"restaurant": "HA IDHAFIN RESTAURANT #132",
+			"date": "2026-03-23",
+			"note": "Several live cockroaches were seen during the inspection. ... Several live cockroaches were observed during the inspection."
+		},
+		{
+			"restaurant": "DAVE THE PIE GUY",
+			"date": "2026-08-05",
+			"note": "Observed an abundance of mouse droppings along coving around facility: behind coolers, behind cooking equipment, on shelving near counter. ... Observed mouse droppings throughout facility."
+		},
+		{
+			"restaurant": "GOOD DEAL ORIENTAL FOODS",
+			"date": "2026-06-12",
+			"note": "Observed significant rodent droppings and a dead mouse in the janitor closet. Observed rodent droppings in the pick-up area between the display warmer and display cooler."
+		},
+		{
+			"restaurant": "BARAKALLAH CUSINE INC",
+			"date": "2026-03-30",
+			"note": "Mouse droppings were found in the front storage area clean. Rat droppings were found in the back storage area. ... Droppings were found throughout the facility."
+		},
+		{
+			"restaurant": "CHOICEZ2KEYZ LLC",
+			"date": "2026-11-09",
+			"note": "Observed a significant accumulation of mouse droppings on the floors throughout the dry storage room."
+		},
+		{
+			"restaurant": "FAT GUY LLC",
+			"date": "2026-10-13",
+			"note": "Observed rodent droppings in the janitor closet and under the water heater. Observed signs of rodent nesting behind the water heater. Observed a dead cockroach in the janitor closet."
+		},
+		{
+			"restaurant": "ALLE AAMIN COFFEE SHOP",
+			"date": "2026-07-23",
+			"note": "Observed no hot water supplied to the restaurant."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "NORMANDY KITCHEN",
+			"address": "405 8TH ST S",
+			"inspections": 6,
+			"why": "Dead cockroaches in the storage room at all six inspections."
+		},
+		{
+			"restaurant": "NASIIB RESTAURANT",
+			"address": "1501 6TH ST S",
+			"inspections": 4,
+			"why": "Droppings in dry storage four visits in a row."
+		},
+		{
+			"restaurant": "BLOOMINGTON MARKET LLC",
+			"address": "1517 FRANKLIN AVE E",
+			"inspections": 2,
+			"why": "Mouse feces on food, then live mice, and two emergency closures."
+		},
+		{
+			"restaurant": "CENTRO",
+			"address": "2412 NICOLLET AVE",
+			"inspections": 3,
+			"why": "Same mouse droppings in dry storage on every visit."
+		},
+		{
+			"restaurant": "AROMA BAKERY & CATERING LLC",
+			"address": "1819 NICOLLET AVE",
+			"inspections": 3,
+			"why": "Mouse droppings behind equipment three times."
+		},
+		{
+			"restaurant": "JOINT/CABOOZE",
+			"address": "913 CEDAR AVE S",
+			"inspections": 3,
+			"why": "Rodent droppings behind the bar and kitchen on two visits."
+		},
+		{
+			"restaurant": "FAT GUY LLC",
+			"address": "4330 LYNDALE AVE N",
+			"inspections": 2,
+			"why": "Rodent nesting and droppings, plus a dead cockroach."
+		},
+		{
+			"restaurant": "GOOD DEAL ORIENTAL FOODS",
+			"address": "1800 LOWRY AVE N",
+			"inspections": 2,
+			"why": "Lots of rodent droppings and a dead mouse."
+		},
+		{
+			"restaurant": "HA IDHAFIN RESTAURANT #132",
+			"address": "2910 PILLSBURY AVE #135B",
+			"inspections": 2,
+			"why": "Several live cockroaches seen during a visit."
+		},
+		{
+			"restaurant": "DAVE THE PIE GUY",
+			"address": "3544 GRAND AVE S",
+			"inspections": 2,
+			"why": "Mouse droppings all over the kitchen."
+		}
+	]
+}

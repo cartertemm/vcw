@@ -1,0 +1,129 @@
+{
+	"slug": "mesa",
+	"name": "Mesa",
+	"state": "AZ",
+	"hasNotes": true,
+	"from": "2025-12-18",
+	"to": "2026-12-14",
+	"inspections": 6837,
+	"restaurants": 2126,
+	"violations": 5719,
+	"pestShare": 0.016,
+	"score": 20,
+	"short": "Mostly paperwork and sink problems, with a steady trickle of roaches, droppings and flies.",
+	"summary": "Most Mesa write-ups are about missing food manager certificates, hand sinks without soap or hot water, and food that was too warm. Pests turn up in about a hundred inspections, mostly German roaches and fruit flies near mop sinks and drains. A handful of places had real trouble, like sewage coming up from grease traps and shops with no hot water at all.",
+	"worstNotes": [
+		{
+			"restaurant": "Pizza Shack Slice House",
+			"date": "2026-01-14",
+			"note": "Observed grease trap overflowing and conveying sewage in kitchen, prep area and warewashing area. Facility was handling and serving open foods at time of inspection and remained opened to public. Operator was instructed to discontinue operations until further notice."
+		},
+		{
+			"restaurant": "O.H.S.O Brewery",
+			"date": "2026-11-23",
+			"note": "Observed facility has floor sinks holding water with grease in it. As per manager, the grease trap is clogged and not draining. Confirmed with running hot water and no sinks drain in the kitchen area. Observed sewer overflow at this time."
+		},
+		{
+			"restaurant": "Tum Nak Thai",
+			"date": "2026-02-18",
+			"note": "Observed dozens of live German cockroaches throughout the kitchen."
+		},
+		{
+			"restaurant": "Pub-N-Grub",
+			"date": "2026-09-28",
+			"note": "Observed multiple roaches in various life stages, especially in the back kitchen. Also observed multiple roach egg sacks. Observed 15+ small flies near the soda gun, beer tower, and the side bar."
+		},
+		{
+			"restaurant": "CVS Pharmacy",
+			"date": "2026-02-12",
+			"note": "Observed rodent droppings throughout the backroom. Several dozen droppings found all along the walls, behind stock, and under the stairs."
+		},
+		{
+			"restaurant": "Pho Thuan Thanh",
+			"date": "2026-11-30",
+			"note": "Observed cockroach droppings in the dry goods storage area on the floor. Also observed dead and live German cockroaches in the back kitchen behind and near the reach-in cooler."
+		},
+		{
+			"restaurant": "Applebee's Neighborhood Grill & Bar",
+			"date": "2026-03-24",
+			"note": "Three live roaches in the rear kitchen area, in the server pass thru area, and next to the ice machine. Multiple dead roaches throughout the kitchen."
+		},
+		{
+			"restaurant": "Domino's Pizza",
+			"date": "2026-05-21",
+			"note": "There are multiple live roaches in the make line, prep, and ware wash area."
+		},
+		{
+			"restaurant": "Starbucks Coffee",
+			"date": "2026-07-01",
+			"note": "Following re-inspection, observed several fruit flies in display case crawling on various pastries and sandwiches. Fruit flies were observed across the seating area, resting on all walls of the facility, in bathrooms and in the back room near mop sink."
+		},
+		{
+			"restaurant": "Panera Bread Bakery-Café",
+			"date": "2026-04-28",
+			"note": "Observed many fruit flies in the dishwashing area. Observed fruit flies on the serving line with fruit flies inside of arugula in the reach-in cooler."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "Starbucks Coffee",
+			"address": "1939 N GILBERT RD MESA AZ 85203",
+			"inspections": 6,
+			"why": "Fruit flies kept coming back, and one visit found them crawling on pastries in the display case."
+		},
+		{
+			"restaurant": "Pizza Shack Slice House",
+			"address": "7145 E MAIN ST MESA AZ 85207",
+			"inspections": 6,
+			"why": "Sewage from an overflowing grease trap in January, and dead roaches on the floor in August."
+		},
+		{
+			"restaurant": "Pub-N-Grub",
+			"address": "2815 S ALMA SCHOOL RD MESA AZ 85210",
+			"inspections": 5,
+			"why": "Roaches in every life stage plus egg sacks in the kitchen, and lots of flies at the bar."
+		},
+		{
+			"restaurant": "OMG! Hookah",
+			"address": "1916 W BASELINE RD MESA AZ 85202",
+			"inspections": 7,
+			"why": "Live roaches under the bar sink and about a dozen small flies at three visits in a row."
+		},
+		{
+			"restaurant": "Z Convenience",
+			"address": "2114 W MAIN ST MESA AZ 85201",
+			"inspections": 4,
+			"why": "Rodent droppings under the mop sink and shelves at three visits, with fruit flies too."
+		},
+		{
+			"restaurant": "Tum Nak Thai",
+			"address": "2060 S POWER RD MESA AZ 85209",
+			"inspections": 4,
+			"why": "Dozens of live German roaches all over the kitchen."
+		},
+		{
+			"restaurant": "CVS Pharmacy",
+			"address": "305 E BROWN RD MESA AZ 85201",
+			"inspections": 4,
+			"why": "Several dozen rodent droppings in the backroom, found again two weeks later."
+		},
+		{
+			"restaurant": "Applebee's Neighborhood Grill & Bar",
+			"address": "2053 S ALMA SCHOOL RD MESA AZ 85210",
+			"inspections": 5,
+			"why": "Live and dead roaches in the kitchen at two visits two weeks apart."
+		},
+		{
+			"restaurant": "Pho Thuan Thanh",
+			"address": "502 S DOBSON RD MESA AZ 85202",
+			"inspections": 7,
+			"why": "Sewage backup in May, then live roaches and roach droppings in November."
+		},
+		{
+			"restaurant": "Domino's Pizza",
+			"address": "1145 S MESA DR MESA AZ 85210",
+			"inspections": 4,
+			"why": "Live roaches by the make line and prep area, still there three weeks later."
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"slug": "sacramento",
+	"name": "Sacramento",
+	"state": "CA",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 7663,
+	"restaurants": 3448,
+	"violations": 3616,
+	"pestShare": 0.023,
+	"score": 38,
+	"short": "Pests and closures show up now and then, and cold food and dirty hand sinks are everywhere.",
+	"summary": "Inspectors in Sacramento wrote up food at the wrong temperature in about one in six visits, and hand sinks in about one in nine. Pest problems came up in roughly 1 in 40 visits, and some places got shut down over them. A few spots also had sewage or no hot water.",
+	"worstNotes": [
+		{
+			"restaurant": "LOS INMORTALES",
+			"date": "2026-08-03",
+			"note": "Hot and cold water supply; Vermin and animal contamination; Hot and cold holding temperatures (result: CLOSED)"
+		},
+		{
+			"restaurant": "JIBEICHUAN RICE NOODLES & RAMEN",
+			"date": "2026-09-10",
+			"note": "Food in good condition, safe, and unadulterated; Vermin and animal contamination; Handwashing facilities; Hot and cold holding temperatures; Cooling methods (result: CLOSED)"
+		},
+		{
+			"restaurant": "SAVE MART SUPERMARKET #622",
+			"date": "2026-02-26",
+			"note": "Shellstock identification tags; Hot and cold water supply; Sewage and wastewater disposal; Hot and cold holding temperatures; Cooling methods (result: PASS)"
+		},
+		{
+			"restaurant": "LOS IMMORTALS TAQUERIA",
+			"date": "2026-10-05",
+			"note": "Hot and cold water supply; Vermin and animal contamination; Handwashing facilities (result: CLOSED)"
+		},
+		{
+			"restaurant": "SF SUPERMARKET",
+			"date": "2026-09-16",
+			"note": "Bare hand contact and glove use; Handwashing facilities; Food in good condition, safe, and unadulterated; Food contact surfaces cleaned and sanitized; Warewashing and sanitizing procedures; Vermin and animal contamination; Handwashing procedures; Hot and cold holding temperatures (result: CONDITIONAL PASS)"
+		},
+		{
+			"restaurant": "TACOS LOS TRES HERMANOS",
+			"date": "2026-10-23",
+			"note": "Vermin and animal contamination; Handwashing facilities; Food obtained from approved source (result: CLOSED)"
+		},
+		{
+			"restaurant": "MIMOSA HOUSE",
+			"date": "2026-08-26",
+			"note": "Warewashing and sanitizing procedures; Hot and cold water supply; Sewage and wastewater disposal; Cooling methods (result: CONDITIONAL PASS)"
+		},
+		{
+			"restaurant": "MAYA'S TAQUERIA",
+			"date": "2026-05-12",
+			"note": " (result: CONDITIONAL PASS)"
+		},
+		{
+			"restaurant": "ARBY'S",
+			"date": "2026-09-15",
+			"note": "Sewage and wastewater disposal; Hot and cold holding temperatures (result: CLOSED)"
+		},
+		{
+			"restaurant": "LOS INMORTALES TAQUERIA TRUXEL, INC",
+			"date": "2026-12-14",
+			"note": "Sewage and wastewater disposal; Hot and cold holding temperatures (result: CLOSED)"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "LA SUPERIOR SUPERMERCADOS",
+			"address": "4604 Franklin Blvd, Sacramento 95820-1116",
+			"inspections": 21,
+			"why": "Pests flagged in 9 inspections, and it was closed 3 times."
+		},
+		{
+			"restaurant": "SUPER TORTAS CHILANGAS",
+			"address": "5045 Franklin Blvd, Sacramento 95820-4731",
+			"inspections": 10,
+			"why": "Pests flagged in half its inspections, with 2 closures."
+		},
+		{
+			"restaurant": "MING DYNASTY SEAFOOD RESTARAUNT",
+			"address": "1211 Broadway, Sacramento 95818-2216",
+			"inspections": 8,
+			"why": "Closed all 4 times pests were flagged."
+		},
+		{
+			"restaurant": "LOS IMMORTALS TAQUERIA",
+			"address": "3131 Fruitridge Rd, Sacramento 95820-6308",
+			"inspections": 8,
+			"why": "Pests 4 times and a water supply problem, closed 4 times."
+		},
+		{
+			"restaurant": "PHO BAC HOA VIET",
+			"address": "6645 Stockton Blvd Ste 300, Sacramento 95823-1697",
+			"inspections": 10,
+			"why": "Pests flagged 4 times, and closed every time."
+		},
+		{
+			"restaurant": "BELAL MARKET",
+			"address": "2633 El Camino Ave, Sacramento 95821-5901",
+			"inspections": 8,
+			"why": "Pests flagged 4 times, and closed every time."
+		},
+		{
+			"restaurant": "BEST DONUTS AND ICE CREAM",
+			"address": "2501 Del Paso Blvd Ste A, Sacramento 95815-2561",
+			"inspections": 8,
+			"why": "Pests flagged in half its inspections, with 2 closures."
+		},
+		{
+			"restaurant": "SUMER NIGHTS",
+			"address": "2316 Watt Ave, Sacramento 95825-0621",
+			"inspections": 6,
+			"why": "Pests flagged 4 times out of 6, with 2 closures."
+		},
+		{
+			"restaurant": "ALL MART",
+			"address": "1340 Fulton Ave, Sacramento 95825-3604",
+			"inspections": 6,
+			"why": "Pests twice and food from an unapproved source twice."
+		},
+		{
+			"restaurant": "SUPER X MARKET",
+			"address": "2711 Fairfield St, Sacramento 95815-1602",
+			"inspections": 4,
+			"why": "Pests and water problems in every one of its 4 inspections."
+		}
+	]
+}

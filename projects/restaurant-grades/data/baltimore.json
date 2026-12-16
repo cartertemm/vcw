@@ -1,0 +1,129 @@
+{
+	"slug": "baltimore",
+	"name": "Baltimore",
+	"state": "MD",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-16",
+	"inspections": 7261,
+	"restaurants": 3464,
+	"violations": 29683,
+	"pestShare": 0.123,
+	"score": 70,
+	"short": "Roaches and mouse droppings show up in about one in eight reports, and some places got shut for it.",
+	"summary": "Baltimore inspectors keep writing up mouse and rodent droppings under shelves and in storage, plus dead and live roaches and flies in kitchens. A few places were closed for roaches or rodents, and others had no hot water. Lots of the other notes are about greasy build up, uncovered food and food stored on the floor.",
+	"worstNotes": [
+		{
+			"restaurant": "HIP HOP FISH AND CHICKEN",
+			"date": "2026-07-08",
+			"note": "OBSERVED LIVE ROACHES FALLING OUT FROM PAPER TOWEL DISPENSER IN PREP AREA. OBSERVED HOUSE FLIES IN KITCHEN AND PREP AREA."
+		},
+		{
+			"restaurant": "SABATINO'S RESTAURANT",
+			"date": "2026-10-21",
+			"note": "OBSERVED MANY DEAD COCKROACHES AND MULTIPLE LIVE JUVENILE COCKROACHES. ... OBSERVED BUILD UP AND COCKROACHES ON FLOORS THROUGHOUT KITCHEN AND BASEMENT."
+		},
+		{
+			"restaurant": "ROYAL FARMS #61",
+			"date": "2025-12-17",
+			"note": "OBSERVED A LIVE MOUSE, AS WELL AS DROPPINGS ON THE FLOOR UNDERNEATH SHELVING UNITS. OBSERVED GNATS FLYING AROUND THE COFFEE STATION."
+		},
+		{
+			"restaurant": "SLICE BRICK OVEN PIZZA & ICE CREAM",
+			"date": "2026-08-25",
+			"note": "OBSERVED FOUR LIVE COCKROACHES IN ALL STAGES OF LIFE. ... PER MY OBSERVATIONS, THE FACILITY HAD MULTIPLE LIVING COCKROACHES CRAWLING BEHIND THE SERVIDE COUNTER."
+		},
+		{
+			"restaurant": "7-ELEVEN",
+			"date": "2026-08-19",
+			"note": "OBSERVED JUVENILE COCKROACH CRAWLING ON THE FLOOR BEHIND THE FRONT COUNTER AND AONE ADULT ROACH CRAWLING NEAR THE FRONT EXIT DOOR. ... OBSERVED RODENT DROPPINGS ON THE MARKET SHELVES."
+		},
+		{
+			"restaurant": "COLD STONE CREAMERY",
+			"date": "2026-03-18",
+			"note": "OBSERVED MOUSE DROPPINGS ALONG THE PARAMETER OF THE FLOOR THROUGHOUT THE FACILITY, AND UNDER THE FRONT COUNTERS. DEAD MOUSE OBSERVED ON TRAP IN THE REAR, PREP AREA.."
+		},
+		{
+			"restaurant": "CHARMED KITCHEN",
+			"date": "2026-09-29",
+			"note": "OBSERVED TONS OF DEAD COCKROACHES ON THE STICKY TRAPS THROUGHOUT THE FACILITY, AS WELL AS ONE LIVE ONE."
+		},
+		{
+			"restaurant": "I BAR",
+			"date": "2026-07-21",
+			"note": "OBSERVED MOUSE DROPPINGS ON THE FLOOR THROUGHOUT THE FACILITY, AS WELL AS A DEAD MOUSE ON A STICKY TRAP IN THE DOWNSTAIRS UTILITY CLOSET."
+		},
+		{
+			"restaurant": "DODAH'S KITCHEN",
+			"date": "2026-07-06",
+			"note": "OBSERVED MOLD BUILD UP ON THE CHEESECAKE POTATO SALAD, COLLARD GREENS COOKED CAULIFLOWER STORED IN REFRIGERATOR NO HOT WATER IN THE FRONT HAND SINK"
+		},
+		{
+			"restaurant": "O'HARA'S IRISH PUB/CITY LINE BAR & GRILL",
+			"date": "2026-02-27",
+			"note": "THERE IS NO RUNNING HOT WATER AVAILABLE FOR THE KITCHEN OR WOMEN’S BATHROOM. THE FACILITY CANNOT PREPARE FOODS WITHOUT HOT WATER. BASEMENT PIPE BURSTED AND CANNOT PROVIDE HOT WATER FOR THE KITCHEN OR THE WOMEN’S BATHROOM. THIS FACILITY IS BEING CLOSED DUE TO NO HOT WATER."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "HIP HOP FISH AND CHICKEN",
+			"address": "2707 W COLD SPRING LN",
+			"inspections": 8,
+			"why": "Live roaches in March and July, some falling out of the paper towel dispenser, plus mouse droppings and flies."
+		},
+		{
+			"restaurant": "ROYAL FARMS #61",
+			"address": "3333 E FAYETTE ST",
+			"inspections": 8,
+			"why": "A live mouse and droppings got it shut in December, and flies and more droppings came back later."
+		},
+		{
+			"restaurant": "I BAR",
+			"address": "2118 MARYLAND AVE",
+			"inspections": 7,
+			"why": "Mouse or rodent droppings in nearly every visit, once with a dead mouse on a trap."
+		},
+		{
+			"restaurant": "O'HARA'S IRISH PUB/CITY LINE BAR & GRILL",
+			"address": "6506-10 BELAIR RD",
+			"inspections": 10,
+			"why": "A burst pipe left no hot water and a flooded basement, and it was closed for weeks."
+		},
+		{
+			"restaurant": "THE AVENUE KITCHEN AND BAR",
+			"address": "911 W 36TH ST",
+			"inspections": 5,
+			"why": "Rodent droppings through the kitchen on repeat visits, and it was closed in March."
+		},
+		{
+			"restaurant": "SLICE BRICK OVEN PIZZA & ICE CREAM",
+			"address": "503 BAYVIEW BLVD",
+			"inspections": 4,
+			"why": "Four live roaches in every life stage behind the counter, so it was closed."
+		},
+		{
+			"restaurant": "SABATINO'S RESTAURANT",
+			"address": "901 FAWN ST",
+			"inspections": 3,
+			"why": "Dead and baby roaches all over the kitchen and basement, and a customer found one in their pasta."
+		},
+		{
+			"restaurant": "7-ELEVEN",
+			"address": "5512 PARK HEIGHTS AVE",
+			"inspections": 5,
+			"why": "Dead roaches everywhere in August, then live ones and rodent droppings on the shelves."
+		},
+		{
+			"restaurant": "COLD STONE CREAMERY",
+			"address": "2500 BOSTON ST",
+			"inspections": 3,
+			"why": "Mouse droppings all over and a dead mouse on a trap, closed for rodents."
+		},
+		{
+			"restaurant": "CHARMED KITCHEN",
+			"address": "123 S CHESTER ST",
+			"inspections": 4,
+			"why": "Lots of dead roaches on the sticky traps and a live one, so it was closed for insects."
+		}
+	]
+}

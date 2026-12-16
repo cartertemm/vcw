@@ -1,0 +1,129 @@
+{
+	"slug": "columbus",
+	"name": "Columbus",
+	"state": "OH",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-15",
+	"inspections": 8415,
+	"restaurants": 3496,
+	"violations": 17112,
+	"pestShare": 0.039,
+	"score": 52,
+	"short": "Plenty of roaches and mice, and moldy ice machines turn up all over town.",
+	"summary": "Inspectors in Columbus found droppings, dead mice or roaches in about 1 in 20 inspections. Black mold in ice machines and soda guns came up again and again. A few places had live roaches by the dozen, and one fast food spot had sewage coming up out of every floor drain. Warm food and raw meat stored over ready to eat food were common too.",
+	"worstNotes": [
+		{
+			"restaurant": "SUBWAY",
+			"date": "2026-10-21",
+			"note": "Observed 20+ cockroaches of all life stages inside of prep top cooler lid. Observed 2 live adult female cockroaches, with egg sacs attached, on wall near walk-in cooler. Observed live cockroach under containers of food, within the prep top cooler."
+		},
+		{
+			"restaurant": "BURGER KING # 5970",
+			"date": "2026-11-19",
+			"note": "Observed sewage backing up from the floor drains throughout the facility as well as the mop sink. Observed sewage backup throughout the facility in the following areas: - sewage backing up from the floor drains under the food prep sink - mop sink - floor drains (walk in cooler, dry storage)"
+		},
+		{
+			"restaurant": "HUBERT'S POLISH KITCHEN",
+			"date": "2025-12-29",
+			"note": "Observed significant nesting activity as well as at least 3 live baby mice underneath back prep table. Mice are nesting inside of old deep fryer equipment box."
+		},
+		{
+			"restaurant": "THE MIX",
+			"date": "2026-07-07",
+			"note": "Between 6 and 10 dead mice on glue trap under wood pallet in kitchen that were exhibiting visual evidence of decomposition"
+		},
+		{
+			"restaurant": "DIRTY FRANK'S HOT DOG PALACE",
+			"date": "2026-07-10",
+			"note": "Approximately 15-20 live cockroach nymphs, juveniles, and adults coming in and out of damaged floor coving behind dishmachine"
+		},
+		{
+			"restaurant": "CHICAGO FISH AND CHICKEN",
+			"date": "2026-09-30",
+			"note": "At least 15 live cockroaches of various lifestages (adults, nymphs, and one roach with an egg sack protruding from the rear of its abdomen) behind left wood panel of doorway past handwashing sink. Very heavy fecal spotting was observed on the inside surfaces of the wood in this area."
+		},
+		{
+			"restaurant": "WCBC BINGO",
+			"date": "2026-11-10",
+			"note": "Initially observed 4 live cockroaches and 12 dead cockroaches on non food contact surfaces like unused equipment and the hand sink; however, after ... roaches were observed inside the soap dispenser at the hand sink and underneath the prep table with the can opener."
+		},
+		{
+			"restaurant": "PRIME ULTRA LOUNGE",
+			"date": "2026-10-28",
+			"note": "Observed maggots in the drink nozzle holder at the bar."
+		},
+		{
+			"restaurant": "REWIND BAR & GRILL",
+			"date": "2026-09-29",
+			"note": "Approximately 15+ live cockroaches of all life stages in kitchen between two-door cooler and wall of dry storage room. Roaches were observed entering/exiting extension coord junction box."
+		},
+		{
+			"restaurant": "EIGHT AND SAND",
+			"date": "2026-05-21",
+			"note": "Observed a dead rat in the basement that was decaying."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "SUBWAY",
+			"address": "6092 BOARDWALK ST",
+			"inspections": 7,
+			"why": "Mouse droppings and dead mice in May, then 20+ live cockroaches in the prep cooler in October."
+		},
+		{
+			"restaurant": "DIRTY FRANK'S HOT DOG PALACE",
+			"address": "248 S 4TH ST",
+			"inspections": 7,
+			"why": "Live roaches by the dozen in July, dozens of dead ones in December, and mold in the ice maker."
+		},
+		{
+			"restaurant": "COLUMBUS PIZZA KITCHEN & GYRO",
+			"address": "150 HUTCHINSON AVE",
+			"inspections": 7,
+			"why": "Flies on the food equipment, raw chicken over ready to eat food, and dead roaches in the closet."
+		},
+		{
+			"restaurant": "HUBERT'S POLISH KITCHEN",
+			"address": "59 SPRUCE ST 127 UNIT",
+			"inspections": 5,
+			"why": "Live baby mice nesting under the prep table."
+		},
+		{
+			"restaurant": "MARLOW'S CHEESESTEAKS NORTH MARKET",
+			"address": "59 SPRUCE ST",
+			"inspections": 4,
+			"why": "A live mouse, chewed up food and mouse droppings, inspection after inspection."
+		},
+		{
+			"restaurant": "FOXS BAGEL & DELI NORTH MARKET",
+			"address": "59 SPRUCE ST 111 UNIT",
+			"inspections": 4,
+			"why": "Mouse droppings by the grill and a dead mouse in a bin."
+		},
+		{
+			"restaurant": "CHICAGO FISH AND CHICKEN",
+			"address": "1565 E MAIN ST",
+			"inspections": 6,
+			"why": "15 or more live roaches behind a door panel, plus leaking sinks and uncovered raw food."
+		},
+		{
+			"restaurant": "REWIND BAR & GRILL",
+			"address": "1714 ZETTLER RD",
+			"inspections": 4,
+			"why": "Mold in the ice maker, a backed up drain, and 15+ live roaches."
+		},
+		{
+			"restaurant": "WCBC BINGO",
+			"address": "1242 DEMOREST RD",
+			"inspections": 7,
+			"why": "Live and dead roaches in the hand sink and soap dispenser."
+		},
+		{
+			"restaurant": "THE FEAST BUFFET",
+			"address": "2620 BETHEL RD",
+			"inspections": 6,
+			"why": "Mold in the ice machine on two visits, plus raw meat stored over cooked food."
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"slug": "tampa",
+	"name": "Tampa",
+	"state": "FL",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 6070,
+	"restaurants": 2932,
+	"violations": 19943,
+	"pestShare": 0.09,
+	"score": 70,
+	"short": "Lots of pest and emergency order problems, and a few places keep getting flagged.",
+	"summary": "Inspectors in Tampa kept flagging pests, sick workers and sewage or hot water problems. About 1 in 7 inspections had one of those, and 174 ended with an emergency order. A handful of places got flagged again and again, some with a closure order almost every visit.",
+	"worstNotes": [
+		{
+			"restaurant": "KONA GRILL",
+			"date": "2026-01-20",
+			"note": "Sewage and wastewater disposed properly"
+		},
+		{
+			"restaurant": "POPEYES CHICKEN & BISCUITS #93",
+			"date": "2026-02-09",
+			"note": "Sewage and wastewater disposed properly"
+		},
+		{
+			"restaurant": "LAQUINTA INN",
+			"date": "2026-04-08",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals... / Water source safe, hot (100°F) and cold under pressure"
+		},
+		{
+			"restaurant": "NUEVO ASADOS AL CARBON",
+			"date": "2026-11-16",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals... / Water source safe, hot (100°F) and cold under pressure"
+		},
+		{
+			"restaurant": "CHINA BUFFET",
+			"date": "2026-06-26",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals... / Water source safe, hot (100°F) and cold under pressure"
+		},
+		{
+			"restaurant": "TAQUERIA MEXICO LINDO",
+			"date": "2026-03-19",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals... / Water source safe, hot (100°F) and cold under pressure"
+		},
+		{
+			"restaurant": "SNOWROLLS",
+			"date": "2026-01-27",
+			"note": "Employee health knowledge; ill/symptomatic employee present / Water source safe, hot (100°F) and cold under pressure"
+		},
+		{
+			"restaurant": "FARANDULA PIZZA AND RESTAURANT",
+			"date": "2026-01-06",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals..."
+		},
+		{
+			"restaurant": "MEMO MODERN ITALIAN",
+			"date": "2026-02-10",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals... / Employee health knowledge; ill/symptomatic employee present"
+		},
+		{
+			"restaurant": "MOLLY MALONE'S IRISH PUB",
+			"date": "2026-08-12",
+			"note": "No presence or breeding of insects/rodents/pests; no live animals..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "FARANDULA PIZZA AND RESTAURANT",
+			"address": "4040 W WATERS AVE STE 108",
+			"inspections": 15,
+			"why": "Pests flagged in 14 of 15 inspections, with an emergency order each time."
+		},
+		{
+			"restaurant": "MEMO MODERN ITALIAN",
+			"address": "10103 MONTAGUE ST",
+			"inspections": 16,
+			"why": "Pests and sick workers came up again and again, with two emergency orders."
+		},
+		{
+			"restaurant": "MOLLY MALONE'S IRISH PUB",
+			"address": "304 E DAVIS BLVD STE E",
+			"inspections": 16,
+			"why": "Pests flagged 11 times in 16 inspections, with 11 emergency orders."
+		},
+		{
+			"restaurant": "FARANDULERO PIZZERIA",
+			"address": "9743 W HILLSBOROUGH AVE",
+			"inspections": 14,
+			"why": "Pests, sick workers and a sewage problem, with several emergency orders."
+		},
+		{
+			"restaurant": "LA VITANUOVA SPORTS BAR AND GRILL",
+			"address": "8502 N ARMENIA AVE STE 1H",
+			"inspections": 10,
+			"why": "Pests turned up in 8 of 10 inspections."
+		},
+		{
+			"restaurant": "TONY'S BBQ RESTAURANT",
+			"address": "8206 W WATERS AVE #116",
+			"inspections": 9,
+			"why": "Pests flagged 6 times in 9 inspections, all with emergency orders."
+		},
+		{
+			"restaurant": "RACHELS PLACE",
+			"address": "10061 W HILLSBOROUGH AVE",
+			"inspections": 9,
+			"why": "Six emergency orders in 9 inspections."
+		},
+		{
+			"restaurant": "ROUEN THAI RESTAURANT",
+			"address": "3324 W GANDY BLVD",
+			"inspections": 8,
+			"why": "Pests flagged 5 times in 8 inspections."
+		},
+		{
+			"restaurant": "POPEYES LOUISIANA KITCHEN 4723",
+			"address": "2201 E HILLSBOROUGH AVE",
+			"inspections": 9,
+			"why": "Pests flagged in 8 of 9 inspections."
+		},
+		{
+			"restaurant": "TASTY MEDITERRANEAN GRILL",
+			"address": "6178 GUNN HWY",
+			"inspections": 8,
+			"why": "Pests and 4 emergency orders in 8 inspections."
+		}
+	]
+}

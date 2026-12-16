@@ -1,0 +1,129 @@
+{
+	"slug": "los-angeles",
+	"name": "Los Angeles",
+	"state": "CA",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-09-30",
+	"inspections": 7057,
+	"restaurants": 5528,
+	"violations": 30867,
+	"pestShare": 0.146,
+	"score": 70,
+	"short": "Roughly 1 in 5 inspections turned up pests, a suspended permit or a major health risk.",
+	"summary": "Inspectors in Los Angeles flagged bugs, rodents or other animals in about 1 in 7 inspections. Suspended permits and \"multiple major critical violations\" showed up in a good number more. The usual smaller stuff was dirty floors, worn equipment, grimy surfaces and plumbing problems.",
+	"worstNotes": [
+		{
+			"restaurant": "EL CHINANTECO MEXICAN GRILL",
+			"date": "2026-06-15",
+			"note": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED; HOT AND COLD WATER AVAILABLE (score 54)"
+		},
+		{
+			"restaurant": "DIPLOMAT RESTAURANT",
+			"date": "2026-06-10",
+			"note": "SEWAGE AND WASTEWATER PROPERLY DISPOSED; NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED (score 60)"
+		},
+		{
+			"restaurant": "LA ZONA ROSA DE TIBERIOS",
+			"date": "2026-07-24",
+			"note": "PERMIT SUSPENDED, REVOKED, OR MODIFIED; NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PROPER COOLING METHODS (score 60)"
+		},
+		{
+			"restaurant": "FIRSTBORN",
+			"date": "2026-09-24",
+			"note": "MULTIPLE MAJOR CRITICAL VIOLATIONS / INCREASED RISK TO PUBLIC HEALTH; PERMIT SUSPENDED, REVOKED, OR MODIFIED (score 61)"
+		},
+		{
+			"restaurant": "CHARLIE'S BEST BURGERS ELA",
+			"date": "2026-03-23",
+			"note": "SEWAGE AND WASTEWATER PROPERLY DISPOSED; NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED (score 62)"
+		},
+		{
+			"restaurant": "BROT DONER",
+			"date": "2026-09-01",
+			"note": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED; IMPOUNDMENT/VOLUNTARY CONDEM AND DISPOSE (VC&D)/SAMPLING (score 62)"
+		},
+		{
+			"restaurant": "TILA'S KITCHEN",
+			"date": "2026-04-23",
+			"note": "NOTIFICATION OF INTENT TO SUSPEND; MULTIPLE MAJOR CRITICAL VIOLATIONS / INCREASED RISK TO PUBLIC HEALTH; PERMIT SUSPENDED, REVOKED, OR MODIFIED (score 63)"
+		},
+		{
+			"restaurant": "LA MEXICANA MEAT MARKET",
+			"date": "2026-07-10",
+			"note": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED; FOOD SEPARATED AND PROTECTED (score 63)"
+		},
+		{
+			"restaurant": "BIRIYANI KABOB HOUSE",
+			"date": "2026-03-12",
+			"note": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED; PROPER COOLING METHODS (score 64)"
+		},
+		{
+			"restaurant": "TAQUERIA LA NARANJA",
+			"date": "2026-07-13",
+			"note": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT; PERMIT SUSPENDED, REVOKED, OR MODIFIED; PROPER HOT AND COLD HOLDING TEMPERATURES (score 64)"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "KOREAN BBQ HOUSE",
+			"address": "123 S ONIZUKA ST # 302",
+			"inspections": 3,
+			"why": "Three inspections in a row with pest or major violations, and a score as low as 80."
+		},
+		{
+			"restaurant": "A&S LIQUOR MARKET",
+			"address": "3088 W PICO BLVD",
+			"inspections": 3,
+			"why": "Pest and permit problems came up again and again."
+		},
+		{
+			"restaurant": "QIN WEST CHINESE CUISINE",
+			"address": "727 N BROADWAY STE 111",
+			"inspections": 3,
+			"why": "Inspected three times in under three weeks, scoring 75 at the worst."
+		},
+		{
+			"restaurant": "CHINA FOOD EXPRESS #1",
+			"address": "3320 W 8TH ST",
+			"inspections": 3,
+			"why": "Repeat pest and major violations across three visits."
+		},
+		{
+			"restaurant": "LOS PETATES RESTAURANT",
+			"address": "6116 1/2 E WHITTIER BLVD",
+			"inspections": 2,
+			"why": "Both inspections had serious violations, one month apart."
+		},
+		{
+			"restaurant": "THE GOLDFISH @STICKY RICE HIGHLAND PARK",
+			"address": "5043 YORK BLVD",
+			"inspections": 3,
+			"why": "A score of 70 with pests and a suspended permit."
+		},
+		{
+			"restaurant": "MEIZHOU DONGPO",
+			"address": "10250 SANTA MONICA BLVD #200A",
+			"inspections": 3,
+			"why": "Three inspections in two months with serious violations."
+		},
+		{
+			"restaurant": "PIZZERIA VIVOLI",
+			"address": "7994 SUNSET BLVD",
+			"inspections": 2,
+			"why": "Serious violations showed up on both visits, and the worst score was 71."
+		},
+		{
+			"restaurant": "RALPHS MARKET #289",
+			"address": "5601 WILSHIRE BLVD",
+			"inspections": 9,
+			"why": "Nine inspections on file, with serious violations flagged repeatedly."
+		},
+		{
+			"restaurant": "THAI BBQ HOLLYWOOD",
+			"address": "5324 HOLLYWOOD BLVD",
+			"inspections": 3,
+			"why": "Serious violations on three visits in two months."
+		}
+	]
+}

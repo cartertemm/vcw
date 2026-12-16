@@ -1,0 +1,129 @@
+{
+	"slug": "seattle",
+	"name": "Seattle",
+	"state": "WA",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 8811,
+	"restaurants": 4667,
+	"violations": 7823,
+	"pestShare": 0.051,
+	"score": 46,
+	"short": "About one in eighteen inspections turned up pests, bad drains, or food from sketchy sources.",
+	"summary": "Seattle inspectors mostly wrote up cold food, missing sanitizer, and handwashing sinks. Pests or entry points for them showed up in roughly 1 in 20 inspections. A handful of places had backed up drains, bad water or ice, or food from unapproved sources.",
+	"worstNotes": [
+		{
+			"restaurant": "INDO FUSION RESTAURANT AND BAR",
+			"date": "2026-08-11",
+			"note": "0300 - Proper ill worker and conditional employee practices; no ill workers present; proper reporting of illness"
+		},
+		{
+			"restaurant": "TAQUERIA LA FLAMA",
+			"date": "2025-12-26",
+			"note": "4500 - Sewage, wastewater properly disposed; 0800 - Water supply, ice from approved source"
+		},
+		{
+			"restaurant": "BILLIARD HOANG/POOL HALL",
+			"date": "2026-01-14",
+			"note": "3200 - Insects, rodents, animals not present; entrance controlled; 0700 - Food obtained from approved source"
+		},
+		{
+			"restaurant": "LUCIANA'S MARKET",
+			"date": "2026-04-03",
+			"note": "1000 - Food in good condition, safe and unadulterated; approved additives; 0700 - Food obtained from approved source"
+		},
+		{
+			"restaurant": "ALPHA CHI OMEGA",
+			"date": "2026-12-10",
+			"note": "4500 - Sewage, wastewater properly disposed; 1000 - Food in good condition, safe and unadulterated; approved additives"
+		},
+		{
+			"restaurant": "MOMO KING (KC827)",
+			"date": "2026-01-08",
+			"note": "0800 - Water supply, ice from approved source"
+		},
+		{
+			"restaurant": "CALLED A CHICKEN",
+			"date": "2026-01-28",
+			"note": "4500 - Sewage, wastewater properly disposed; 3200 - Insects, rodents, animals not present; entrance controlled"
+		},
+		{
+			"restaurant": "BOK A BOK CHICKEN/NEUMO'S",
+			"date": "2026-09-01",
+			"note": "3200 - Insects, rodents, animals not present; entrance controlled; 4500 - Sewage, wastewater properly disposed"
+		},
+		{
+			"restaurant": "BLUWATER LESCHI",
+			"date": "2026-10-16",
+			"note": "4500 - Sewage, wastewater properly disposed; 3200 - Insects, rodents, animals not present; entrance controlled"
+		},
+		{
+			"restaurant": "MARUTA SHOTEN",
+			"date": "2026-09-30",
+			"note": "3200 - Insects, rodents, animals not present; entrance controlled"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "ANGRY BEAVER",
+			"address": "8412 GREENWOOD AVE N",
+			"inspections": 3,
+			"why": "Three visits, and all of them found pests. Two came a day apart in late October."
+		},
+		{
+			"restaurant": "Aamrai Restaurant",
+			"address": "1802 BELLEVUE AVE",
+			"inspections": 5,
+			"why": "Pest problems on three of five visits, plus cooling and handwashing trouble."
+		},
+		{
+			"restaurant": "TACO CITY TAQUERIA",
+			"address": "5212 RAINIER AVE S",
+			"inspections": 6,
+			"why": "Pest problems on three of six visits, with a long list of other problems in August."
+		},
+		{
+			"restaurant": "SHARIF GROCERY & HALAL",
+			"address": "8334 RAINIER AVE S, 101",
+			"inspections": 5,
+			"why": "Pest problems on three of five visits, and one visit had nine violations."
+		},
+		{
+			"restaurant": "MARUTA SHOTEN",
+			"address": "1024 S BAILEY ST",
+			"inspections": 4,
+			"why": "A September visit had nine violations including pests, and a June visit had pests too."
+		},
+		{
+			"restaurant": "SAIGON VIETNAM DELI",
+			"address": "1200 S JACKSON ST, E",
+			"inspections": 4,
+			"why": "Pest problems on two visits in November, and the first one had nine violations."
+		},
+		{
+			"restaurant": "BANGRAK MARKET",
+			"address": "2319 2ND AVE",
+			"inspections": 4,
+			"why": "Pest problems on two of four visits, each with a pile of other problems."
+		},
+		{
+			"restaurant": "CRAWFISH HOTPOT",
+			"address": "9447 RAINIER AVE S",
+			"inspections": 6,
+			"why": "Pest problems on two of six visits, plus cooling and handwashing trouble."
+		},
+		{
+			"restaurant": "SOUTH PARK CHEVRON",
+			"address": "8819 14TH AVE S",
+			"inspections": 2,
+			"why": "Pest problems on both visits, and the August one had nine violations."
+		},
+		{
+			"restaurant": "LIL WOODYS",
+			"address": "2040 NW MARKET ST",
+			"inspections": 4,
+			"why": "Pest problems on two visits in two weeks, and the first one had seven violations."
+		}
+	]
+}

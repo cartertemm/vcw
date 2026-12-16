@@ -1,0 +1,129 @@
+{
+	"slug": "fresno",
+	"name": "Fresno",
+	"state": "CA",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-15",
+	"inspections": 6814,
+	"restaurants": 2975,
+	"violations": 14280,
+	"pestShare": 0.044,
+	"score": 54,
+	"short": "Lots of roach and rodent findings, a few closures, and plenty of cold food and no soap.",
+	"summary": "Fresno inspectors keep writing up cold food, missing soap and paper towels, and no sanitizer. Roaches and rodent droppings show up in a steady stream, and several places were told to close for infestations. A few spots also had no hot water or sewage backing up from drains.",
+	"worstNotes": [
+		{
+			"restaurant": "The Rose",
+			"date": "2026-12-10",
+			"note": "* OBSERVED MULTIPLE ROACHES IN ALL STAGES OF LIFE CYCLE BEHIND, UNDERNEATH AND SURROUNDING THE DISHWASHER. FACILITY IS ORDERED TO CLOSE DUE TO THIS VIOLATION. ... FACILITY IS ORDERED TO CLOSE DUE TO A COCKROACH INFESTATION. ..."
+		},
+		{
+			"restaurant": "Curry House",
+			"date": "2026-07-22",
+			"note": "Observed roaches of different stages of life at the bar and observed roach frass inside the cabinets. ... **Facility is hereby ordered closed due to roach infestation. ..."
+		},
+		{
+			"restaurant": "Taqueria El Charrito",
+			"date": "2026-07-13",
+			"note": "LIVE AND DEAD ROACHES WERE OBSERVED THROUGHOUT THE FACILITY. ROACHES IN DIFFERENT LIFE STAGES WERE OBSERVED. ROACH EGGS AND DROPPINGS WERE OBSERVED. ... HOUSEHOLD ‘RAID BUG KILLER’ WAS OBSERVED INSIDE THE FACILITY."
+		},
+		{
+			"restaurant": "Easton Market",
+			"date": "2026-07-28",
+			"note": "Observed rodent droppings throughout the facility and signs of torn food packages and toilet paper. The facility was ordered to close to control the rodent infestation, ..."
+		},
+		{
+			"restaurant": "Lewis Market",
+			"date": "2026-12-02",
+			"note": "1. OBSERVED NO HOT WATER IN THE FACILITY. PROVIDE HOT WATER. ... 1. OBSERVED A DEAD MICE AND RODENT DROPPINGS THROUGHOUT THE FACILITY. CLEAN THE DEAD MICE AND RODENT DROPPINGS THROUGHOUT THE FACILITY."
+		},
+		{
+			"restaurant": "La Granja Meat and Seafood",
+			"date": "2026-12-01",
+			"note": "No hot water available at this the facility. ... Heavy rodent dropping was observed throughout the facility. At the meat counter, it was observed in the unused meat display, under the counters along the coving."
+		},
+		{
+			"restaurant": "Triangle Drive In",
+			"date": "2026-11-16",
+			"note": "The 3-compartment ware washing sink drain is clogged, water is backing up onto the floor ... Observed several monitoring traps with many cockroaches in different life stages, pest control receipts were not available onsite"
+		},
+		{
+			"restaurant": "Seoul Meat Co",
+			"date": "2026-07-01",
+			"note": "HAVE FACILITY TREATED FOR MAJOR FLY PRESENCE, FLIES WERE TOO NUMEROUS TO COUNT, FLIES WERE COVERING MOST AREAS AT THE BACK DOOR ENTRANCE, A MAGGOT WAS OBSERVED ON THE FLOOR IN BACK, ..."
+		},
+		{
+			"restaurant": "Kawaii Sea Cafe",
+			"date": "2026-10-01",
+			"note": "There was a large container with uncooked rice which was contaminated by small insects. Staff discarded ~25 lbs. of rice. ... Observed roaches of differing life stages in a container with onions."
+		},
+		{
+			"restaurant": "Domino's Pizza",
+			"date": "2026-01-16",
+			"note": "There is sewage backup from the floor drain adjacent to the 3 comp sink when water is released from the 3 compartment sink. Plumbing services were called and scheduled for 5-7pm the same day."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "CURRY HOUSE",
+			"address": "7735 N BLACKSTONE AVE, FRESNO, CA 93720",
+			"inspections": 14,
+			"why": "Roaches in every stage, closed for infestation, and 12 inspections with pest notes."
+		},
+		{
+			"restaurant": "THE ROSE",
+			"address": "820 VAN NESS, FRESNO, CA 93721",
+			"inspections": 6,
+			"why": "Closed for a roach infestation in December, then live and dead roaches again the next day."
+		},
+		{
+			"restaurant": "PARAMHANS RESTAURANT & CATERING",
+			"address": "4277 N WEST, FRESNO, CA 93705",
+			"inspections": 7,
+			"why": "Closed for rodent infestation in April, later a live rodent on a trap and dead roaches in an electrical panel."
+		},
+		{
+			"restaurant": "LOS PANCHOS MEXICAN RESTAURANT",
+			"address": "1000 FULTON, FRESNO, CA 93721",
+			"inspections": 4,
+			"why": "Live and dead cockroaches in several spots plus rodent droppings under the bar."
+		},
+		{
+			"restaurant": "THE PUNJABI DHABA",
+			"address": "3767 S GOLDEN STATE, FRESNO, CA 93725",
+			"inspections": 5,
+			"why": "Rodent droppings in dry storage and repeat pest notes across five inspections."
+		},
+		{
+			"restaurant": "EASTON MARKET",
+			"address": "5815 S ELM, FRESNO, CA 93706",
+			"inspections": 5,
+			"why": "Rodent droppings everywhere, chewed packages, and told to close."
+		},
+		{
+			"restaurant": "ARSHAK'S CATERING",
+			"address": "103 N BROADWAY ST, FRESNO, CA 93701",
+			"inspections": 3,
+			"why": "Roaches in all life stages all over the mobile unit, found twice."
+		},
+		{
+			"restaurant": "LEWIS MARKET",
+			"address": "2301 E LEWIS, FRESNO, CA 93701",
+			"inspections": 2,
+			"why": "Dead mice and droppings throughout, with no hot water or soap."
+		},
+		{
+			"restaurant": "TAQUERIA EL CHARRITO",
+			"address": "4295 N FIRST ST, FRESNO, CA 93726",
+			"inspections": 4,
+			"why": "Live and dead roaches throughout, with eggs and droppings, and still live ones two days later."
+		},
+		{
+			"restaurant": "FRESHCO FOOD CENTER",
+			"address": "3750 W SHIELDS, FRESNO, CA 93722",
+			"inspections": 5,
+			"why": "Rodent droppings on warehouse shelves in four inspections in a row."
+		}
+	]
+}

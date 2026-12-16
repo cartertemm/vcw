@@ -1,0 +1,129 @@
+{
+	"slug": "san-diego",
+	"name": "San Diego",
+	"state": "CA",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 14054,
+	"restaurants": 6666,
+	"violations": 20311,
+	"pestShare": 0.092,
+	"score": 62,
+	"short": "About one inspection in ten flags rodents, bugs or birds, and a few places got shut down by impoundment.",
+	"summary": "San Diego inspectors write down standard violation codes, not notes. The pest code (rodents, insects, birds or animals) shows up in about 9% of inspections, and sewage problems and impoundments pop up now and then. Food held at the wrong temperature and dirty food surfaces are the usual complaints on top of that.",
+	"worstNotes": [
+		{
+			"restaurant": "701 FIFTH AVENUE LLC",
+			"date": "2026-10-26",
+			"note": "22. Sewage & wastewater properly disposed; 23. No rodents, insects, birds or animals"
+		},
+		{
+			"restaurant": "MATCHA CAFE MAIKO SAN DIEGO",
+			"date": "2026-11-02",
+			"note": "23. No rodents, insects, birds or animals; Impoundment"
+		},
+		{
+			"restaurant": "CHINS SZECHWAN",
+			"date": "2026-08-26",
+			"note": "23. No rodents, insects, birds or animals; Impoundment"
+		},
+		{
+			"restaurant": "CHINS SZECHWAN",
+			"date": "2026-08-19",
+			"note": "23. No rodents, insects, birds or animals; Impoundment"
+		},
+		{
+			"restaurant": "MIISHIEN",
+			"date": "2026-05-29",
+			"note": "22. Sewage & wastewater properly disposed; 23. No rodents, insects, birds or animals"
+		},
+		{
+			"restaurant": "MIISHIEN",
+			"date": "2026-06-13",
+			"note": "22. Sewage & wastewater properly disposed"
+		},
+		{
+			"restaurant": "BANH MI HOI AN",
+			"date": "2026-05-18",
+			"note": "23. No rodents, insects, birds or animals"
+		},
+		{
+			"restaurant": "MATCHA CAFE MAIKO SAN DIEGO",
+			"date": "2026-04-30",
+			"note": "Impoundment"
+		},
+		{
+			"restaurant": "TOASTED",
+			"date": "2026-10-09",
+			"note": "23. No rodents, insects, birds or animals"
+		},
+		{
+			"restaurant": "FRESH GARDEN MARKET",
+			"date": "2026-05-04",
+			"note": "23. No rodents, insects, birds or animals"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "701 FIFTH AVENUE LLC",
+			"address": "701 5TH AVE, SAN DIEGO, CA 92101-6917",
+			"inspections": 36,
+			"why": "Pest violation in 10 inspections, plus a sewage violation."
+		},
+		{
+			"restaurant": "TOASTED",
+			"address": "12925 EL CAMINO REAL, SAN DIEGO, CA 92130",
+			"inspections": 15,
+			"why": "Pest violation in 10 of 15 inspections."
+		},
+		{
+			"restaurant": "ISTANBUL DONER KEBAB",
+			"address": "950 06TH AVE, SUITE# C, SAN DIEGO, CA 92101-5231",
+			"inspections": 15,
+			"why": "Pest violation 7 times and a sewage violation."
+		},
+		{
+			"restaurant": "FRESH GARDEN MARKET",
+			"address": "4291 MARKET ST, SAN DIEGO, CA 92102",
+			"inspections": 11,
+			"why": "Pest violation in 8 of 11 inspections."
+		},
+		{
+			"restaurant": "BANH MI HOI AN",
+			"address": "3145 ROSECRANS ST A, SAN DIEGO, CA 92110-4831",
+			"inspections": 12,
+			"why": "Pest violation 7 times and an impoundment."
+		},
+		{
+			"restaurant": "MATCHA CAFE MAIKO SAN DIEGO",
+			"address": "8072 CLAIREMONT MESA BLVD, SAN DIEGO, CA 92111-1615",
+			"inspections": 12,
+			"why": "Impounded 3 times and flagged for pests 4 times."
+		},
+		{
+			"restaurant": "CHINS SZECHWAN",
+			"address": "15721 BERNARDO HEIGHTS PKWY, SAN DIEGO, CA 92128",
+			"inspections": 10,
+			"why": "Pests flagged 4 times and 2 impoundments."
+		},
+		{
+			"restaurant": "MIISHIEN",
+			"address": "4690 CONVOY ST, SUITE# 108, SAN DIEGO, CA 92111",
+			"inspections": 12,
+			"why": "Sewage problems twice and pests 3 times."
+		},
+		{
+			"restaurant": "BREAK POINT",
+			"address": "939 GARNET AVE, SAN DIEGO, CA 92109",
+			"inspections": 11,
+			"why": "Pest violation 6 times and a sewage violation."
+		},
+		{
+			"restaurant": "OSTERIA PANEVINO",
+			"address": "722 05TH AVE, SAN DIEGO, CA 92101",
+			"inspections": 12,
+			"why": "Pests flagged 4 times and a sewage violation."
+		}
+	]
+}

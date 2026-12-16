@@ -1,0 +1,129 @@
+{
+	"slug": "miami",
+	"name": "Miami",
+	"state": "FL",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 10632,
+	"restaurants": 5246,
+	"violations": 50278,
+	"pestShare": 0.109,
+	"score": 70,
+	"short": "About one in nine inspections hit pest trouble, and emergency closure orders pile up.",
+	"summary": "Miami inspectors flagged pests in roughly one of every nine inspections, and a good number of places got emergency orders that they then failed to fix on the callback. Sick workers, bad plumbing and unsafe food sources show up a lot too. Dirty food surfaces and sinks without supplies are everywhere.",
+	"worstNotes": [
+		{
+			"restaurant": "PACK SUPERMARKET",
+			"date": "2026-03-20",
+			"note": "Employee health knowledge; ill/symptomatic employee present | Water source safe, hot (100°F) and cold under pressure | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "BAGEL EXPRESS",
+			"date": "2026-08-31",
+			"note": "Approved source | Employee health knowledge; ill/symptomatic employee present | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "LA BODEGA RESTAURANT",
+			"date": "2026-02-25",
+			"note": "Approved source (x3) | Employee health knowledge; ill/symptomatic employee present | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "Q' ONDA TAQUERIA",
+			"date": "2026-09-03",
+			"note": "Approved source (x2) | Water source safe, hot (100°F) and cold under pressure | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "TACOLOGY",
+			"date": "2026-05-15",
+			"note": "Approved source (x2) | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "DICRESPO",
+			"date": "2026-03-11",
+			"note": "Approved source (x4) | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "CHONG'S CHINESE REST",
+			"date": "2026-06-23",
+			"note": "Approved source | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "CHINA EXPRESS",
+			"date": "2026-09-16",
+			"note": "Plumbing installed and maintained; mop sink; water filters; backflow prevention | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "CAFE RUYI",
+			"date": "2026-04-14",
+			"note": "Approved source | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		},
+		{
+			"restaurant": "BAGEL EXPRESS",
+			"date": "2026-11-05",
+			"note": "Plumbing installed and maintained; mop sink; water filters; backflow prevention | No presence or breeding of insects/rodents/pests; no live animals, outer openings protected from insects/pests, rodent proof."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "PACK SUPERMARKET",
+			"address": "8235 NE 2 AVE",
+			"inspections": 9,
+			"why": "Pests in 8 of 9 inspections, with two emergency orders, sick worker and water problems."
+		},
+		{
+			"restaurant": "BAGEL EXPRESS",
+			"address": "11616 SW 88 ST",
+			"inspections": 8,
+			"why": "Pests every visit, sick workers flagged, and emergency orders that were not fixed on callback."
+		},
+		{
+			"restaurant": "LA BODEGA RESTAURANT",
+			"address": "13774 SW 88 ST",
+			"inspections": 8,
+			"why": "Pests every visit, sick workers flagged on most of them, and an emergency order."
+		},
+		{
+			"restaurant": "Q' ONDA TAQUERIA",
+			"address": "10575 SW 109 CT",
+			"inspections": 10,
+			"why": "Pests in 6 of 10 inspections, plus unsafe water and food source flags."
+		},
+		{
+			"restaurant": "CHINA EXPRESS",
+			"address": "5301 NE 2 AVE",
+			"inspections": 8,
+			"why": "Pests every visit and an emergency order that was not fixed."
+		},
+		{
+			"restaurant": "TACOLOGY",
+			"address": "700 SOUTH MIAMI AVE #423 A",
+			"inspections": 8,
+			"why": "Pests in 5 of 8 inspections and an emergency order that failed three callbacks."
+		},
+		{
+			"restaurant": "CHONG'S CHINESE REST",
+			"address": "1164 W FLAGLER ST",
+			"inspections": 6,
+			"why": "Pests every visit and an emergency order that failed two callbacks."
+		},
+		{
+			"restaurant": "LA BRASA KENDALL",
+			"address": "10855 SW 72 ST UNIT 60",
+			"inspections": 7,
+			"why": "Pests every visit and water problems on every one."
+		},
+		{
+			"restaurant": "DICRESPO",
+			"address": "13772 SW 152ND ST",
+			"inspections": 6,
+			"why": "Pests in 4 of 6 inspections and emergency orders in March and November."
+		},
+		{
+			"restaurant": "CAFE RUYI",
+			"address": "5300 NW 7 AVE",
+			"inspections": 6,
+			"why": "Pests in 5 of 6 inspections and two emergency orders."
+		}
+	]
+}

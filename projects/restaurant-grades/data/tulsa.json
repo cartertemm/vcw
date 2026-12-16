@@ -1,0 +1,129 @@
+{
+	"slug": "tulsa",
+	"name": "Tulsa",
+	"state": "OK",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 4382,
+	"restaurants": 3323,
+	"violations": 29296,
+	"pestShare": 0.048,
+	"score": 61,
+	"short": "Almost every report is full of dirty equipment, and about one in ten has roaches, mice or no hot water.",
+	"summary": "Tulsa inspectors write long notes, and most of them are about buildup on equipment, floors and ceiling vents. Roaches and mouse droppings come up in roughly one report in twenty, with a few places seeing live roaches on food surfaces. Mold in ice machines, moldy food and no hot water at hand sinks show up a lot too.",
+	"worstNotes": [
+		{
+			"restaurant": "TACO BUENO",
+			"date": "2026-06-17",
+			"note": "Multiple live cock roaches (Baby-adult), grasshoppers, and flies observed throughout front kitchen area. ... Facility opted to voluntarily close until facility can deep clean ... Interior and exterior of equipment throughout facility observed dirty with build up, dead mouse, food waste, dead cockroaches."
+		},
+		{
+			"restaurant": "PEI WEI ASIAN DINER",
+			"date": "2026-06-10",
+			"note": "Multiple live roaches observed on food and non food contact surfaces. NOTE: Roaches of multiple life cycles (Larval stages through adulthood) observed crawling in and out of walls and in and out of wok system."
+		},
+		{
+			"restaurant": "REGAL WARREN BROKEN ARROW",
+			"date": "2026-01-12",
+			"note": "Inadequate pest control; significant mouse droppings, dead lizards, crickets, beetles, etc observed in and around candy store room and single service item boxes."
+		},
+		{
+			"restaurant": "DEEP POCKETS BILLARD BAR & BISTRO",
+			"date": "2026-05-29",
+			"note": "Live mouse observed in dry storage room. NOTE: Mouse droppings found on opened packages of napkins and near opened package of single service trays on dry storage rack; napkins and single service trays discarded--confirmed mouse urine on napkins with blue light."
+		},
+		{
+			"restaurant": "TULMART DISCOUNT STORE",
+			"date": "2026-03-04",
+			"note": "multiple chip product in center storage of food display area stored in mice droppings and evidence of product eaten into by mice with shreds of paper from eaten products and chip waste"
+		},
+		{
+			"restaurant": "88 BAO BAO AND NOODLES",
+			"date": "2026-11-24",
+			"note": "Interior of ice machine observed with heavy mold-like growth with water dripping off mold-like growth and onto ice."
+		},
+		{
+			"restaurant": "TACO BUENO",
+			"date": "2026-06-15",
+			"note": "6-7 live roaches and multiple dead roaches observed behind make table unit and rolling cabinet near main prep line, and behind main cookline equipment."
+		},
+		{
+			"restaurant": "LA HUERTA GRILL",
+			"date": "2026-11-05",
+			"note": "Dead cockroaches and traps with live/dead cockroaches observed on various surfaces."
+		},
+		{
+			"restaurant": "BIN 35 BISTRO",
+			"date": "2026-10-15",
+			"note": "Live mouse observed running away in dry storage.// Multiple fruit flies observed throughout facility landing on food and non food contact surfaces."
+		},
+		{
+			"restaurant": "DOLLAR GENERAL STORE #8006",
+			"date": "2026-10-15",
+			"note": "heavy buildup of pellets, possibly rat/mice feces in corners of stairs and upstairs areas."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "TACO BUENO",
+			"address": "546 PLAZA CT SAND SPRINGS, OK 74063",
+			"inspections": 5,
+			"why": "Live roaches in two visits in June, plus mold in the ice machine and no hot water at a hand sink."
+		},
+		{
+			"restaurant": "PEI WEI ASIAN DINER",
+			"address": "5954 S YALE AVE S TULSA, OK 74135",
+			"inspections": 3,
+			"why": "Roaches of every age crawling in the walls and the wok area."
+		},
+		{
+			"restaurant": "BROOKSIDE BY DAY",
+			"address": "3313 S PEORIA S TULSA, OK 74105",
+			"inspections": 3,
+			"why": "Live roach, dead roaches and a dead mouse across three inspections."
+		},
+		{
+			"restaurant": "MEMORIES OF JAPAN",
+			"address": "2409 W KENOSHA ST W BROKEN ARROW, OK 74012",
+			"inspections": 3,
+			"why": "Dead roaches on shelves and in the make table on two separate visits."
+		},
+		{
+			"restaurant": "EL AREPASO",
+			"address": "8036 S YALE AVE S SPC 8036 TULSA, OK 74136",
+			"inspections": 3,
+			"why": "A live roach, plus eggs with droppings on them stored with other eggs."
+		},
+		{
+			"restaurant": "BIN 35 BISTRO",
+			"address": "3509 S PEORIA S STE 110 TULSA, OK 74105",
+			"inspections": 2,
+			"why": "A live mouse in dry storage and fruit flies landing on food."
+		},
+		{
+			"restaurant": "BRAVOS AUTHENTIC MEXICAN CUISINE",
+			"address": "6104 E 71ST ST E STE 23 TULSA, OK 74136",
+			"inspections": 2,
+			"why": "A live mouse on a trap and fresh droppings on the dry storage shelf."
+		},
+		{
+			"restaurant": "DEEP POCKETS BILLARD BAR & BISTRO",
+			"address": "7822 W PARKWAY BLVD W SAND SPRINGS, OK 74063",
+			"inspections": 1,
+			"why": "A live mouse, and napkins with mouse urine on them."
+		},
+		{
+			"restaurant": "REGAL WARREN BROKEN ARROW",
+			"address": "1700 W ASPEN CREEK DR W BROKEN ARROW, OK 74011",
+			"inspections": 2,
+			"why": "Mouse droppings and dead bugs around the candy room and cup boxes."
+		},
+		{
+			"restaurant": "OLD SCHOOL BAGEL",
+			"address": "6805 S YALE AVE S STE 200 TULSA, OK 74136",
+			"inspections": 2,
+			"why": "A roach crawling on the wall and no hot water at a hand sink."
+		}
+	]
+}

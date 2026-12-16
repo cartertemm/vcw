@@ -1,0 +1,129 @@
+{
+	"slug": "detroit",
+	"name": "Detroit",
+	"state": "MI",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-11-25",
+	"inspections": 1657,
+	"restaurants": 1227,
+	"violations": 5512,
+	"pestShare": 0.012,
+	"score": 44,
+	"short": "Some pest and sick worker flags, but most write ups are cold food and dirty surfaces.",
+	"summary": "Inspectors in Detroit mostly wrote up food held too warm, dirty equipment and handsinks that were blocked or missing soap. Pests came up in about 1 in 12 inspections, and a few places had a lack of hot water or a sick worker still on shift. The notes are short checklist phrases, so there are few vivid stories.",
+	"worstNotes": [
+		{
+			"restaurant": "McShane's",
+			"date": "2026-06-04",
+			"note": "...Stored over/next to Store raw animal foods below and away from foods needing little or no further prep. ... Present in facility Remove pests from facility. Not immersed in Completely submerse equipment/utensil."
+		},
+		{
+			"restaurant": "S & T Fresh Fish & Seafood 2",
+			"date": "2026-08-03",
+			"note": "Soiled Not eliminated Not provided Not removed from facility Remove from facility/premises. Soiled Keep clean. Stored above 41 degrees F Discard ... Present in facility Remove pests from facility."
+		},
+		{
+			"restaurant": "Touba African Restaurant",
+			"date": "2026-09-10",
+			"note": "Not clean Clean Present in facility Remove pests from facility. ... Present in facility Utilize trapping devices to help eliminate pests."
+		},
+		{
+			"restaurant": "Haz Subs & Salads",
+			"date": "2026-11-17",
+			"note": "Not covered Cover. Present in facility Remove pests from facility. ... Applied by uncertified personnel Only certified personnel shall apply restricted use pesticides. Provide certified pest control operator. ... Handled with bare hands"
+		},
+		{
+			"restaurant": "Sweetwater Tavern",
+			"date": "2026-04-09",
+			"note": "Not sealed to prevent pest entry ... Lack of hot water Not accessible From 135 degrees f to 70 degrees F for more than 2 hours ... Below 25 ppm Not ensuring compliance"
+		},
+		{
+			"restaurant": "Federal Reserve Bank Detroit Branch",
+			"date": "2026-03-16",
+			"note": "With accumulation of debris Keep clean. ... Present in facility Remove pests from facility. Not cleaned Clean as required above."
+		},
+		{
+			"restaurant": "China House",
+			"date": "2026-06-11",
+			"note": "From 70 degrees f to 41 degrees F for more than 4 hours ... With accumulation of debris Present in facility Remove pests from facility."
+		},
+		{
+			"restaurant": "Haus of Brunch",
+			"date": "2026-06-10",
+			"note": "Stored above 41 degrees F Discard ... Present in facility Utilize trapping devices to help eliminate pests. Broken Repair/replace."
+		},
+		{
+			"restaurant": "Noorjahan Indian Cuisine",
+			"date": "2025-12-17",
+			"note": "Stored above 41 degrees F thawed or partially thawed Not cleaned Stored over/next to Stored above 41 degrees F Failed to restrict sick/ill employee(s)"
+		},
+		{
+			"restaurant": "Manhattan Fish & Chicken",
+			"date": "2026-06-08",
+			"note": "Not provided Present in facility Remove pests from facility. Stored above 41 degrees F Discard ... Not easily accessible Remove items from handsink."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "McShane's",
+			"address": "1460 MICHIGAN AVE",
+			"inspections": 4,
+			"why": "Pests noted in more than one write up on the same day, plus raw food stored over ready to eat food."
+		},
+		{
+			"restaurant": "Sweet Soul Bistro",
+			"address": "13741 W McNichols Rd",
+			"inspections": 3,
+			"why": "Cited for dead or trapped pests that were not removed."
+		},
+		{
+			"restaurant": "TMO's BBQ Pit",
+			"address": "7401 MCNICHOLS W",
+			"inspections": 2,
+			"why": "Cited for dead or trapped pests both times it was inspected."
+		},
+		{
+			"restaurant": "S & T Fresh Fish & Seafood 2",
+			"address": "11395 E McNichols Rd",
+			"inspections": 2,
+			"why": "Pests present and dead pests not removed, with cold food held too warm."
+		},
+		{
+			"restaurant": "Touba African Restaurant",
+			"address": "14384 GRATIOT",
+			"inspections": 2,
+			"why": "Pests present, and the inspector asked for traps."
+		},
+		{
+			"restaurant": "Haz Subs & Salads",
+			"address": "1360 W Fort St",
+			"inspections": 1,
+			"why": "Pests present, an uncertified person applying pesticide and bare hands on food."
+		},
+		{
+			"restaurant": "Sweetwater Tavern",
+			"address": "400 E Congress St",
+			"inspections": 1,
+			"why": "No hot water, plus food cooled too slowly and no sanitizer."
+		},
+		{
+			"restaurant": "Noorjahan Indian Cuisine",
+			"address": "107 MONROE ST",
+			"inspections": 3,
+			"why": "A sick worker was not kept off the line and thawed food was too warm."
+		},
+		{
+			"restaurant": "Federal Reserve Bank Detroit Branch",
+			"address": "1600 E Warren Ave",
+			"inspections": 1,
+			"why": "Pests present along with piled up debris."
+		},
+		{
+			"restaurant": "Haus of Brunch",
+			"address": "204 MICHIGAN AVE",
+			"inspections": 1,
+			"why": "Pests present, a blocked handsink and food cooled too slowly."
+		}
+	]
+}

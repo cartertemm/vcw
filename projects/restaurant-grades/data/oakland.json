@@ -1,0 +1,129 @@
+{
+	"slug": "oakland",
+	"name": "Oakland",
+	"state": "CA",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-07-02",
+	"inspections": 1022,
+	"restaurants": 886,
+	"violations": 5283,
+	"pestShare": 0.168,
+	"score": 78,
+	"short": "Pests and sewage trouble show up in about 1 in 5 inspections.",
+	"summary": "Inspectors in Oakland kept flagging rodents, insects and birds, backed up or badly handled sewage, and no hot water. A handful of places had product impounded or their permit suspended. Dirty equipment, floors and handsinks came up all the time.",
+	"worstNotes": [
+		{
+			"restaurant": "NEW DISH",
+			"date": "2026-04-07",
+			"note": "Sewage and wastewater properly disposed ... No rodents, insects, birds, or animals"
+		},
+		{
+			"restaurant": "GREEN PRODUCE & SEAFOOD",
+			"date": "2025-12-30",
+			"note": "Sewage and wastewater properly disposed ... No rodents, insects, birds, or animals ... Impoundment"
+		},
+		{
+			"restaurant": "MITHAPHEAP MARKET",
+			"date": "2026-01-13",
+			"note": "No rodents, insects, birds, or animals ... Impoundment ... Permit Suspension"
+		},
+		{
+			"restaurant": "HAPPY LEMON",
+			"date": "2026-03-25",
+			"note": "Sewage and wastewater properly disposed ... Permit Suspension"
+		},
+		{
+			"restaurant": "BIRYANI KABAB",
+			"date": "2026-04-22",
+			"note": "Food in good condition, safe and unadulterated ... Impoundment ... Permit Suspension"
+		},
+		{
+			"restaurant": "VIEN HUONG",
+			"date": "2025-12-24",
+			"note": "Sewage and wastewater properly disposed ... No rodents, insects, birds, or animals"
+		},
+		{
+			"restaurant": "POWDERFACE (COFFEESHOP)",
+			"date": "2026-03-04",
+			"note": "Food in good condition, safe and unadulterated ... Hot and cold water available ... Sewage and wastewater properly disposed"
+		},
+		{
+			"restaurant": "UNCLE ROSS MARKET",
+			"date": "2026-03-18",
+			"note": "Food in good condition, safe and unadulterated ... Sewage and wastewater properly disposed ... No rodents, insects, birds, or animals"
+		},
+		{
+			"restaurant": "BELIAL FOODS AND SPICES",
+			"date": "2026-01-16",
+			"note": "No rodents, insects, birds, or animals ... Permit Suspension"
+		},
+		{
+			"restaurant": "ROYAL FOODS",
+			"date": "2026-03-25",
+			"note": "Food in good condition, safe and unadulterated ... Sewage and wastewater properly disposed ... No rodents, insects, birds, or animals"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "NEW DISH",
+			"address": "339 9TH ST, OAKLAND",
+			"inspections": 4,
+			"why": "Two red results in a week, with sewage and pest violations both times."
+		},
+		{
+			"restaurant": "GREEN PRODUCE & SEAFOOD",
+			"address": "333 8TH ST, OAKLAND",
+			"inspections": 3,
+			"why": "Red result with sewage, pests and an impounded product, plus 51 violations over 3 inspections."
+		},
+		{
+			"restaurant": "MITHAPHEAP MARKET",
+			"address": "1400 INTERNATIONAL BLVD C, OAKLAND",
+			"inspections": 3,
+			"why": "Red result with pests, impounded product and a suspended permit."
+		},
+		{
+			"restaurant": "TERRABELLA KITCHEN",
+			"address": "7912 INTERNATIONAL BLVD, OAKLAND",
+			"inspections": 4,
+			"why": "Two red results, one with pests."
+		},
+		{
+			"restaurant": "LAKE PARK SENIOR LIVING",
+			"address": "1850 ALICE ST, OAKLAND",
+			"inspections": 4,
+			"why": "Red result with pests flagged twice in one inspection."
+		},
+		{
+			"restaurant": "IMPERIAL SOUP",
+			"address": "723 WEBSTER ST, OAKLAND",
+			"inspections": 3,
+			"why": "Two red results in a week and pests flagged on both."
+		},
+		{
+			"restaurant": "HAPPY LEMON",
+			"address": "4214 PIEDMONT AVE, OAKLAND",
+			"inspections": 2,
+			"why": "Red result with sewage trouble and a suspended permit."
+		},
+		{
+			"restaurant": "BIRYANI KABAB",
+			"address": "377 13TH ST, OAKLAND",
+			"inspections": 2,
+			"why": "Red result with 31 violations, impounded product and a suspended permit."
+		},
+		{
+			"restaurant": "BELIAL FOODS AND SPICES",
+			"address": "344 GRAND AVE, OAKLAND",
+			"inspections": 2,
+			"why": "Red result with pests and a suspended permit."
+		},
+		{
+			"restaurant": "PHO KING NOODLE HOUSE",
+			"address": "638 INTERNATIONAL BLVD, OAKLAND",
+			"inspections": 2,
+			"why": "Red result with no hot water and pests flagged twice."
+		}
+	]
+}

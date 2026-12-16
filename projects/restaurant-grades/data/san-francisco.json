@@ -1,0 +1,129 @@
+{
+	"slug": "san-francisco",
+	"name": "San Francisco",
+	"state": "CA",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 3826,
+	"restaurants": 2717,
+	"violations": 57863,
+	"pestShare": 0.197,
+	"score": 88,
+	"short": "About one in four inspections turned up pests, sewage, no hot water or a closure.",
+	"summary": "Inspectors in San Francisco kept citing rodent and cockroach activity, and it showed up in about one in five inspections. No hot water and sewage backing up came next. Close to 90 places were shut down on the spot. Food held at the wrong temperature and dirty cooking equipment were common too.",
+	"worstNotes": [
+		{
+			"restaurant": "GEORGE'S MARKET",
+			"date": "2025-12-29",
+			"note": "114259.5 - Eliminate the infestation/activity of cockroaches/rodents/flies/vermin from the food facility by using only approved methods. Remove all evidence of the infestation and thoroughly clean and sanitize all affected surfaces. ... IMMEDIATE HEALTH PERMIT SUSPENSION AND CLOSURE The permit to operate the above named food facility is hereby temporarily suspended, and the facility is ordered immediately closed under the authority of Sections 114405 and 114409..."
+		},
+		{
+			"restaurant": "JAPANESE HOUSE",
+			"date": "2026-10-08",
+			"note": "114259.5 - Eliminate the infestation/activity of cockroaches/rodents/flies/vermin from the food facility by using only approved methods. Remove all evidence of the infestation and thoroughly clean and sanitize all affected surfaces. ... IMMEDIATE HEALTH PERMIT SUSPENSION AND CLOSURE The permit to operate the above named food facility is hereby temporarily suspended, and the facility is ordered immediately closed under the authority of Sections 114405 and 114409..."
+		},
+		{
+			"restaurant": "TOY BOAT BY JANE",
+			"date": "2026-01-08",
+			"note": "114328(o) - Eliminate sewage backflow into the facility. Clean and sanitize all areas contaminated with sewage with a bleach solution (1 cup bleach per 9 cups water).Hire a licensed plumbing contractor if necessary. All contaminated food items must be discarded. All items that cannot be properly sanitized must be discarded."
+		},
+		{
+			"restaurant": "INDIAN OVEN",
+			"date": "2026-11-24",
+			"note": "114259.5 - Eliminate the infestation/activity of cockroaches/rodents/flies/vermin from the food facility by using only approved methods. Remove all evidence of the infestation and thoroughly clean and sanitize all affected surfaces. ... IMMEDIATE HEALTH PERMIT SUSPENSION AND CLOSURE The permit to operate the above named food facility is hereby temporarily suspended, and the facility is ordered immediately closed under the authority of Sections 114405 and 114409..."
+		},
+		{
+			"restaurant": "EL DORADO NIGHCLUB BAR & RESTAURANT",
+			"date": "2026-11-16",
+			"note": "114286,114365 - Remove sleeping accommodations from any room where food is prepared, stored, or sold. ... IMMEDIATE HEALTH PERMIT SUSPENSION AND CLOSURE The permit to operate the above named food facility is hereby temporarily suspended, and the facility is ordered immediately closed under the authority of Sections 114405 and 114409..."
+		},
+		{
+			"restaurant": "DIYA",
+			"date": "2026-03-03",
+			"note": "114286,114365 - Remove sleeping accommodations from any room where food is prepared, stored, or sold."
+		},
+		{
+			"restaurant": "HIEP THANH MARKET",
+			"date": "2026-01-09",
+			"note": "114376 - Obtain all food from licensed, approved sources. Except under licensed cottage food sources, no foods may be stored or prepared from a private home. Liquid, frozen, and dry eggs or milk, or its products shall be obtained pasteurized."
+		},
+		{
+			"restaurant": "SOTTO MARE OYSTERIA & SEAFOOD RESTAURANT",
+			"date": "2026-02-11",
+			"note": "114279 - Immediately provide hot running potable water of at least 120°F or greater for the entire food preparation facility."
+		},
+		{
+			"restaurant": "DJ SUSHI INC",
+			"date": "2026-01-22",
+			"note": "114259.5 - Eliminate the infestation/activity of cockroaches/rodents/flies/vermin from the food facility by using only approved methods. Remove all evidence of the infestation and thoroughly clean and sanitize all affected surfaces."
+		},
+		{
+			"restaurant": "SANPPO RESTAURANT",
+			"date": "2026-02-23",
+			"note": "114429.5 - Keep potentially hazardous foods (PHF) cold at 41°F or below or hot held at 135°F or above. ... IMMEDIATE HEALTH PERMIT SUSPENSION AND CLOSURE The permit to operate the above named food facility is hereby temporarily suspended, and the facility is ordered immediately closed under the authority of Sections 114405 and 114409..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "DAI HING WOR GROCERY",
+			"address": "757 -759 CLAY ST #",
+			"inspections": 5,
+			"why": "Pests and no hot water, cited again and again."
+		},
+		{
+			"restaurant": "SOTTO MARE OYSTERIA & SEAFOOD RESTAURANT",
+			"address": "552 GREEN ST",
+			"inspections": 4,
+			"why": "Pests and no hot water three times, plus sewage."
+		},
+		{
+			"restaurant": "DJ SUSHI INC",
+			"address": "450 BROADWAY ST",
+			"inspections": 4,
+			"why": "Pests and no hot water on more than one visit, plus sewage."
+		},
+		{
+			"restaurant": "RAAVI",
+			"address": "533 JACKSON ST",
+			"inspections": 5,
+			"why": "Sewage backed up twice, and a closure in November."
+		},
+		{
+			"restaurant": "JAPANESE HOUSE",
+			"address": "510 MISSION ST",
+			"inspections": 5,
+			"why": "Pests on every visit, ending in a closure."
+		},
+		{
+			"restaurant": "RAMP RESTAURANT CO.",
+			"address": "855 TERRY FRANCOIS BLVD",
+			"inspections": 5,
+			"why": "Pests twice, and closure orders in April."
+		},
+		{
+			"restaurant": "OSMANTHUS DIM SUM LOUNGE",
+			"address": "504 BROADWAY ST",
+			"inspections": 4,
+			"why": "Pests on three visits, plus hot water and sewage trouble."
+		},
+		{
+			"restaurant": "SANPPO RESTAURANT",
+			"address": "1702 POST ST",
+			"inspections": 3,
+			"why": "Closed in February over warm food and pests."
+		},
+		{
+			"restaurant": "INDIAN OVEN",
+			"address": "233 FILLMORE ST",
+			"inspections": 2,
+			"why": "Pests both visits, and shut down in November."
+		},
+		{
+			"restaurant": "GARDEN BAKERY",
+			"address": "765 JACKSON ST",
+			"inspections": 2,
+			"why": "Closed two days in a row in June."
+		}
+	]
+}

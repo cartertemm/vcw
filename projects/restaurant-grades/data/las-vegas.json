@@ -1,0 +1,129 @@
+{
+	"slug": "las-vegas",
+	"name": "Las Vegas",
+	"state": "NV",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-11",
+	"inspections": 16858,
+	"restaurants": 13795,
+	"violations": 33769,
+	"pestShare": 0.072,
+	"score": 50,
+	"short": "Pest control flags on about 1 in 14 inspections, plus a few dozen closures.",
+	"summary": "Inspectors in Las Vegas flagged pest control problems in about 7% of inspections, and 77 inspections ended in a closure. Dirty sanitizer and food contact surfaces showed up in a quarter of inspections, and cross contamination in nearly one in five. A few places had sewage backups, no hot water or no working refrigeration.",
+	"worstNotes": [
+		{
+			"restaurant": "CHIANG MAI",
+			"date": "2026-06-29",
+			"note": "Gross unsanitary occurrences or conditions including pest infestation Other condition or circumstance that may endanger public health"
+		},
+		{
+			"restaurant": "Saffron Flavors of India",
+			"date": "2026-07-15",
+			"note": "Gross unsanitary occurrences or conditions including pest infestation Lack of adequate refrigeration"
+		},
+		{
+			"restaurant": "LA MICHOACANA FRESA",
+			"date": "2026-01-28",
+			"note": "Gross unsanitary occurrences or conditions including pest infestation No potable water or hot water"
+		},
+		{
+			"restaurant": "ST. LOUIS QUE, LLC",
+			"date": "2026-08-04",
+			"note": "No imminently dangerous cross connection; adequate backflow prevention. Wastewater and sewage properly disposed. Interruption of electrical service Sewage or liquid waste not disposed of in an approved manner"
+		},
+		{
+			"restaurant": "WESTGATE SPORTSBOOK BAR",
+			"date": "2026-11-12",
+			"note": "No imminently dangerous cross connection; adequate backflow prevention. Wastewater and sewage properly disposed."
+		},
+		{
+			"restaurant": "168 Market - Restaurant",
+			"date": "2026-07-29",
+			"note": "Gross unsanitary occurrences or conditions including pest infestation"
+		},
+		{
+			"restaurant": "K-SSAMBAP",
+			"date": "2026-06-23",
+			"note": "Lack of adequate refrigeration"
+		},
+		{
+			"restaurant": "AWESOME THAI",
+			"date": "2026-04-08",
+			"note": "Lack of adequate refrigeration"
+		},
+		{
+			"restaurant": "TAQUERIA CARLOS & CHULITA DELETED NONPAYMENT",
+			"date": "2026-01-23",
+			"note": "Lack of adequate employee toilets and handwashing facilities"
+		},
+		{
+			"restaurant": "NOYPITZ BAR & GRILL - DELETED",
+			"date": "2026-06-03",
+			"note": "Gross unsanitary occurrences or conditions including pest infestation"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "DON TORTACO MEXICAN GRILL #1",
+			"address": "4604 W SAHARA AVE STE A7",
+			"inspections": 7,
+			"why": "Closed twice and had pest control problems in 4 of 7 inspections."
+		},
+		{
+			"restaurant": "JIPATA",
+			"address": "3460 ARVILLE ST STE 5 - 8",
+			"inspections": 6,
+			"why": "Closed once and had pest control problems in 4 of 6 inspections."
+		},
+		{
+			"restaurant": "NOYPITZ BAR",
+			"address": "1617 S DECATUR BLVD",
+			"inspections": 3,
+			"why": "Closed twice, once for gross conditions and pest infestation."
+		},
+		{
+			"restaurant": "K-SSAMBAP",
+			"address": "3909 W Sahara AVE",
+			"inspections": 4,
+			"why": "Closed twice, one time with no working refrigeration."
+		},
+		{
+			"restaurant": "BALI CAFE INDO",
+			"address": "6370 W FLAMINGO RD STE 22",
+			"inspections": 5,
+			"why": "Pest control problems in 2 of 5 inspections, with two C grades."
+		},
+		{
+			"restaurant": "HASHTAG INDIA",
+			"address": "855 E TWAIN AVE 101- 102",
+			"inspections": 5,
+			"why": "Closed once and had pest control problems in 2 of 5 inspections."
+		},
+		{
+			"restaurant": "Pho Kim Long II Back Prep Area",
+			"address": "4023 Spring Mountain RD",
+			"inspections": 4,
+			"why": "Pest control problems in 2 of 4 inspections, with two C grades."
+		},
+		{
+			"restaurant": "XIAO LONG DUMPLING PREP & STORAGE",
+			"address": "4275 SPRING MOUNTAIN RD",
+			"inspections": 5,
+			"why": "Pest control problems in 3 of 5 inspections."
+		},
+		{
+			"restaurant": "L.O.L. KIDS CLUB",
+			"address": "7460 S RAINBOW",
+			"inspections": 4,
+			"why": "Pest control problems in 3 of 4 inspections."
+		},
+		{
+			"restaurant": "Pho Thanh Huong Sandwich",
+			"address": "1131 E Tropicana AVE STE D",
+			"inspections": 3,
+			"why": "Closed once and had pest control problems in 2 of 3 inspections."
+		}
+	]
+}

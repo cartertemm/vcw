@@ -1,0 +1,129 @@
+{
+	"slug": "milwaukee",
+	"name": "Milwaukee",
+	"state": "WI",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-09",
+	"inspections": 6487,
+	"restaurants": 3051,
+	"violations": 23110,
+	"pestShare": 0.086,
+	"score": 68,
+	"short": "Roaches in basements and mouse droppings in stores, plus moldy ice machines all over town.",
+	"summary": "Milwaukee inspectors write long notes, and a lot of them mention pests. Dead roaches in basements, mouse droppings in stores and kitchens, and the odd dead rat come up again and again. Moldy ice machines are everywhere, and a few places had no hot water at the hand sink. Cold food held too warm and raw food over ready to eat food are very common.",
+	"worstNotes": [
+		{
+			"restaurant": "DUGOUT 54",
+			"date": "2026-08-04",
+			"note": "There is an Imminent Health Hazard that requires all food operations to cease at this establishment and the food license is immediately suspended. Due to dead rat in main bar, dead mouse basment, and droppings found near comedy bar."
+		},
+		{
+			"restaurant": "JUBA FOOD MARKET",
+			"date": "2026-02-09",
+			"note": "Mouse droppings were observed throughout the store including the following- 1. In the candy cardboard displays. 2. In the chip cardboard displays. 3. Under shelves containing food. A dead mouse was observed under the chips.."
+		},
+		{
+			"restaurant": "EXPENSIVE TASTE",
+			"date": "2026-09-08",
+			"note": "There is an Imminent Health Hazard that requires all food operations to cease at this establishment and the food license is immediately suspended. Evidence of a dead mouse on a trap, mice droppings on the floors, equipment, and sinks of the kitchen area."
+		},
+		{
+			"restaurant": "HIMALAYAN YAK",
+			"date": "2026-02-12",
+			"note": "7/31/25: Deceased rat was seen in basement storage area with maggots on it. More rat droppings were observed in the basement. 7/2/25:Rat droppings were observed throughout the basement."
+		},
+		{
+			"restaurant": "CIELITO LINDO",
+			"date": "2026-10-05",
+			"note": "Several dead and alive German cockroaches were observed throughout the basement area, main kitchen and hallway leading up to coolers/dry storage."
+		},
+		{
+			"restaurant": "HILTON MILWAUKEE CITY CENTER CHOPHOUSE",
+			"date": "2026-08-31",
+			"note": "Several live Oriental Cockroaches were observed in the shared space between the Chop House and Cafe."
+		},
+		{
+			"restaurant": "NOMIES",
+			"date": "2026-05-14",
+			"note": "Evidence of live cockroach activity observed in the cabinets below cappuccino machine. Two dead cockroaches and a large amount of frass was found behind the ATM machines and Dr Pepper Cooler."
+		},
+		{
+			"restaurant": "FULL HOUSE GROCERY",
+			"date": "2026-09-28",
+			"note": "Mouse droppings were observed in the dry goods storage area near the entrance to the walk in cooler. Drain flies were seen arou..."
+		},
+		{
+			"restaurant": "BLUE BAT KITCHEN AND TEQUILARIA",
+			"date": "2026-08-12",
+			"note": "Multiple dead American cockroaches were observed in both the maintenance closet located off of the main cookline and in sump pump room off of the prep kitchen."
+		},
+		{
+			"restaurant": "BEST BBQ",
+			"date": "2026-09-08",
+			"note": "There is an Imminent Health Hazard that requires all food operations to cease at this establishment and the food license is immediately suspended. Observation: Evidence of rodent droppings in the food prep area near the stove, behind each oven and on top of the ..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "COLECTIVO COFFEE ROASTERS",
+			"address": "225 E ST PAUL AVE",
+			"inspections": 12,
+			"why": "Dead American cockroaches in the basement showed up in inspection after inspection."
+		},
+		{
+			"restaurant": "POTBELLY SANDWICH WORKS",
+			"address": "135 W WISCONSIN AVE W",
+			"inspections": 4,
+			"why": "Several dead cockroaches in the basement storage area every single time."
+		},
+		{
+			"restaurant": "JR'S TREATS",
+			"address": "624 N WATER ST",
+			"inspections": 6,
+			"why": "Dead cockroaches all over the basement, found again and again."
+		},
+		{
+			"restaurant": "RODIZIO GRILL",
+			"address": "777 N WATER ST",
+			"inspections": 5,
+			"why": "Roach evidence in the mechanical room, then cockroach wings and a bug crawling on a clean knife."
+		},
+		{
+			"restaurant": "HILTON MILWAUKEE CITY CENTER - -CAFE",
+			"address": "509 W WISCONSIN AVE",
+			"inspections": 3,
+			"why": "Live cockroaches in a back maintenance room off the kitchen."
+		},
+		{
+			"restaurant": "HIMALAYAN YAK",
+			"address": "2321 S KINNICKINNIC AVE",
+			"inspections": 4,
+			"why": "A dead rat covered in maggots and rat droppings all over the basement."
+		},
+		{
+			"restaurant": "JUBA FOOD MARKET",
+			"address": "1745 N MARTIN L KING JR DR",
+			"inspections": 2,
+			"why": "Mouse droppings throughout the store, even in the candy and chip displays."
+		},
+		{
+			"restaurant": "DUGOUT 54",
+			"address": "5328 W BLUE MOUND RD",
+			"inspections": 2,
+			"why": "Shut down as a health hazard over a dead rat, a dead mouse and droppings."
+		},
+		{
+			"restaurant": "CIELITO LINDO",
+			"address": "733-39 S 2ND ST",
+			"inspections": 3,
+			"why": "Live and dead German cockroaches in the kitchen, basement and hallway."
+		},
+		{
+			"restaurant": "FULL HOUSE GROCERY",
+			"address": "5602 W BURLEIGH ST",
+			"inspections": 3,
+			"why": "Mouse droppings by the walk in cooler, plus drain flies, three visits in a row."
+		}
+	]
+}

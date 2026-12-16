@@ -1,0 +1,129 @@
+{
+	"slug": "tucson",
+	"name": "Tucson",
+	"state": "AZ",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-11-30",
+	"inspections": 2234,
+	"restaurants": 1616,
+	"violations": 2309,
+	"pestShare": 0.022,
+	"score": 33,
+	"short": "Roaches and rodent droppings turn up at a steady trickle, and moldy ice machines are everywhere.",
+	"summary": "Most Tucson inspections are paperwork stuff, but about 1 in 30 finds something nasty. Roaches, mouse traps and rodent droppings show up in kitchens and dry storage, and black mold on ice machine chutes is a regular find. A few places had no hot water at the hand sink or food covered in mold.",
+	"worstNotes": [
+		{
+			"restaurant": "Rich Chicken",
+			"date": "2026-05-11",
+			"note": "...live roaches observed back door /area at end of sinks"
+		},
+		{
+			"restaurant": "Los Mezquites Restaurant",
+			"date": "2026-04-14",
+			"note": "...observed containers of dry foods with active cockroach activity contaminating these foods"
+		},
+		{
+			"restaurant": "SUSHI TO GO",
+			"date": "2026-04-22",
+			"note": "Observed several living German cockroaches around the handwashing sink next to the grease trap."
+		},
+		{
+			"restaurant": "Taqueria La Vaca - 1121",
+			"date": "2026-08-21",
+			"note": "Observed live roach running across floor of food truck during inspection."
+		},
+		{
+			"restaurant": "NIBLICK LOUNGE",
+			"date": "2026-04-24",
+			"note": "Observed that most of the food in a reach-in freezer was covered in green mold, including bread loaves and multiple brown bags of potato products to be fried."
+		},
+		{
+			"restaurant": "Henry's Market",
+			"date": "2026-04-27",
+			"note": "Observed a large amount of rodent droppings throughout the facility."
+		},
+		{
+			"restaurant": "Asian One Buffet",
+			"date": "2026-06-03",
+			"note": "Observed heavy accumulation of a white/black/pink slimy mold-like-substance on the upper portion of the ice machine where ice falls down from. Water was observed collecting and dripping through the surface onto the ice below."
+		},
+		{
+			"restaurant": "Cold Stone Creamery #21409",
+			"date": "2026-09-09",
+			"note": "Mold-like substance was observed on containers of malted milk, containers of nuts, and on the walls of the walk-in refrigerator."
+		},
+		{
+			"restaurant": "Edna's Eatery by Charly's Grill",
+			"date": "2026-07-09",
+			"note": "Observed live juvenile american cockroach in ware wash area. Observed rodent droppings in cabinet where plastic ware and cups are stored."
+		},
+		{
+			"restaurant": "Mariscos Chihuahua",
+			"date": "2026-02-04",
+			"note": "Observed a dead mouse in sticky trap under dry food storage shelving."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "Rich Chicken",
+			"address": "4500 N Oracle Rd, Tucson AZ 85705",
+			"inspections": 4,
+			"why": "Live roaches in May, then dead roaches in the back sink area in October."
+		},
+		{
+			"restaurant": "Taqueria La Vaca - 1121",
+			"address": "347 E 36th St, Tucson AZ 85713",
+			"inspections": 5,
+			"why": "A live roach ran across the food truck floor, and it landed on probation and then a fail."
+		},
+		{
+			"restaurant": "Nori Japan",
+			"address": "4500 N Oracle Rd Unit FC02, Tucson AZ 85705",
+			"inspections": 5,
+			"why": "Chicken wasn't cooked through, plus a probation and two fails."
+		},
+		{
+			"restaurant": "Samurai Teppan Steak & Sushi LLC - 1234",
+			"address": "3750 E 22nd St, Tucson AZ 85713",
+			"inspections": 6,
+			"why": "Two fails and a probation in a few weeks."
+		},
+		{
+			"restaurant": "NIBLICK LOUNGE",
+			"address": "8900 E 29th St, Tucson AZ 85710",
+			"inspections": 3,
+			"why": "Freezer food covered in green mold, then a fail."
+		},
+		{
+			"restaurant": "CHINA SZECHWAN",
+			"address": "1800 E Fort Lowell Rd #136, Tucson AZ 85719",
+			"inspections": 4,
+			"why": "Rodent droppings by the dishwasher and mold on produce and egg rolls, plus a probation."
+		},
+		{
+			"restaurant": "Cold Stone Creamery #21409",
+			"address": "7113 E Tanque Verde Rd Ste 115, Tucson AZ 85715",
+			"inspections": 3,
+			"why": "Mold on milk and nut containers in the walk-in, then a fail."
+		},
+		{
+			"restaurant": "Empire Pizza",
+			"address": "137 E Congress St, Tucson AZ 85701",
+			"inspections": 2,
+			"why": "Rodent droppings and gnats in February, mice and roaches in traps in May."
+		},
+		{
+			"restaurant": "Asian One Buffet",
+			"address": "75 W River Rd 181, Tucson AZ 85704",
+			"inspections": 2,
+			"why": "Slimy mold dripping into the ice machine."
+		},
+		{
+			"restaurant": "SUSHI TO GO",
+			"address": "7755 E Golf Links Rd #107, Tucson AZ 85730",
+			"inspections": 1,
+			"why": "Several live German cockroaches by the hand sink."
+		}
+	]
+}

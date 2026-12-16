@@ -1,0 +1,129 @@
+{
+	"slug": "boston",
+	"name": "Boston",
+	"state": "MA",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 11196,
+	"restaurants": 3371,
+	"violations": 40662,
+	"pestShare": 0.143,
+	"score": 72,
+	"short": "Rodent droppings and roaches show up all over, and a bunch of places got shut down over them.",
+	"summary": "Boston inspectors write long notes, and pests are in a lot of them. Rodent droppings in basements and kitchens come up again and again, with live and dead roaches right behind. Some mold in ice machines, a few sewage backups, and prep sinks hooked straight to the sewer line too. Plenty of places closed for a bit or got their permit suspended.",
+	"worstNotes": [
+		{
+			"restaurant": "Bangkok Bento Thai Kitchen & Sushi Bar",
+			"date": "2026-08-14",
+			"note": "During the inspection observed ten ore more live and dead small cockroaches in the establishment: observed small rust colored droppings along the wall and ceiling in the bathroom hallway as well as observing a live small cockroach there observed multiple small live moving cockroaches inside the mop closet and in the back hallway where the standing coolers and freezers are."
+		},
+		{
+			"restaurant": "Sullivan's Tap",
+			"date": "2026-07-17",
+			"note": "Noted rat droppings on the window sill and all over basement.Clean Noted several dead rats in the back basement area.Remove with frequency"
+		},
+		{
+			"restaurant": "Starbucks",
+			"date": "2026-07-17",
+			"note": "I responded to the location for a report of rodents eating products in a counter display case.The manager on site has confirmed the incident and verified the video evidence that was sent to the Health division. The establishment was issued a TSOP(temporary suspension of the Permit) The Owner was instructed remain closed ..."
+		},
+		{
+			"restaurant": "Mcdonalds",
+			"date": "2026-07-01",
+			"note": "In the basement along the back wall window ledge observed a live rodent on a glue trap a deceased rodent inside a bait box inside of the electrical closet on the floor observed a deceased rodent observed gnawed insulation on tops of surfaces where below where there are holes in the basement ceilings"
+		},
+		{
+			"restaurant": "ORIENTAL HOUSE",
+			"date": "2026-02-10",
+			"note": "Heavy rodent activity observed on multiple pieces of serving and cooking equipment. Clean to remove Observed personal clothing stored on top of dry goods used for packaging. Remove and provide proper storage of clothing Observed heavy rodent activity on multiple metal and wood shelving units."
+		},
+		{
+			"restaurant": "Subway",
+			"date": "2026-08-25",
+			"note": "Observed 2 live cockroaches run across the floor at service line. Evidence of mice activity with droppings on floors near baseboards off warewashing area. Small & large flies evident in warewashing and dining areas."
+		},
+		{
+			"restaurant": "Yamato II",
+			"date": "2026-10-07",
+			"note": "Observed mold- like substance inside the ice machine. ... Observed rat droppings in the shelving behind the susi bar and on the floor under the hand sink behind the bar. Clean and sanitize to remove rat droppings."
+		},
+		{
+			"restaurant": "Shojo",
+			"date": "2026-05-13",
+			"note": "There was evidence of rat activity(droppings multiple locations) Flying insects & Live roach activity basement trash location kitchen) Provide a detailed pest report upon re-inspection There were multiple rat cages(traps) positioned throughout the kitchen & basement prep locations."
+		},
+		{
+			"restaurant": "Jimmy Buffett's Margaritaville",
+			"date": "2026-07-30",
+			"note": "Noted sewage back up on the floor from the clogged drain in the ladies room.Repair Clean and sanitize the ladies room once the drain is repaired and unclogged."
+		},
+		{
+			"restaurant": "Pink Taco",
+			"date": "2026-06-05",
+			"note": "Observed heavy load of rodent dropping within dining area booths / private dining area booths and employee area. Remove all droppings and provide service reports upon scheduled services"
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "Dumpling Cafe",
+			"address": "693 WASHINGTON ST",
+			"inspections": 9,
+			"why": "Rodent droppings found in the basement prep room and under the dish machine, over and over."
+		},
+		{
+			"restaurant": "EMPIRE GARDEN",
+			"address": "686 WASHINGTON ST",
+			"inspections": 8,
+			"why": "Rodent droppings and dead roaches turned up on several visits."
+		},
+		{
+			"restaurant": "Pink Taco",
+			"address": "374 CONGRESS ST",
+			"inspections": 11,
+			"why": "Small droppings in January, then a heavy load in the dining booths by June."
+		},
+		{
+			"restaurant": "Bangkok Bento Thai Kitchen & Sushi Bar",
+			"address": "272 NEWBURY ST",
+			"inspections": 6,
+			"why": "Ten or more live and dead roaches, and still live ones on the recheck."
+		},
+		{
+			"restaurant": "Mcdonalds",
+			"address": "1223 COMMONWEALTH AV",
+			"inspections": 10,
+			"why": "Lots of droppings in January, then a live rodent on a glue trap in July. Closed both times."
+		},
+		{
+			"restaurant": "Sullivan's Tap",
+			"address": "168 CANAL ST",
+			"inspections": 7,
+			"why": "Rat droppings all over the basement and several dead rats."
+		},
+		{
+			"restaurant": "Yamato II",
+			"address": "545 BOYLSTON ST",
+			"inspections": 15,
+			"why": "Rat droppings, mold in the ice machine, and a permit suspension."
+		},
+		{
+			"restaurant": "BARNEY'S GRILL",
+			"address": "299 HAVRE ST",
+			"inspections": 5,
+			"why": "Mice droppings in the basement, warm food, and a permit suspension."
+		},
+		{
+			"restaurant": "Fan Fan Restaurant",
+			"address": "15 HARVARD AV",
+			"inspections": 7,
+			"why": "Live roaches in the kitchen and droppings in basement storage. Closed twice."
+		},
+		{
+			"restaurant": "Dig Inn",
+			"address": "557 BOYLSTON ST",
+			"inspections": 11,
+			"why": "Droppings in the kitchen, basement and dining room, plus a closure in March."
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"slug": "san-jose",
+	"name": "San Jose",
+	"state": "CA",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 4920,
+	"restaurants": 3295,
+	"violations": 14756,
+	"pestShare": 0.21,
+	"score": 84,
+	"short": "Roach closures and rodent droppings come up all the time.",
+	"summary": "Inspectors in San Jose keep finding live and dead roaches, and about 1 in 20 visits ends in a closure for vermin. Rodent droppings near food and ice machines with mold or slime pop up a lot too. Sewage backups and no hot water shut a few places down as well.",
+	"worstNotes": [
+		{
+			"restaurant": "EMELINA'S #3",
+			"date": "2026-04-14",
+			"note": "... Numerous live cockroaches observed in the gaskets of the unused oven. ... Numerous dead cockroaches observed within the gaskets of the unused oven. ... Heavy cockroach fecal matter build up in the gaskets. ..."
+		},
+		{
+			"restaurant": "YUMMY KITCHEN",
+			"date": "2026-05-15",
+			"note": "... many live, dying, and dead cockroaches were still observed below the cooking equipment, storage shelf in the back, and the wash sinks. ... Therefore, the facility shall remain closed. ..."
+		},
+		{
+			"restaurant": "360 RESTAURANT",
+			"date": "2026-04-15",
+			"note": "... 5+ old rodent droppings observed at the corner of the BBQ butcher station behind the small pillar at the wall. ... Dying adult carry egg sac on floor next to the BBQ oven. ... Live cockroach on gasket of the walk-in refrigerator. ..."
+		},
+		{
+			"restaurant": "QUAN THE AM TEMPLE",
+			"date": "2026-01-21",
+			"note": "... Live and dead nymphs, cockroach feces, and hatched egg sacs observed on the wall mounted shelf above the food preparation sink. ... Live cockroach carrying egg sac observed on the crevice of the rolling cart maintained next to the preparation refrigerator. ... Numerous dead cockroaches observed on the floor underneath the food preparation refrigerator in the kitchen. ..."
+		},
+		{
+			"restaurant": "BLUE WATER SEAFOOD AND CRAB",
+			"date": "2026-06-11",
+			"note": "... 10+ live German cockroaches of varying life stages in the electrical conduits/wiring of the two-door under-counter refrigeration unit ... 1 live adult cockroach crawling underneath the aforementioned refrigeration unit ... Cockroach droppings observed on the wall at the back preparation area ..."
+		},
+		{
+			"restaurant": "ATULYA BHARAT",
+			"date": "2026-10-26",
+			"note": "... 2 gnawed bags of puri, and 1 gnawed ziploc bag of cumin, maintained on shelving in the dry storage room. ... observed rodent urine on the lids of food containers. ..."
+		},
+		{
+			"restaurant": "VARAHI INDIAN CUISINE",
+			"date": "2026-10-14",
+			"note": "... About 3 dead cockroaches spotted throughout facility. ... Old rodent dropping accumulation throughout the dry storage room and behind water heater. ... PIC stated they have not set up pest control service yet. ..."
+		},
+		{
+			"restaurant": "SHOW DE CARNES BRAZILIAN STEAK HOUSE",
+			"date": "2026-09-08",
+			"note": "... The floor sink where the food prep sink and only hand wash station in the main kitchen dispense into was backed up and overflowing. ..."
+		},
+		{
+			"restaurant": "SJS - H MART - KOREAN KITCHEN",
+			"date": "2026-04-02",
+			"note": "... All food facility permits within H Mart were suspended due to observation of an active sewage backup resulting in sewage spilling into the facility, and inoperable restrooms. ..."
+		},
+		{
+			"restaurant": "SENDO SUSHI",
+			"date": "2026-08-04",
+			"note": "... 4+ live German cockroaches of varying life stages crawling on the cabling and cabling box extending from the mobile printer maintained on top of a preparation shelf above a preparation refrigerator at the center of the kitchen ..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "GRILL ON THE ALLEY",
+			"address": "172 S MARKET ST",
+			"inspections": 8,
+			"why": "Closed twice in August, once for no hot water and once for live roaches. Roaches again in January."
+		},
+		{
+			"restaurant": "EMELINA'S #3",
+			"address": "460 E WILLIAM ST",
+			"inspections": 9,
+			"why": "Shut down in April with live and dead roaches and old rodent droppings in an unused oven."
+		},
+		{
+			"restaurant": "ATULYA BHARAT",
+			"address": "1710 BERRYESSA RD # 107",
+			"inspections": 8,
+			"why": "Closed for rodents, then rodent activity was still there when they came back to reopen."
+		},
+		{
+			"restaurant": "HACIENDA PARRILLA BAR",
+			"address": "1820 ALUM ROCK AV",
+			"inspections": 7,
+			"why": "Stayed closed through most of August with live and dead roaches on four visits in a row."
+		},
+		{
+			"restaurant": "T K NOODLE #1",
+			"address": "261 E WILLIAM ST",
+			"inspections": 7,
+			"why": "Closed in June for roaches, then closed again in August for roaches and a sewage backup."
+		},
+		{
+			"restaurant": "AIR CHEF",
+			"address": "1867 O'TOOLE LN",
+			"inspections": 6,
+			"why": "Closed for vermin in July, then closed again in October with live roaches and fresh mouse droppings, some on clean dishes."
+		},
+		{
+			"restaurant": "INDO-PAK HALAL MARKET",
+			"address": "1729 BERRYESSA RD",
+			"inspections": 6,
+			"why": "Closed for roaches in August, then closed again in September."
+		},
+		{
+			"restaurant": "TOMI SUSHI & SEAFOOD BUFFET",
+			"address": "2200 EASTRIDGE LP # 2074",
+			"inspections": 6,
+			"why": "Closed in January for roaches, and more dead roaches and old rodent droppings turned up in May."
+		},
+		{
+			"restaurant": "THE COUNTER",
+			"address": "3055 OLIN AV # 1035",
+			"inspections": 6,
+			"why": "Closed in March for roaches and still had live ones at the first follow up."
+		},
+		{
+			"restaurant": "YUMMY KITCHEN",
+			"address": "1711 BRANHAM LN STE A9",
+			"inspections": 6,
+			"why": "Closed for roaches in May and still full of live and dead ones at the follow up."
+		}
+	]
+}

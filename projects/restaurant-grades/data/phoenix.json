@@ -1,0 +1,129 @@
+{
+	"slug": "phoenix",
+	"name": "Phoenix",
+	"state": "AZ",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 19055,
+	"restaurants": 5991,
+	"violations": 13014,
+	"pestShare": 0.015,
+	"score": 18,
+	"short": "Mostly missing food manager certificates and blocked hand sinks, with roaches turning up at a small share of places.",
+	"summary": "Most Phoenix write-ups are about missing food manager certificates, hand sinks full of stuff or without hot water, and food held too warm. Roaches are the usual pest, often dead ones in drains and dry storage, and a few places had live German roaches all over the kitchen. A handful of places had sewage coming up from clogged grease traps and floor drains, and one was shut on the spot.",
+	"worstNotes": [
+		{
+			"restaurant": "Circle K",
+			"date": "2026-10-06",
+			"note": "... Observed sewage actively overflowing from the establishment's floor drain located under the 3-compartment sink. 3-compartment sink itself drains into the mop sink. When 3-compartment sink or mop sink is turned on, drain backs up. ... Due to the sewage overflow, the establishment has been suspended at this time, and a red closed sign has been placed on the food area. ..."
+		},
+		{
+			"restaurant": "Hi Liter Gentlemen's Club",
+			"date": "2026-08-21",
+			"note": "Observed sewage actively overflowing in the parking lot from the sewage drain of the establishment. Observed the grease trap underneath the 3 compartment sink has overflowed. Observed the drain for the dish machine at the bar is not draining. Observed a large pool of water on the floor of the women's restroom. ..."
+		},
+		{
+			"restaurant": "Biscuits Foothills",
+			"date": "2026-11-18",
+			"note": "In various areas of the dishwashing room and dry storage closet, observed mouse droppings, food debris, and chewed on trash, indicating that there are mice entering the restaurant. Establishment must remain free of all pests. ..."
+		},
+		{
+			"restaurant": "Arcadia High School",
+			"date": "2026-08-27",
+			"note": "... Observed 4-5 live cockroaches fall into floor sink for handwashing sink when water began to drain from hand sink. Establishment must be maintained free of pests and all pest control measures must be conducted by a licensed pest control specialist. ..."
+		},
+		{
+			"restaurant": "Taqueria La Korita",
+			"date": "2026-05-14",
+			"note": "Observed pest activity in multiple areas of establishment. Observed live roaches at various life stages. The person in charge stated pest control services had been performed within the last 5 days ..."
+		},
+		{
+			"restaurant": "Carniceria Y Taqueria Sinaloa III",
+			"date": "2026-01-29",
+			"note": "Observed small bugs inside soap of kitchen handwash sink, rodent droppings along floor behind baking equipment, and rodent droppings along floor underneath 3-compartment sink next to ice-machine. ..."
+		},
+		{
+			"restaurant": "Uncle Sam's",
+			"date": "2026-02-13",
+			"note": "Observed live German cockroach activity behind loose baseboards below pizza oven, in cracks on underside of bar, in cracks on either side of reach in Pepsi cooler, and in cracks on underside of both restroom counters. Service call was placed at time. ..."
+		},
+		{
+			"restaurant": "Bosa Donuts",
+			"date": "2026-02-13",
+			"note": "Observed 6 carcasses of American cockroaches, and 20+ fruit fly carcasses throughout the basement of the establishment. ..."
+		},
+		{
+			"restaurant": "MCSO Food Factory",
+			"date": "2026-11-09",
+			"note": "Observed a dead mouse, located near the warewashing area. Per the person in charge, the dead mouse will be removed. Please ensure the facility is maintained free of all pests or evidence of pests. ..."
+		},
+		{
+			"restaurant": "Senor Taco",
+			"date": "2026-07-10",
+			"note": "... Observed live German cockroach underneath the mop sink and live roach on the wall behind the clean dishes by the three compartment sink at the time of inspection. ..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "Gelato Spot Wood Fired Pizza",
+			"address": "10608 N 32ND ST PHOENIX AZ 85028",
+			"inspections": 6,
+			"why": "Live German roaches behind the sinks and dish machine at three visits in a row."
+		},
+		{
+			"restaurant": "Uncle Sam's",
+			"address": "3217 E SHEA BLVD PHOENIX AZ 85028",
+			"inspections": 6,
+			"why": "Live German roaches behind the bar and prep table in February and twice more in June."
+		},
+		{
+			"restaurant": "Senor Taco",
+			"address": "4757 E Greenway RD Phoenix AZ 85032",
+			"inspections": 6,
+			"why": "Live roaches under the sinks at three visits in July, still there at the reinspection."
+		},
+		{
+			"restaurant": "Daily Stop",
+			"address": "1201 E MISSOURI AVE PHOENIX AZ 85014",
+			"inspections": 7,
+			"why": "Dead roaches around the floor drains and fryer again and again from June to October."
+		},
+		{
+			"restaurant": "Novel Ice Cream",
+			"address": "1348 W Roosevelt ST PHOENIX AZ 85007",
+			"inspections": 4,
+			"why": "Rodent droppings under the sinks in the back storage at two visits."
+		},
+		{
+			"restaurant": "MCSO Food Factory",
+			"address": "3150 W LOWER BUCKEYE RD PHOENIX AZ 85009",
+			"inspections": 35,
+			"why": "Rodent droppings in May and August, then a dead mouse by the dish area in November."
+		},
+		{
+			"restaurant": "Circle K",
+			"address": "701 E BETHANY HOME RD PHOENIX AZ 85014",
+			"inspections": 8,
+			"why": "Sewage overflowed from the floor drain and the store was suspended."
+		},
+		{
+			"restaurant": "Dragon Palace",
+			"address": "13825 N 32ND ST PHOENIX AZ 85032",
+			"inspections": 3,
+			"why": "Dead roaches in dry storage and behind the cookline at all three visits."
+		},
+		{
+			"restaurant": "Taqueria de Jalisco Mexican Food",
+			"address": "3015 E THOMAS RD PHOENIX AZ 85016",
+			"inspections": 6,
+			"why": "Dead roaches in the kitchen, flagged as a repeat problem for the fourth time."
+		},
+		{
+			"restaurant": "Birria Queen",
+			"address": "2535 E BELL RD PHOENIX AZ 85032",
+			"inspections": 7,
+			"why": "Live and dead roaches on a sticky trap in dry storage at two visits three days apart."
+		}
+	]
+}

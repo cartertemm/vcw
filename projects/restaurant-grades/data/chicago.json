@@ -1,0 +1,129 @@
+{
+	"slug": "chicago",
+	"name": "Chicago",
+	"state": "IL",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-14",
+	"inspections": 16123,
+	"restaurants": 9668,
+	"violations": 45402,
+	"pestShare": 0.087,
+	"score": 64,
+	"short": "Rat droppings by the hundreds and live roaches show up all year.",
+	"summary": "Chicago inspectors wrote about droppings in basements and storage rooms more than anything else. Some places had hundreds of mouse or rat droppings, and a few had live roaches crawling around the prep area. Plenty of places also had food at the wrong temperature, flies, and backed up sinks.",
+	"worstNotes": [
+		{
+			"restaurant": "TAQUERIA EL RANCHITO",
+			"date": "2026-05-12",
+			"note": "... OBSERVED RODENT INFESTATION. LIVE MICE AND RAT OBSERVED IN BASEMENT OVER 350 DROPPINGS IN THE FOLLOWING AREAS THROUGHOUT: DINING ROOM, 1ST FLOOR PREP, BASEMENT PREP AND ON SHELVES IN BASEMENT, CHEST FREEZER THROUGHOUT BASEMENT, ON DRIED PINTO BEAN STORAGE , ON ONIONS UNDER THE STAIRS IN DRY STORAGE..."
+		},
+		{
+			"restaurant": "CHINA PALACE",
+			"date": "2026-02-18",
+			"note": "... OBSERVED A RODENT INFESTATION THROUGHOUT THE PREMISES. OBSERVED APPROX. 500 MOUSE DROPPINGS THROUGHOUT THE RESTAURANT INCLUDING THE FLOOR OF THE FOOD PREP AREAS, DRY STORAGE AREAS, WASHROOM, ON THE SHELVES OF THE PREP TABLES AND DRY STORAGE SHELVES, ON TOP OF THE GREASE TRAPS, UNDER THE COUNTER BENEATH THE 2-COMPARTMENT SINK,..."
+		},
+		{
+			"restaurant": "MARGIE'S CANDIES",
+			"date": "2026-02-10",
+			"note": "... OBSERVED A RODENT INFESTATION THROUGHOUT THE PREMISES. OBSERVED APPROX. 400 MOUSE DROPPINGS ON THE FLOOR IN THE DISH WASHING ROOM, STORAGE ROOMS, EMPLOYEE BREAK AREA, DINING ROOM ALONG THE WALLS BEHIND THE SEATING BOOTHS, AND BEHIND THE FRONT SERVICE COUNTER IN THE CABINETS. ADDITIONAL PEST CONTROL..."
+		},
+		{
+			"restaurant": "MAYFLOWER SEAFOOD RESTAURANT, LLC",
+			"date": "2026-01-09",
+			"note": "... OBSERVED 500 OR MORE RODENT DROPPINGS ON PREMISES IN THE KITCHEN AREA ON AND UNDER PREP TABLES, ON THE FLOOR UNDER AROUND AND BEHIND ALL KITCHEN EQUIPMENT INCLUDING SINKS, DISHMACHINE, IN THE BASEMENT AREA ON THE FLOOR IN THE PREP AREA AND BETWEEN ALL STORAGE CONTAINERS AND DEEP FREEZERS, ON AND UNDER PREP TABLES AND INSIDE AND..."
+		},
+		{
+			"restaurant": "TROPIC ISLAND JERK CHICKEN",
+			"date": "2025-12-22",
+			"note": "OBSERVED LIVE CRAWLING INSECT ACTIVITIES-APPROXIMATELY 30-40 LIVE ROACHES WERE OBSERVED IN THE 6-BURNER STOVE UNIT...REAR DISHWASHING COMPARTMENT AREA, INSIDE ALUMINUM PANS, ALSO NOTED LIVE ROACH ACTIVITY AT THE SHELVING UNIT OVER THE 3-COMPARTMENT UNIT. OBSERVED RODENT DROPPINGS IN THE CORNERS OF WALK-IN..."
+		},
+		{
+			"restaurant": "BROWN BAG SEAFOOD COMPANY",
+			"date": "2026-07-22",
+			"note": "... OBSERVED AN INFESTATION OF APPX.35 OR MORE LIVE ROACHES CRAWLING IN CREVICES AND GAPS AT FRONT SERVICE COOKING COUNTER,ALONG WALL BEHIND 1- COMPARTMENT SINK,ON LOWER WALL AT PIPES OF 3-COMPARTMENT..."
+		},
+		{
+			"restaurant": "POPEYE'S LOUISIANA KITCHEN",
+			"date": "2026-01-06",
+			"note": "... STILL OBSERVED NUMEROUS TO MANY TO COUNT LIVE ROACHES AT THE FRONT FOOD SERVICE COUNTER BEHIND AND AROUND BLACK BOXES UNDER THE LEMONADE MACHINE (SODA COMPRESSER UNIT). ALSO NOTED LIVE ROACHES ON THE WALL ABOVE THE 3 COMP SINK, WALL UNDER CASHIER..."
+		},
+		{
+			"restaurant": "POTBELLY SANDWICH WORKS, LLC",
+			"date": "2026-01-20",
+			"note": "... STILL OBSERVED EVIDENCE OF 15 OR MORE LIVE ROACHES CRAWLING ON FLOOR NEAR & BEHIND COLD HOLDING LINE PREP COOLER,ON THE LEFT SIDE WALL AT ICE CREAM FREEZER,MOTOR OF REAR CHEST FREEZER,ON WALL UNDERNEATH 3- COMPARTMENT SINK DRAIN BOARD,ON FLOOR AT MOPS NEXT TO HOT WATER TANK,ON EXTERIOR OF HOT WATER..."
+		},
+		{
+			"restaurant": "CHEESIE'S PUB & GRUB",
+			"date": "2026-01-30",
+			"note": "... OBSERVED LIVE LARGE RAT ACTIVITY ON SITE AT TIME OF RE-INSPECTION.LIVE RAT OBSERVED IN BASEMENT AREA IN REAR STORAGE AREA AND OFFICE AREA. INSTRUCTED PERSON IN CHARGE TO CONTACT LICENSED PEST CONTROL..."
+		},
+		{
+			"restaurant": "RYUU ASIAN BBQ",
+			"date": "2025-12-19",
+			"note": "... 450 DROPPINGS THROUGHOUT THE ENTIRE BASEMENT STORAGE AREAS.INSTRUCTED TO CLEAN AND REMOVE ALL RODENT DROPPINGS FROM ALL AFFECTED..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "TACOS Y TAMALES EL POLLO.",
+			"address": "4014 W 26TH ST",
+			"inspections": 9,
+			"why": "Inspectors found rat droppings over and over, including more than 60 in a crawl space."
+		},
+		{
+			"restaurant": "HILLTOP FAMILY RESTAURANT",
+			"address": "2800 W FOSTER AVE",
+			"inspections": 6,
+			"why": "Mouse droppings and roaches turned up in five inspections in three weeks."
+		},
+		{
+			"restaurant": "BIRDMAN RAMEN",
+			"address": "800 W BELMONT AVE",
+			"inspections": 10,
+			"why": "Rat droppings kept coming back, with up to 20 in one visit."
+		},
+		{
+			"restaurant": "BOBBY LOVE'S",
+			"address": "3729 N HALSTED ST",
+			"inspections": 6,
+			"why": "Over 100, then over 200, rat droppings in the basement, and still not fixed at the next visits."
+		},
+		{
+			"restaurant": "NEW GRAND CHINESE KITCHEN",
+			"address": "5401 S WENTWORTH AVE",
+			"inspections": 9,
+			"why": "Mouse and rat droppings, 70 or more in one visit and flies in another."
+		},
+		{
+			"restaurant": "HOTEL LINCOLN",
+			"address": "1816 N CLARK ST",
+			"inspections": 6,
+			"why": "Over 75 small flies in one area and 35 more in the basement food prep area."
+		},
+		{
+			"restaurant": "MR. B'S CARIBBEAN GRILL, INC.",
+			"address": "4801 N MILWAUKEE AVE",
+			"inspections": 3,
+			"why": "More than 100 rodent droppings in the basement, found on all three visits."
+		},
+		{
+			"restaurant": "LUIGI'S PIZZA",
+			"address": "4212 W MADISON ST",
+			"inspections": 5,
+			"why": "Over 100 rat droppings, and the problem was still there a week later."
+		},
+		{
+			"restaurant": "POPEYE'S LOUISIANA KITCHEN",
+			"address": "10331 S KEDZIE AVE",
+			"inspections": 5,
+			"why": "Dozens of live roaches, and a week later there were too many to count."
+		},
+		{
+			"restaurant": "POTBELLY SANDWICH WORKS, LLC",
+			"address": "111 E WACKER DR",
+			"inspections": 5,
+			"why": "Six live roaches, then 15 or more, with dead ones all over."
+		}
+	]
+}

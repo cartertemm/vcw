@@ -1,0 +1,129 @@
+{
+	"slug": "new-york",
+	"name": "New York",
+	"state": "NY",
+	"hasNotes": false,
+	"from": "2025-12-16",
+	"to": "2026-12-13",
+	"inspections": 30135,
+	"restaurants": 20538,
+	"violations": 96083,
+	"pestShare": 0.27,
+	"score": 85,
+	"short": "Nearly three in ten inspections turned up mice, rats, roaches or flies.",
+	"summary": "Inspectors in New York kept finding pests. Mice, rats, roaches and flies showed up in over a quarter of inspections. Sewage in food areas and cold or hot food at the wrong temperature came up a lot too. A few places got caught with rats or roaches visit after visit.",
+	"worstNotes": [
+		{
+			"restaurant": "VIDA LOUNGE",
+			"date": "2026-04-23",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "TAPAS ON LEX",
+			"date": "2026-04-01",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "1313 CAFE & JUICE BAR",
+			"date": "2026-03-12",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "RASA THAI",
+			"date": "2026-12-03",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "TAL BAGELS",
+			"date": "2026-07-17",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "CJ'S CAFE",
+			"date": "2026-09-09",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "BLACK OLIVE DELI",
+			"date": "2026-01-20",
+			"note": "Food preparation area, food storage area, or other area used by employees or patrons, contaminated by sewage or liquid waste."
+		},
+		{
+			"restaurant": "NEW OCEAN",
+			"date": "2026-11-24",
+			"note": "Food worker or vendor working or is knowingly or negligently permitted to work in FSE while afflicted with infected wound or reportable communicable disease. No spitting allowed. Spitting anywhere in the establishment is prohibited."
+		},
+		{
+			"restaurant": "DHANSHIRI",
+			"date": "2026-03-26",
+			"note": "Evidence of rats or live rats in establishment's food or non-food areas."
+		},
+		{
+			"restaurant": "LINDA AZOGUENITA BAKERY & RESTAURANT",
+			"date": "2026-11-25",
+			"note": "Live animal other than fish in tank or service animal present in facility’s food or non-food area."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "VIDA LOUNGE",
+			"address": "41-07 99 STREET, Queens",
+			"inspections": 8,
+			"why": "Rats, roaches and flies, plus sewage in the food area twice."
+		},
+		{
+			"restaurant": "DHANSHIRI",
+			"address": "169-28 HILLSIDE AVENUE, Queens",
+			"inspections": 6,
+			"why": "Rats or mice and live roaches found in four different inspections."
+		},
+		{
+			"restaurant": "LINDA AZOGUENITA BAKERY & RESTAURANT",
+			"address": "51-01 108 STREET, Queens",
+			"inspections": 7,
+			"why": "Mice, rats, roaches and flies, and a live animal in the kitchen."
+		},
+		{
+			"restaurant": "CJ'S CAFE",
+			"address": "875 FLATBUSH AVENUE, Brooklyn",
+			"inspections": 6,
+			"why": "Sewage in the food area, mice and flies, and a live animal inside."
+		},
+		{
+			"restaurant": "O'S NATURAL",
+			"address": "683 MYRTLE AVENUE, Brooklyn",
+			"inspections": 6,
+			"why": "Roaches or flies at almost every visit, plus a sewage problem."
+		},
+		{
+			"restaurant": "BLACK OLIVE DELI",
+			"address": "82-39 164 STREET, Queens",
+			"inspections": 5,
+			"why": "Rats, flies and sewage in the food area."
+		},
+		{
+			"restaurant": "INDIAN KITCHEN",
+			"address": "739 GRAND STREET, Brooklyn",
+			"inspections": 6,
+			"why": "Live roaches at five of six inspections."
+		},
+		{
+			"restaurant": "RINCONCITO DOMEX",
+			"address": "505 DEKALB AVENUE, Brooklyn",
+			"inspections": 6,
+			"why": "Live roaches at four of six inspections."
+		},
+		{
+			"restaurant": "CARIB SEAFOOD RESTAURANT & BAR",
+			"address": "2521 WEBSTER AVENUE, Bronx",
+			"inspections": 5,
+			"why": "Mice at all four of the visits that found pests."
+		},
+		{
+			"restaurant": "KPOT KOREAN BBQ & HOT POT",
+			"address": "1217 SURF AVENUE, Brooklyn",
+			"inspections": 5,
+			"why": "Rats, roaches and flies in four of five inspections."
+		}
+	]
+}

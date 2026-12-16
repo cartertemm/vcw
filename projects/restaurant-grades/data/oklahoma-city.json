@@ -1,0 +1,129 @@
+{
+	"slug": "oklahoma-city",
+	"name": "Oklahoma City",
+	"state": "OK",
+	"hasNotes": true,
+	"from": "2025-12-16",
+	"to": "2026-12-16",
+	"inspections": 13226,
+	"restaurants": 5778,
+	"violations": 16669,
+	"pestShare": 0.025,
+	"score": 52,
+	"short": "Roaches and mice show up a lot, and moldy ice machines are almost routine.",
+	"summary": "Inspectors in Oklahoma City kept finding mold like gunk inside ice machines and on soda nozzles. Live roaches, mouse droppings and flies turned up in a lot of kitchens, and a few places closed for sewage backups or no water. Plenty of visits were clean, but the repeat offenders got hit again and again.",
+	"worstNotes": [
+		{
+			"restaurant": "DEL CITY MIDDLE SCHOOL",
+			"date": "2026-11-30",
+			"note": "No hot water available in facility - water temp at 65F Live mouse observed by front of serving line. Mouse droppings present on multiple food racks (person in charge took racks to dishwashing area to be cleaned), food rack bags (person in charge discarded immediately), and on top of chili sauce in pantry. ..."
+		},
+		{
+			"restaurant": "BRAUMS #22",
+			"date": "2026-11-10",
+			"note": "Observed live mice inside electrical compartment at drive through next to fryer.// Mice dropping inside electrical box compartment below milkshake mixer. Hamburger at WIC at 47F (Discarded)// Chili at WIC at 54 (discarded) ..."
+		},
+		{
+			"restaurant": "CHURCH'S CHICKEN",
+			"date": "2026-06-08",
+			"note": "Small sized roaches observed crawling on walls in kitchen, specifically corner wall near Duke oven; One small roach observed crawling on floor underneath front counter near trash can. Sewage back up in kitchen throughout facility, creating pooling. Sewage back up observed beside 3-compartment sink, originating from floor drain underneath 3-compartment sink. ... Facility will voluntarily close until plumbing is repaired and all areas sanitized and cleaned."
+		},
+		{
+			"restaurant": "BOURBON STREET CAFE",
+			"date": "2026-10-06",
+			"note": "... Live roaches observed throughout kitchen- on walls, pipes under three compartment sink, on wall in dry storage, on floor at kitchen ric , on floor in front of grill, and dead roaches observed on dishwashing machines. Gnats observed throughout food prep area and bar. ... Raid bug spray observed in salad prep area on shelf. ... Spray gun nozzle and fountain drink nozzles observed with dark mold like substances. ..."
+		},
+		{
+			"restaurant": "PHO B & B",
+			"date": "2026-10-05",
+			"note": "... Significant evidence of pests through entire facility including excessive droppings and dead mice present. Live roach observed by prep table. ... Mouse droppings present on water heater. Mouse droppings present under three compartment sink. ... 3 dead mice observed under shelf by reach in freezer. ..."
+		},
+		{
+			"restaurant": "FAMILY DOLLAR #1822",
+			"date": "2026-10-27",
+			"note": "Rodent activity observed in the candy aisle, in the cat food aisle, and the bagged popcorn aisle. Rodent droppings observed on the shelves holding candy, like peppermint mints and Kit Kat bars. Rodent droppings observed on the shelf where the bagged popcorn and peanuts are located. Rodent droppings in between the bagged chips on the chips aisle. ... Shelves holding the cat food with rodent droppings and rodent urine. ..."
+		},
+		{
+			"restaurant": "MOCHINUT",
+			"date": "2026-07-20",
+			"note": "Cockroaches not controlled. Cockroaches on the floor of the kitchen in the central walkway, on the floor on the front service area underneath the permits, underneath the central preparation table, and on the wall in the electrical socket behind the preparation table. Sticky traps full of cockroaches underneath the central preparation table. ... Requesting facility to voluntarily close due to infestation of cockroaches. ..."
+		},
+		{
+			"restaurant": "ALL AMERICAN PIZZA",
+			"date": "2026-03-30",
+			"note": "... Employees are unable to wash hands due to the sewage issues currently happening. ... Unable to wash equipment or utensils due to the sewage issues currently happening. Sewage back up under the three compartment sink. When any faucet is ran it come out at floor drain and at the neighboring food places next door. ... Please remain closed and email me an update when the issues have been resolved. ..."
+		},
+		{
+			"restaurant": "PIZZALAND",
+			"date": "2026-11-02",
+			"note": "... Observed employee touching ready to eat chicken with bare hands. ... Observed dough left unprotected on food equipment (non prep surface) with several flies on top. *CDI- person in charge discarded dough. Excessive amounts of flies throughout the facility. Excessive rodent droppings along floors and shelving. ..."
+		},
+		{
+			"restaurant": "REED CENTER",
+			"date": "2026-11-02",
+			"note": "Several live roaches observed on dishwasher. Live roaches observed in storage room by mop sink. Evidence of mice present in back storage area. ... Dead roaches on floor along wall where two ice machines are. Fully sticky trap under ice machine on the right. ... Mouse droppings present in back dry storage area. ..."
+		}
+	],
+	"worstRestaurants": [
+		{
+			"restaurant": "BOURBON STREET CAFE",
+			"address": "100 E CALIFORNIA, STE C100",
+			"inspections": 9,
+			"why": "Live roaches turned up on almost every visit, plus mold on the ceiling and soda nozzles."
+		},
+		{
+			"restaurant": "CHURCH'S CHICKEN",
+			"address": "3920 SE 15",
+			"inspections": 14,
+			"why": "Live roaches all over the kitchen and storage again and again."
+		},
+		{
+			"restaurant": "FAMILY DOLLAR #1822",
+			"address": "804 W BRITTON",
+			"inspections": 9,
+			"why": "Mouse droppings on shelves of candy, chips and rice, and the store was asked to close."
+		},
+		{
+			"restaurant": "PIZZA ZONE",
+			"address": "3618 N PENN",
+			"inspections": 6,
+			"why": "Mice chewed into food and droppings kept showing up, so they were asked to close."
+		},
+		{
+			"restaurant": "THE BOOM SHOW ROOM",
+			"address": "2218 NW 39",
+			"inspections": 6,
+			"why": "Adult and baby roaches under the bar fridges and above the hand sink."
+		},
+		{
+			"restaurant": "JEFFS COUNTRY CAFE",
+			"address": "3401 N CLASSEN BLVD",
+			"inspections": 6,
+			"why": "Rodent droppings behind the stove and prep tables in visit after visit."
+		},
+		{
+			"restaurant": "MOCHINUT",
+			"address": "2431 N CLASSEN",
+			"inspections": 8,
+			"why": "Roaches on the floor, walls and traps, and they were asked to close for an infestation."
+		},
+		{
+			"restaurant": "DEL CITY MIDDLE SCHOOL",
+			"address": "2300 LINDA LANE",
+			"inspections": 7,
+			"why": "Live mouse in the serving area and droppings on food racks, once with no hot water."
+		},
+		{
+			"restaurant": "CHURCH'S CHICKEN",
+			"address": "1012 SW 59",
+			"inspections": 15,
+			"why": "Roaches and sewage backing up in the kitchen, and a voluntary closure."
+		},
+		{
+			"restaurant": "FIVE STAR TRUCK STOP",
+			"address": "4600 NE 120",
+			"inspections": 12,
+			"why": "Mouse droppings by the onions and rice, plus a walk in freezer shut down until cleaned."
+		}
+	]
+}
