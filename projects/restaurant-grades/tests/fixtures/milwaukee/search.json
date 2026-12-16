@@ -1,0 +1,107 @@
+
+[
+  {
+      "FacilityID":"MOTR-AHJN84",
+      "unid":"E355497582C01FDD862580A6005EA2BF",
+      "SubType":"Retail Food - Not Serving Meals, CS",
+      "PhoneDay":"(555) 555-0100",
+      "Address":"2816 W FOND DU LAC AVE",
+      "PermitNumber":"",
+      "name":"ABC BEER & LIQUOR DEPOT",
+      "PostalCode":"53210",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"EPOE-AJNQTB",
+      "unid":"F2EF534A3CD033C5862580CA006AD3DC",
+      "SubType":"Retail Food - Not Serving Meals",
+      "PhoneDay":"(555) 555-0100",
+      "Address":"1819 N 12TH ST",
+      "PermitNumber":"",
+      "name":"ABC BEER & LIQUOR DEPOT II",
+      "PostalCode":"53205",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"NAVA-C4RNWP",
+      "unid":"05555783783D79088625870D0061F188",
+      "SubType":"Retail Food - Not Serving Meals, CS",
+      "PhoneDay":"",
+      "Address":"1143 S 22ND ST",
+      "PermitNumber":"",
+      "name":"ABC FOOD & LIQUOR",
+      "PostalCode":"53204",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"DHUR-AHYSRP",
+      "unid":"2956A2A081BE5832862580B40073F59C",
+      "SubType":"Retail Food - Not Serving Meals, CS",
+      "PhoneDay":"",
+      "Address":"3901 W VLIET ST",
+      "PermitNumber":"",
+      "name":"ABC LIQUOR",
+      "PostalCode":"53208",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"EPOE-AH4KUM",
+      "unid":"351ACBAFA7E8AD4C86258098005394C5",
+      "SubType":"Retail Food - Not Serving Meals",
+      "PhoneDay":"(555) 555-0100",
+      "Address":"1606 N 35TH ST",
+      "PermitNumber":"",
+      "name":"ABC LIQUOR & BEER DEPOT III",
+      "PostalCode":"53208",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"KDOE-DV5L8G",
+      "unid":"1431719CE56D62F686258E1900554EE0",
+      "SubType":"Retail Food - Serving Meals",
+      "PhoneDay":"",
+      "Address":"2808 S 13TH ST",
+      "PermitNumber":"",
+      "name":"ABDUL EKB HALAL GROCERY",
+      "PostalCode":"53215",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"NAVA-DQAPXR",
+      "unid":"BCA761515084DFF486258D7E0066CA48",
+      "SubType":"Retail Food - Serving Meals, Mobile Base",
+      "PhoneDay":"",
+      "Address":"1336 S 7TH ST",
+      "PermitNumber":"",
+      "name":"ABUELITAS RECETAS FOOD TRUCK",
+      "PostalCode":"53204",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  },
+  {
+      "FacilityID":"NAVA-DQAPXL",
+      "unid":"722CC3853EDA591586258D7E0066C25E",
+      "SubType":"Retail Food - Serving Meals, Mobile",
+      "PhoneDay":"",
+      "Address":"1336 S 7TH ST",
+      "PermitNumber":"",
+      "name":"ABUELITAS RECETAS FOOD TRUCK #1023",
+      "PostalCode":"53204",
+      "City":"MILWAUKEE",
+      "FacilityType":"Food Facilities",
+      "Province":"WI"
+  }
+]
