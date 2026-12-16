@@ -45,10 +45,6 @@ function parseBlock(block) {
 	return { violations, notes: notes.join(" "), result: null };
 }
 
-export function parseFacilityName(html) {
-	return decode(html.match(/<div id="demographic"[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/)?.[1] ?? "");
-}
-
 export function parseFacilityPage(html) {
 	const inspections = [];
 	for (const block of html.split(REPORT_BLOCK).slice(1)) {
@@ -58,6 +54,19 @@ export function parseFacilityPage(html) {
 		inspections.push({ inspectionId, date, restaurant: decode(block.match(/<b>([\s\S]*?)<\/b><\/div>/)?.[1] ?? ""), ...parseBlock(block) });
 	}
 	return inspections;
+}
+
+export function facilityRecords(html, facility) {
+	return parseFacilityPage(html).map(inspection => ({
+		id: inspection.inspectionId,
+		restaurant: inspection.restaurant || facility.restaurant,
+		address: facility.address,
+		date: inspection.date,
+		score: null,
+		result: inspection.result,
+		violations: inspection.violations,
+		notes: inspection.notes
+	}));
 }
 
 async function getText(http, path) {
@@ -87,14 +96,9 @@ export async function fetchCity(slug, { since, http, write, has, log }) {
 				seen.add(facility.facilityId);
 				const facilityHtml = await getText(http, `estab.cfm?facilityID=${facility.facilityId}`);
 				if (!facilityHtml) continue;
-				const ownName = parseFacilityName(facilityHtml).toLowerCase();
-				for (const inspection of parseFacilityPage(facilityHtml)) {
-					if (ownName && inspection.restaurant.toLowerCase() !== ownName) {
-						log(`skipped inspection ${inspection.inspectionId} of "${inspection.restaurant}" on page of "${ownName}"`);
-						continue;
-					}
-					if (inspection.date < since || has(inspection.inspectionId)) continue;
-					write({ id: inspection.inspectionId, restaurant: facility.restaurant, address: facility.address, date: inspection.date, score: null, result: inspection.result, violations: inspection.violations, notes: inspection.notes });
+				for (const record of facilityRecords(facilityHtml, facility)) {
+					if (record.date < since || has(record.id)) continue;
+					write(record);
 					inspections++;
 				}
 			}

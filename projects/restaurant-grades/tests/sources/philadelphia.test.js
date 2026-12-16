@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseFacilityName, parseFacilityPage, parseSearchPage, parseZips } from "../../sources/philadelphia.js";
+import { facilityRecords, parseFacilityPage, parseSearchPage, parseZips } from "../../sources/philadelphia.js";
 
 const load = name => readFileSync(new URL(`../fixtures/philadelphia/${name}`, import.meta.url), "utf8");
 
@@ -24,8 +24,20 @@ test("lists inspections of the facility and skips blank ones", () => {
 	]);
 });
 
-test("reads the facility name from the page header", () => {
-	assert.equal(parseFacilityName(load("facility.html")), "2401 Walnut Restaurant and Bar");
+test("keeps every inspection on a facility page under its own name", () => {
+	const facility = { facilityId: "X", restaurant: "2401 Walnut", address: "2401 Walnut St STE 300, Philadelphia, PA 19103" };
+	const records = facilityRecords(load("facility.html"), facility);
+	assert.deepEqual(records.map(({ id, restaurant, address }) => ({ id, restaurant, address })), [
+		{ id: "3E8C58E0-9EEB-EEC1-C9F07A1C846397BF", restaurant: "2401 Walnut Restaurant and Bar", address: facility.address },
+		{ id: "1380B8A0-AAEE-CE13-0E52F526305F3D99", restaurant: "Spread Bagelry", address: facility.address }
+	]);
+	assert.equal(records[1].violations.length, 7);
+	assert.equal(records[1].score, null);
+});
+
+test("falls back to the search name when an inspection has none", () => {
+	const html = load("facility.html").replace("<b>Spread Bagelry</b>", "<b></b>");
+	assert.equal(facilityRecords(html, { restaurant: "Search Name", address: null })[1].restaurant, "Search Name");
 });
 
 test("reads violations and notes of an inspection", () => {
