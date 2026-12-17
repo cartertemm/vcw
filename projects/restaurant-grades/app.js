@@ -99,7 +99,8 @@
 		const picker = document.getElementById("city-picker");
 		const sorted = grades.slice().sort((a, b) => a.name.localeCompare(b.name));
 		picker.append(...sorted.map(city => el("option", { value: city.slug }, cityLabel(city))));
-		picker.addEventListener("change", () => {
+		document.getElementById("city-form").addEventListener("submit", event => {
+			event.preventDefault();
 			const city = grades.find(item => item.slug === picker.value);
 			if (!city) return;
 			const heading = document.getElementById(headingId(city));

@@ -10,7 +10,7 @@
 <main>
 	<h1>Restaurant Grades</h1>
 	<p class="intro">Big US cities, ranked by how gross their restaurant inspections were over the last year. An AI read what the inspectors wrote and gave each city a score from 0 to 100. Higher is grosser. It's a side project, so don't take it as health advice.</p>
-	<p class="picker"><label for="city-picker">Go to a city</label> <select id="city-picker"><option value="">Pick one</option></select></p>
+	<form class="picker" id="city-form"><label for="city-picker">Go to a city</label> <select id="city-picker"><option value="">Pick one</option></select> <button type="submit">Go</button></form>
 	<h2>The ranking</h2>
 	<p class="sort">Sort by <button type="button" data-sort="score" aria-pressed="true">Score</button> <button type="button" data-sort="name" aria-pressed="false">City name</button></p>
 	<table class="ranking">
