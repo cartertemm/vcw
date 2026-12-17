@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addPlaneDetails, loadAircraftDetails } from './aircraft-models.js';
 import { createAppServer } from './app-server.js';
@@ -11,7 +12,8 @@ const DEFAULT_PORT = 8126;
 const REFRESH_MS = 90_000;
 const OBSERVED_ROUTES_HOUR_UTC = 6;
 const PORT = Number(process.env.PORT) || DEFAULT_PORT;
-const CACHE_FILE = fileURLToPath(new URL('./cache/observed-routes.json', import.meta.url));
+const CACHE_DIR = process.env.DATA_DIR || fileURLToPath(new URL('./cache/', import.meta.url));
+const CACHE_FILE = join(CACHE_DIR, 'observed-routes.json');
 
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
