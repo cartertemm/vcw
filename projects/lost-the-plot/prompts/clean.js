@@ -1,4 +1,4 @@
-export default [
+const cleanPrompts = [
 	"The wedding was fine until",
 	"I thought I knew my mom, until the day that",
 	"Nobody at the funeral expected",

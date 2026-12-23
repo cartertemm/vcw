@@ -1,9 +1,3 @@
-import cleanPrompts from "./prompts/clean.js";
-import nsfwPrompts from "./prompts/nsfw.js";
-import { addSentence, clearStory, createGame, currentScreen, drawPrompt, startStory } from "./story.js";
-import { loadGame, saveGame } from "./storage.js";
-import { canSpeak, isSpeaking, speak, stopSpeaking } from "./speech.js";
-
 const PACKS = { clean: cleanPrompts, nsfw: nsfwPrompts };
 const SCREENS = { start: renderStart, prompt: renderPrompt, pass: renderPass, end: renderEnd };
 const STATUS_CLEAR_MS = 3000;

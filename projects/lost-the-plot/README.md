@@ -20,15 +20,9 @@ The prompts are in `prompts/clean.js` and `prompts/nsfw.js`. An AI wrote all of 
 
 ## Run it locally
 
-You need Node.js. There's nothing to install or build.
+Open `index.html` in your browser. There's nothing to install or build.
 
-```
-npm start
-```
-
-Then open `http://localhost:8126/`.
-
-To run the tests:
+To run the tests, you need Node.js:
 
 ```
 npm test

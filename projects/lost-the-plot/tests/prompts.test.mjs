@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import clean from "../prompts/clean.js";
-import nsfw from "../prompts/nsfw.js";
+import { loadScript } from "./load-script.mjs";
+
+const clean = loadScript("prompts/clean.js", "cleanPrompts");
+const nsfw = loadScript("prompts/nsfw.js", "nsfwPrompts");
 
 const all = [...clean, ...nsfw];
 

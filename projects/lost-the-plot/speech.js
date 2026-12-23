@@ -1,9 +1,9 @@
-export const canSpeak = "speechSynthesis" in window;
+const canSpeak = "speechSynthesis" in window;
 
 // Safari can drop the end event of an utterance that nothing references.
 let queue = [];
 
-export function speak(sentences, onDone) {
+function speak(sentences, onDone) {
 	stopSpeaking();
 	// One utterance per sentence, because Chrome cuts off long ones.
 	const utterances = sentences.map(sentence => new SpeechSynthesisUtterance(sentence));
@@ -20,11 +20,11 @@ export function speak(sentences, onDone) {
 	});
 }
 
-export function stopSpeaking() {
+function stopSpeaking() {
 	queue = [];
 	if (canSpeak) speechSynthesis.cancel();
 }
 
-export function isSpeaking() {
+function isSpeaking() {
 	return queue.length > 0;
 }

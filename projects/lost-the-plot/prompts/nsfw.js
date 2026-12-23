@@ -1,4 +1,4 @@
-export default [
+const nsfwPrompts = [
 	"The orgy was fine until",
 	"The one-night stand got weird when",
 	"I woke up naked in",

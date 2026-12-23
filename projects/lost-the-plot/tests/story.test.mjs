@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addSentence, clearStory, createGame, currentScreen, drawPrompt, startStory, tidySentence } from "../story.js";
+import { loadScript } from "./load-script.mjs";
+
+loadScript("story.js");
 
 const PACKS = { clean: ["A", "B", "C"], nsfw: ["X"] };
 
