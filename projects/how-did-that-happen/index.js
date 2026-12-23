@@ -28,16 +28,16 @@ function renderStart() {
 		<h1>How Did That Happen?</h1>
 		<p>Real emergency room notes with the object missing. Guess what did it.</p>
 		<form>
-			<fieldset>
-				<legend>Cases</legend>
+			<div class="options">
+				<p>Cases</p>
 				<label><input type="radio" name="pack" value="clean"> Clean</label>
 				<label><input type="radio" name="pack" value="nsfw"> NSFW</label>
-			</fieldset>
-			<fieldset>
-				<legend>How to play</legend>
+			</div>
+			<div class="options">
+				<p>How to play</p>
 				<label><input type="radio" name="mode" value="quiz"> Pick from four</label>
 				<label><input type="radio" name="mode" value="shout"> Shout it out, for groups</label>
-			</fieldset>
+			</div>
 			<button type="submit">Start</button>
 		</form>
 	`);
@@ -95,7 +95,7 @@ function renderAnswer(current, pick) {
 		<h1></h1>
 		<p id="full"></p>
 		<h2>The original note</h2>
-		<blockquote></blockquote>
+		<p id="note"></p>
 		<h2>More about this case</h2>
 		<ul id="details"></ul>
 		${isQuiz ? `<p>Score: ${game.right} out of ${game.total}</p>` : ""}
@@ -105,7 +105,7 @@ function renderAnswer(current, pick) {
 	const verdict = isRight ? "Right! " : "Wrong. ";
 	app.querySelector("h1").textContent = `${isQuiz ? verdict : ""}It was ${current.answer}.`;
 	app.querySelector("#full").textContent = fillBlank(current);
-	app.querySelector("blockquote").textContent = current.note;
+	app.querySelector("#note").textContent = current.note;
 	current.details.forEach(detail => {
 		const item = document.createElement("li");
 		item.textContent = detail;

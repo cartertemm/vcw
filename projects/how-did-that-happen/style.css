@@ -61,18 +61,23 @@ a:focus-visible {
 	outline-offset: 2px;
 }
 
-fieldset {
+.options {
 	margin: 1rem 0;
+	padding: 0.5rem 1rem;
 	border: 1px solid var(--accent);
 	border-radius: 0.5rem;
 }
 
-fieldset label {
+.options p {
+	margin: 0;
+}
+
+.options label {
 	display: block;
 	padding: 0.5rem 0;
 }
 
-blockquote {
+#note {
 	margin: 0 0 1.5rem;
 	padding-left: 1rem;
 	border-left: 4px solid var(--accent);
@@ -82,7 +87,7 @@ a {
 	color: var(--accent);
 }
 
-footer {
+#about {
 	margin-top: 3rem;
 	font-size: 1rem;
 	border-top: 1px solid var(--accent);
