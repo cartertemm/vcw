@@ -61,18 +61,13 @@ a:focus-visible {
 	outline-offset: 2px;
 }
 
-.options {
+fieldset {
 	margin: 1rem 0;
-	padding: 0.5rem 1rem;
 	border: 1px solid var(--accent);
 	border-radius: 0.5rem;
 }
 
-.options p {
-	margin: 0;
-}
-
-.options label {
+fieldset label {
 	display: block;
 	padding: 0.5rem 0;
 }

@@ -28,16 +28,16 @@ function renderStart() {
 		<h1>How Did That Happen?</h1>
 		<p>Real emergency room notes with the object missing. Guess what did it.</p>
 		<form>
-			<div class="options">
-				<p>Cases</p>
+			<fieldset>
+				<legend>Cases</legend>
 				<label><input type="radio" name="pack" value="clean"> Clean</label>
 				<label><input type="radio" name="pack" value="nsfw"> NSFW</label>
-			</div>
-			<div class="options">
-				<p>How to play</p>
+			</fieldset>
+			<fieldset>
+				<legend>How to play</legend>
 				<label><input type="radio" name="mode" value="quiz"> Pick from four</label>
 				<label><input type="radio" name="mode" value="shout"> Shout it out, for groups</label>
-			</div>
+			</fieldset>
 			<button type="submit">Start</button>
 		</form>
 	`);
