@@ -2,7 +2,7 @@
 
 Usage: python choose_cases.py DATA_DIR ROUND
 
-A case is dropped if either judge scored it 0. It is nsfw if either judge said so.
+A case is dropped if either judge scored it 0, or if the average is under LOWEST_SCORE. It is nsfw if either judge said so.
 Only a few cases can share an object, which keeps the packs varied.
 """
 import csv
@@ -10,6 +10,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+LOWEST_SCORE = 4.5
 WANTED = {"clean": 880, "nsfw": 220}
 MOST_PER_OBJECT = {"clean": 8, "nsfw": 12}
 SET_SIZE = 50
@@ -35,7 +36,7 @@ def main():
 		notes = {row[0]: row[4] for row in csv.reader(file, delimiter="\t")}
 	ranked = []
 	for case_id, votes in read_judges(finals, notes).items():
-		if len(votes) == 2 and all(score for score, _, _ in votes):
+		if len(votes) == 2 and all(score for score, _, _ in votes) and sum(vote[0] for vote in votes) / 2 >= LOWEST_SCORE:
 			pack = "nsfw" if any(vote[1] == "nsfw" for vote in votes) else "clean"
 			ranked.append((sum(vote[0] for vote in votes) / 2, case_id, pack, max(votes)[2]))
 	ranked.sort(key=lambda case: (-case[0], case[1]))
@@ -55,7 +56,7 @@ def main():
 	sets = [sample] + [rest[start:start + SET_SIZE] for start in range(0, len(rest), SET_SIZE)]
 	for number, cases in enumerate(sets):
 		(writing / f"{number:02}.txt").write_text("".join("\t".join(case) + "\n" for case in cases), encoding="utf-8")
-	print(f"{len(ranked)} passed both judges, chose", {pack: len(cases) for pack, cases in chosen.items()}, f"in {len(sets)} sets")
+	print(f"{len(ranked)} scored high enough, chose", {pack: len(cases) for pack, cases in chosen.items()}, f"in {len(sets)} sets")
 	print("last score taken", lowest)
 
 
