@@ -1,0 +1,7 @@
+{
+	"name": "how-did-that-happen",
+	"private": true,
+	"scripts": {
+		"test": "node --test"
+	}
+}
