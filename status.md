@@ -13,6 +13,7 @@ This document tracks both the status of the things that I've built (OK fine my a
 - Focus. Brainwave entrainment and soundscape sculpting. A single-file, zero-dependency web app inspired by papers on the impact of sonic frequencies on mood (creativity, focus and concentration, etc). Sounded better on paper than in reality, but sometimes you gotta try doing something to know that you're in way over your head.
 - Hello World. Welcome to Vibe Code Weekly!
 - Higher or Lower: Salaries. Two public jobs, pick the one that pays more. Uses real payroll data from three cities and two states.
+- How Did That Happen? Real emergency room notes with the object missing, and you guess what did it. Comes with a mode for shouting out answers in a group, and an NSFW pack for exactly what you think.
 - Income Spending Flowchart. An accessible, interactive version of the r/personalfinance Personal Income Spending Flowchart for the US and Canada, and a demonstration of how to make a flowchart accessible.
 - Lost the Plot. A pass-the-phone story game. Everyone adds a sentence but only sees the one before it, and the phone reads the whole mess aloud at the end.
 - Most Likely To. Electronic version of the "Most Likely To" card game, with both SFW and NSFW packs.
