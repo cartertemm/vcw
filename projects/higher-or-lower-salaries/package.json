@@ -1,0 +1,9 @@
+{
+	"name": "higher-or-lower-salaries",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test",
+		"fetch": "node tools/fetch-jobs.mjs"
+	}
+}
