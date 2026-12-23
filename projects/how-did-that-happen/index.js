@@ -27,7 +27,7 @@ function renderStart() {
 	show(`
 		<h1>How Did That Happen?</h1>
 		<p>Real emergency room notes with the object missing. Guess what did it.</p>
-		<form>
+		<form role="presentation">
 			<fieldset>
 				<legend>Cases</legend>
 				<label><input type="radio" name="pack" value="clean"> Clean</label>
