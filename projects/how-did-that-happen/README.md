@@ -46,4 +46,4 @@ About 4.4 million notes haven't been read yet. The scripts in `tools` keep track
 2. Have an AI follow `pick-brief.md` for each batch. `check_picks.py DATA_DIR LAST_BATCH` shows which batches are left.
 3. `make_finals.py DATA_DIR ROUND FIRST_BATCH LAST_BATCH` gathers the best picks from the new batches. Round 1 used batches 1 to 440, so start round 2 at 441. Have two AIs score each set with `judge-brief.md`.
 4. `choose_cases.py DATA_DIR ROUND` keeps the winners. Have one AI write the questions with `write-brief.md`, and another check them with `check-brief.md`.
-5. `build_cases.py DATA_DIR` writes `cases/clean.js` and `cases/nsfw.js` from every round. Raise `MOST` in the script to fit more cases.
+5. `build_cases.py DATA_DIR` writes `cases/clean.js` and `cases/nsfw.js` from every round. To remove a case, change its line in the `.checks.jsonl` file to `{"id": "...", "ok": false, "problem": "why", "drop": true}` and build again.

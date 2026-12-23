@@ -15,7 +15,7 @@ from pathlib import Path
 from case_details import describe
 from make_batches import clean_note
 
-MOST = {"clean": 800, "nsfw": 200}
+PACKS = ("clean", "nsfw")
 NARRATIVE = 21
 RACE = re.compile(
 	r"((?:\b|(?<=\d))Y\.?/?O\.?\s?)(?:HISP |[WBHA][ /]?)(?=(?:FE)?MALE\b|[MF]\b)"
@@ -63,10 +63,8 @@ def main():
 	data = Path(sys.argv[1])
 	questions = list(read_questions(data / "work"))
 	rows = read_rows(data, [case_id for case_id, _, _ in questions])
-	packs = {pack: [] for pack in MOST}
+	packs = {pack: [] for pack in PACKS}
 	for case_id, pack, question in questions:
-		if len(packs[pack]) == MOST[pack]:
-			continue
 		row = rows[case_id]
 		packs[pack].append({
 			"id": case_id,
