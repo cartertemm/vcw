@@ -8,23 +8,31 @@ function setGame(nextGame) {
 	saveGame(game);
 }
 
-function show(html) {
-	app.innerHTML = html;
+function createPage(html) {
+	const page = document.createElement("div");
+	page.innerHTML = html;
+	return page;
+}
+
+// Removing the focused button first makes screen readers read part of the new page before the heading.
+function showPage(page) {
+	const heading = page.querySelector("h1");
+	heading.tabIndex = -1;
+	app.prepend(heading);
+	heading.focus();
+	while (heading.nextSibling) {
+		heading.nextSibling.remove();
+	}
+	app.append(...page.childNodes);
 	window.scrollTo(0, 0);
 }
 
-function focusHeading() {
-	const heading = app.querySelector("h1");
-	heading.tabIndex = -1;
-	heading.focus();
-}
-
-function onClick(action, handler) {
-	app.querySelector(`[data-action="${action}"]`).addEventListener("click", handler);
+function onClick(page, action, handler) {
+	page.querySelector(`[data-action="${action}"]`).addEventListener("click", handler);
 }
 
 function renderStart() {
-	show(`
+	const page = createPage(`
 		<h1>How Did That Happen?</h1>
 		<p>Real emergency room notes with the object missing. Guess what did it.</p>
 		<form role="presentation">
@@ -41,7 +49,7 @@ function renderStart() {
 			<button type="submit">Start</button>
 		</form>
 	`);
-	const form = app.querySelector("form");
+	const form = page.querySelector("form");
 	form.elements.pack.value = game.pack;
 	form.elements.mode.value = game.mode;
 	form.addEventListener("submit", event => {
@@ -49,10 +57,10 @@ function renderStart() {
 		setGame(startGame(game, form.elements.pack.value, form.elements.mode.value));
 		renderQuestion();
 	});
-	focusHeading();
+	showPage(page);
 }
 
-function fillHeading(text) {
+function fillHeading(page, text) {
 	const [before, after] = text.split(BLANK);
 	const line = document.createElement("span");
 	line.className = "blank";
@@ -60,29 +68,29 @@ function fillHeading(text) {
 	const spoken = document.createElement("span");
 	spoken.className = "visually-hidden";
 	spoken.textContent = "blank";
-	app.querySelector("h1").append(before, line, spoken, after);
+	page.querySelector("h1").append(before, line, spoken, after);
 }
 
 function renderQuestion() {
 	const { game: nextGame, current } = drawCase(game, PACKS);
 	setGame(nextGame);
-	show(`
+	const page = createPage(`
 		<h1></h1>
 		<p>${current.year}</p>
 		<div id="choices"></div>
 		<button type="button" data-action="quit">Quit</button>
 	`);
-	fillHeading(current.text);
+	fillHeading(page, current.text);
 	const labels = game.mode === "quiz" ? makeChoices(current) : ["Reveal"];
 	labels.forEach(label => {
 		const button = document.createElement("button");
 		button.type = "button";
 		button.textContent = label;
 		button.addEventListener("click", () => renderAnswer(current, label));
-		app.querySelector("#choices").append(button);
+		page.querySelector("#choices").append(button);
 	});
-	onClick("quit", renderStart);
-	focusHeading();
+	onClick(page, "quit", renderStart);
+	showPage(page);
 }
 
 function renderAnswer(current, pick) {
@@ -91,7 +99,7 @@ function renderAnswer(current, pick) {
 	if (isQuiz) {
 		setGame(scoreAnswer(game, isRight));
 	}
-	show(`
+	const page = createPage(`
 		<h1></h1>
 		<p id="full"></p>
 		<h2>The original note</h2>
@@ -103,17 +111,17 @@ function renderAnswer(current, pick) {
 		<button type="button" data-action="quit">Quit</button>
 	`);
 	const verdict = isRight ? "Right! " : "Wrong. ";
-	app.querySelector("h1").textContent = `${isQuiz ? verdict : ""}It was ${current.answer}.`;
-	app.querySelector("#full").textContent = fillBlank(current);
-	app.querySelector("#note").textContent = current.note;
+	page.querySelector("h1").textContent = `${isQuiz ? verdict : ""}It was ${current.answer}.`;
+	page.querySelector("#full").textContent = fillBlank(current);
+	page.querySelector("#note").textContent = current.note;
 	current.details.forEach(detail => {
 		const item = document.createElement("li");
 		item.textContent = detail;
-		app.querySelector("#details").append(item);
+		page.querySelector("#details").append(item);
 	});
-	onClick("next", renderQuestion);
-	onClick("quit", renderStart);
-	focusHeading();
+	onClick(page, "next", renderQuestion);
+	onClick(page, "quit", renderStart);
+	showPage(page);
 }
 
 renderStart();
