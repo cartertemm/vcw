@@ -1,5 +1,7 @@
 const PACKS = { clean: cleanCases, nsfw: nsfwCases };
 
+const HEADING_HEAD_START_MS = 100;
+
 const app = document.getElementById("app");
 let game = loadGame() ?? createGame();
 
@@ -14,17 +16,34 @@ function createPage(html) {
 	return page;
 }
 
-// Removing the focused button first makes screen readers read part of the new page before the heading.
+// Screen readers read part of the new page before the heading if the old page goes away
+// before they have caught up with the focus change.
 function showPage(page) {
 	const heading = page.querySelector("h1");
 	heading.tabIndex = -1;
+	const isFirstPage = !app.hasChildNodes();
 	app.prepend(heading);
 	heading.focus();
-	while (heading.nextSibling) {
-		heading.nextSibling.remove();
-	}
-	app.append(...page.childNodes);
 	window.scrollTo(0, 0);
+	if (isFirstPage) {
+		app.append(...page.childNodes);
+		return;
+	}
+	app.classList.add("switching");
+	setTimeout(() => {
+		while (heading.nextSibling) {
+			heading.nextSibling.remove();
+		}
+		app.append(...page.childNodes);
+		app.classList.remove("switching");
+	}, HEADING_HEAD_START_MS);
+}
+
+function ignoreClicksWhileSwitching(event) {
+	if (app.classList.contains("switching")) {
+		event.preventDefault();
+		event.stopPropagation();
+	}
 }
 
 function onClick(page, action, handler) {
@@ -124,4 +143,5 @@ function renderAnswer(current, pick) {
 	showPage(page);
 }
 
+app.addEventListener("click", ignoreClicksWhileSwitching, true);
 renderStart();

@@ -88,6 +88,10 @@ a {
 	border-top: 1px solid var(--accent);
 }
 
+.switching > * + * {
+	opacity: 0;
+}
+
 .blank {
 	display: inline-block;
 	width: 4rem;
