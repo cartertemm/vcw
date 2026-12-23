@@ -14,6 +14,7 @@ This document tracks both the status of the things that I've built (OK fine my a
 - Hello World. Welcome to Vibe Code Weekly!
 - Higher or Lower: Salaries. Two public jobs, pick the one that pays more. Uses real payroll data from three cities and two states.
 - Income Spending Flowchart. An accessible, interactive version of the r/personalfinance Personal Income Spending Flowchart for the US and Canada, and a demonstration of how to make a flowchart accessible.
+- Lost the Plot. A pass-the-phone story game. Everyone adds a sentence but only sees the one before it, and the phone reads the whole mess aloud at the end.
 - Most Likely To. Electronic version of the "Most Likely To" card game, with both SFW and NSFW packs.
 - Onion or Not. Determine whether a headline is real or came from The Onion. Harder than it sounds.
 - Rhythmic Captcha. the captchas you know and hate, except the only way to solve it is by repeating the rhythm you hear.
@@ -43,7 +44,6 @@ This document tracks both the status of the things that I've built (OK fine my a
 - Conspiracy or declassified? Things that different governments actually did (MKUltra, Operation Northwoods drafts, CIA heart attack gun, etc) versus invented conspiracies (possibly from r/conspiracy). Every real answer would need to link to declassified documents for verification. A game that could turn into quite the interesting rabbit hole if built correctly.
 - Guess the language. Given a short text-to-speech clip or see a transliterated sentence, you have to guess the language. Difficulty tiers from "Spanish vs French" to "Norwegian vs Danish." Again, the dataset would be the greatest challenge here, but Google Translate + TTS might make it a non-issue, from there an AI could recommend language pairs.
 - What year is this tech prediction from? "By [year], nobody will own a car." How many times have you heard that one? Given famous predictions with the date stripped, you have to guess the decade.
-- Collaborative story chain (pass-the-phone party game). A communal device and a pair of headphones is passed around the room. Each player sees/hears only the previous sentence and adds one. Once the story is complete, the app reads the glorious wreckage aloud at the end. Kinda like telephone on steroids.
 - Consensus. Everyone secretly answers a numeric question on their own phone ("what percent of people have admitted to crying at work?", "What percent of American marriages end in divorce?", etc). The app reveals the spread and the real statistic.
 - Generic guessing engine with category packs. Most of these short guessing games use a version of the same skeleton (x or y), so we should really stop re-inventing it.
 - Twenty questions. Given a word (a thing or an event probably), the crowd has to guess it. How long does it take?
