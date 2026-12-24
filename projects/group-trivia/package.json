@@ -1,0 +1,8 @@
+{
+	"name": "group-trivia",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test && python -m unittest discover tests"
+	}
+}
