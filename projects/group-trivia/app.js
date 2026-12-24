@@ -8,7 +8,7 @@
 	const { createClock, beep, buzzer } = globalThis.TriviaAudio;
 	const GAME_KEY = "group-trivia-game";
 	const USED_KEY = "group-trivia-used";
-	const OFF_BY_DEFAULT = "NSFW";
+	const NSFW = "NSFW";
 	const TIMER_WARNING_SECONDS = 5;
 	const TIMER_TICK_MS = 250;
 	const ANNOUNCE_DELAY_MS = 150;
@@ -338,11 +338,19 @@
 		}
 	}
 
+	function readCategories(form) {
+		const mode = form.get("categoryMode");
+		if (mode === "pick") {
+			return form.getAll("categories");
+		}
+		return mode === "all" ? categories : categories.filter((category) => category !== NSFW);
+	}
+
 	function readSetup() {
 		const form = new FormData(setup);
 		return {
 			mode: form.get("mode"),
-			categories: form.getAll("categories"),
+			categories: readCategories(form),
 			difficulties: form.getAll("difficulties"),
 			count: Number(form.get("count")),
 			timer: Number(form.get("timer")),
@@ -354,15 +362,16 @@
 
 	const categories = [...new Set(context.pool.map((entry) => entry.category))];
 	byId("categories").append(...categories.map((category) => el("label", {},
-		el("input", { type: "checkbox", name: "categories", value: category, defaultChecked: category !== OFF_BY_DEFAULT }),
+		el("input", { type: "checkbox", name: "categories", value: category }),
 		` ${category}`)));
 
-	function showTeamOptions() {
+	function showOptions() {
 		byId("team-options").hidden = setup.elements.mode.value !== "teams";
+		byId("categories").hidden = setup.elements.categoryMode.value !== "pick";
 	}
 
 	main.addEventListener("click", ignoreClicksWhileSwitching, true);
-	setup.addEventListener("change", showTeamOptions);
+	setup.addEventListener("change", showOptions);
 	setup.addEventListener("submit", (event) => {
 		event.preventDefault();
 		const options = readSetup();
@@ -379,6 +388,6 @@
 		localStorage.removeItem(GAME_KEY);
 		showStart();
 	});
-	showTeamOptions();
+	showOptions();
 	showStart();
 })();

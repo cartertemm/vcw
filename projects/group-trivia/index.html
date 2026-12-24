@@ -37,8 +37,14 @@
 				<label><input type="checkbox" name="steal"> Steal: teams take turns, and the next team can steal a miss</label>
 				<p>Basic questions are worth 1 point, intermediate 2, and advanced 3.</p>
 			</fieldset>
-			<fieldset id="categories">
+			<fieldset>
 				<legend>Categories</legend>
+				<label><input type="radio" name="categoryMode" value="clean" checked> Everything except NSFW</label>
+				<label><input type="radio" name="categoryMode" value="all"> Everything, with NSFW</label>
+				<label><input type="radio" name="categoryMode" value="pick"> Let me pick</label>
+			</fieldset>
+			<fieldset id="categories" hidden>
+				<legend>Pick your categories</legend>
 			</fieldset>
 			<fieldset id="difficulties">
 				<legend>Difficulty</legend>
