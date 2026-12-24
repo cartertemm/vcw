@@ -283,7 +283,7 @@ General and Celebrities,basic,boolean,no,Nutella is produced by the German compa
 General and Celebrities,advanced,multiple,no,"If someone said ""you are olid"", what would they mean?",You smell extremely unpleasant.,You are out of shape/weak. | Your appearance is repulsive. | You are incomprehensible/an idiot.,opentdb
 General and Celebrities,intermediate,boolean,no,The scientific name for the Southern Lights is Aurora Australis?,True,False,opentdb
 General and Celebrities,basic,multiple,no,"The word ""dozen"" usually refers to a group of how many objects?",12,6 | 20 | 10,opentdb
-General and Celebrities,intermediate,multiple,no,Death Valley's Badwater Basin is North America's point of lowest elevation at how many feet below sea level?,282 feet,"79 feet | 1,640 feet | 12,092 feet",opentdb
+General and Celebrities,intermediate,multiple,yes,Death Valley's Badwater Basin is North America's point of lowest elevation at how many feet below sea level?,282 feet,"79 feet | 1,640 feet | 12,092 feet",opentdb
 General and Celebrities,basic,multiple,yes,Which of the following card games revolves around numbers and basic math?,Uno,Go Fish | Twister | Munchkin,opentdb
 General and Celebrities,intermediate,multiple,no,"What name represents the letter ""M"" in the NATO phonetic alphabet?",Mike,Matthew | Mark | Max,opentdb
 General and Celebrities,intermediate,multiple,no,What was the soft drink Pepsi originally introduced as?,Brad's Drink,Pepsin Pop | Carolina Cola | Pepsin Syrup,opentdb
@@ -374,7 +374,7 @@ General and Celebrities,intermediate,multiple,no,"What is the largest rapid tran
 General and Celebrities,basic,multiple,no,"The file hosting service, ""Google Drive"" was launched on what day?","April 24, 2012","January 12, 2014 | November 14, 2008 | January 20, 2010",opentdb
 General and Celebrities,intermediate,multiple,no,"What is the romanized Japanese word for ""university""?",Daigaku,Toshokan | Jimusho | Shokudou,opentdb
 General and Celebrities,intermediate,multiple,no,What is the highest number of Michelin stars a restaurant can receive?,Three,Four | Five | Six,opentdb
-General and Celebrities,intermediate,multiple,no,Which of the General Mills Corporation's monster cereals was the last to be released in the 1970's?,Fruit Brute,Count Chocula | Franken Berry | Boo-Berry,opentdb
+General and Celebrities,intermediate,multiple,yes,Which of the General Mills Corporation's monster cereals was the last to be released in the 1970's?,Fruit Brute,Count Chocula | Franken Berry | Boo-Berry,opentdb
 General and Celebrities,intermediate,multiple,no,Scotch whisky and Drambuie make up which cocktail?,Rusty Nail,Screwdriver | Sex on the Beach | Manhattan,opentdb
 General and Celebrities,basic,boolean,no,"""27 Club"" is a term used to refer to a list of famous actors, musicians, and artists who died at the age of 27.",True,False,opentdb
 General and Celebrities,advanced,multiple,yes,Which of these cities does NOT have a United States Minting location?,"St. Louis, MO","San Fransisco, CA | Philidelphia, PA | West Point, NY",opentdb
@@ -392,7 +392,7 @@ General and Celebrities,intermediate,multiple,no,Where did the pineapple plant o
 General and Celebrities,intermediate,multiple,no,What is a dead mall?,A mall with high vacancy rates or low consumer foot traffic,A mall with no stores | A mall that has been condemed | A mall after business hours,opentdb
 General and Celebrities,basic,boolean,no,Scotland voted to become an independent country during the referendum from September 2014.,False,True,opentdb
 General and Celebrities,basic,multiple,no,"In aerodynamics, which force pushes an object upwards?",Lift,Drag | Weight | Thrust,opentdb
-General and Celebrities,advanced,multiple,no,Virtual reality company Oculus VR lost which of it's co-founders in a freak car accident in 2013?,Andrew Scott Reisse,Nate Mitchell | Jack McCauley | Palmer Luckey,opentdb
+General and Celebrities,advanced,multiple,yes,Virtual reality company Oculus VR lost which of it's co-founders in a freak car accident in 2013?,Andrew Scott Reisse,Nate Mitchell | Jack McCauley | Palmer Luckey,opentdb
 General and Celebrities,intermediate,multiple,no,Which mountain has the highest peak in Europe?,"Mount Elbrus, Russia","Shkhara, Georgia | Mount Ararat, Turkey | Mont Blanc, France",opentdb
 General and Celebrities,basic,multiple,no,A criminal who has “cooked the books” has engaged in what kind of illegal behavior?,Accounting Fraud,Money Laundering | Extortion | Blackmail,opentdb
 General and Celebrities,intermediate,multiple,no,"What was the height of Kingda Ka, the tallest roller coaster in the world from 2005 to 2024?",456 ft,500 ft | 429 ft | 396 ft,opentdb
@@ -547,7 +547,7 @@ Art and Books,basic,boolean,no,"The ""Berenstein Bears"" is the correct spelling
 Art and Books,intermediate,multiple,no,"In Alice in Wonderland, what is the name of Alice's kitten?",Dinah,Oscar | Heath | Smokey,opentdb
 Art and Books,basic,multiple,no,"""Green Eggs And Ham"" is a book by which author?",Dr. Seuss,Beatrix Potter | Roald Dahl | A.A. Milne,opentdb
 Art and Books,intermediate,multiple,no,Which Russian author wrote the epic novel War and Peace?,Leo Tolstoy,Fyodor Dostoyevsky | Alexander Pushkin | Vladimir Nabokov,opentdb
-Art and Books,intermediate,multiple,no,"In ""Little Women"", which of the March sisters married Laurie?",Amy,Beth | Jo | Meg,opentdb
+Art and Books,intermediate,multiple,yes,"In ""Little Women"", which of the March sisters married Laurie?",Amy,Beth | Jo | Meg,opentdb
 Art and Books,basic,multiple,no,What is the name of Sherlock Holmes's brother?,Mycroft Holmes,Mederi Holmes | Martin Holmes | Herbie Hancock Holmes,opentdb
 Art and Books,basic,boolean,no,"The Harry Potter series of books, combined, are over 1,000,000 words in length.",True,False,opentdb
 Art and Books,basic,multiple,no,"What was Sir Handel's original name in ""The Railway Series"" and it's animated counterpart ""Thomas and Friends?""",Falcon,Eagle | Kyte | Swallow,opentdb
@@ -911,7 +911,7 @@ Music,basic,multiple,no,"""Some people call me the space cowboy"" is the first l
 Music,basic,boolean,no,"Michael Jackson wrote The Simpsons song ""Do the Bartman"".",False,True,opentdb
 Music,advanced,multiple,no,Which iconic album cover features the pulsar waves of CP 1919 placed in the center of the cover?,Unknown Pleasures,The Dark Side of the Moon | London Calling | The Velvet Underground & Nico,opentdb
 Music,basic,multiple,no,Who was the most streamed artist on Spotify in 2019?,Post Malone,Billie Eilish | Ariana Grande | Drake,opentdb
-Music,advanced,multiple,no,Which of Michael Jackson's albums sold the most copies?,Thriller,Dangerous | Bad | Off the Wall,opentdb
+Music,advanced,multiple,yes,Which of Michael Jackson's albums sold the most copies?,Thriller,Dangerous | Bad | Off the Wall,opentdb
 Music,basic,multiple,no,Who is the lead singer of Foo Fighters?,Dave Grohl,Dave Mustaine | James Hetfield | Little Red Riding Hood,opentdb
 Music,intermediate,multiple,no,"Which novelty band was best known for their UK chart hits ""Combine Harvester"" and ""I Am a Cider Drinker"" in 1976?",The Wurzels,Goldie Lookin Chain | Bonzo Dog Doo-Dah Band | The Firm,opentdb
 Music,intermediate,multiple,no,"The song ""Twin Size Mattress"" was written by which band?",The Front Bottoms,Twenty One Pilots | The Wonder Years | The Smith Street Band,opentdb
@@ -926,14 +926,14 @@ Music,intermediate,multiple,no,Who was the lead singer and frontman of rock band
 Music,intermediate,multiple,no,"Where does ""Gasolina"" rapper Daddy Yankee originate from?",Puerto Rico,Cuba | Mexico | Spain,opentdb
 Music,intermediate,multiple,no,According to the RIAA: Which artist has sold the most albums by the million?,The Beatles,Elvis Presley | Michael Jackson | Pink Floyd,opentdb
 Music,intermediate,multiple,yes,Which of these bands is the oldest?,Pink Floyd,AC/DC | Metallica | Red Hot Chili Peppers,opentdb
-Music,intermediate,multiple,no,"The Who's eponymous line, ""Teenage Wasteland"", appears in which of their songs?",Baba O' Riley,The Seeker | Won't Get Fooled Again | Pinball Wizard,opentdb
+Music,intermediate,multiple,yes,"The Who's eponymous line, ""Teenage Wasteland"", appears in which of their songs?",Baba O' Riley,The Seeker | Won't Get Fooled Again | Pinball Wizard,opentdb
 Music,intermediate,multiple,no,Who is the frontman of Muse?,Matt Bellamy,Dominic Howard | Thom Yorke | Jonny Greenwood,opentdb
 Music,intermediate,multiple,no,Which country is singer Kyary Pamyu Pamyu from?,Japan,South Korea | China | Vietnam,opentdb
 Music,intermediate,multiple,no,"Who is the founder and leader of industrial rock band, 'Nine Inch Nails'?",Trent Reznor,Marilyn Manson | Robin Finck | Josh Homme,opentdb
 Music,basic,multiple,no,"Which group performs the song ""Crash into Me""?",Dave Matthews Band,Phish | The Grateful Dead | Destiny's Child,opentdb
 Music,intermediate,multiple,yes,Which of these is NOT a song featured on Green Day's 21st Century Breakdown album?,She's A Rebel,Know Your Enemy | ¿Viva la Gloria? (Little Girl) | Before The Lobotomy,opentdb
 Music,intermediate,multiple,no,"In which year did ""Caravan Palace"" release their first album?",2008,2000 | 2015 | 2004,opentdb
-Music,intermediate,multiple,no,Which of the Beatles band members is barefoot on the front cover of the 'Abbey Road' album?,Paul McCartney,Ringo Starr | George Harrison | John Lennon,opentdb
+Music,intermediate,multiple,yes,Which of the Beatles band members is barefoot on the front cover of the 'Abbey Road' album?,Paul McCartney,Ringo Starr | George Harrison | John Lennon,opentdb
 Music,intermediate,boolean,no,"Dave Grohl recorded the Foo Fighters' debut, ""Foo Fighters,"" by himself.",True,False,opentdb
 Music,intermediate,multiple,no,"Which artist collaborated with American DJ Dillon Francis to release the song 2016 ""Need You""?",NGHTMRE,LOUDPVCK | KRNE | DVBBS,opentdb
 Music,advanced,multiple,no,"Björk's ""Unison"" contains a sample of which Oval song?",Aero Deck,Textuell | Panorama | Do While,opentdb
@@ -1878,7 +1878,7 @@ Games,intermediate,boolean,no,Mortal Kombat was almost based on Jean-Claude Van 
 Games,intermediate,boolean,no,"In the Disgaea series, any character can equip any weapon.",False,True,opentdb
 Games,basic,multiple,no,What company develops the Rock Band series of rhythm games?,Harmonix,Activision | Konami | Electronic Arts,opentdb
 Games,intermediate,multiple,no,"In the Fallout: New Vegas add-on Honest Hearts, what is the name of Joshua Graham's personal .45 pistol?",A Light Shining in Darkness,Requiem | Maria | Recompense of the Fallen,opentdb
-Games,advanced,multiple,no,Which of the four empires in  Eve Online was the first to achieve faster than light travel?,Amarr Empire,Caldari State | Gallente Federation | Minmatar Republic,opentdb
+Games,advanced,multiple,yes,Which of the four empires in  Eve Online was the first to achieve faster than light travel?,Amarr Empire,Caldari State | Gallente Federation | Minmatar Republic,opentdb
 Games,intermediate,multiple,no,"What is the name of the prison in ""Half Life 2""?",Nova Prospekt,Great Prospekt | New Prospect | Lesser Prospekt,opentdb
 Games,intermediate,boolean,no,"The first Maxis game to feature the fictional language ""Simlish"" was The Sims (2000).",False,True,opentdb
 Games,advanced,multiple,no,"What is the main theme song of ""Sonic Adventure 2""?",Live and Learn,Open Your Heart | Can You Feel the Sunshine? | His World,opentdb
@@ -2075,7 +2075,7 @@ Games,basic,multiple,no,"In World of Warcraft, What was the original level cap?"
 Games,basic,multiple,no,"In World of Warcraft, What was the name of the spell that caused a plague that famously killed millions of players in 2005?",Corrupted Blood,Necrotic Plague | Unbound Infestation | Mutated Infection,opentdb
 Games,advanced,multiple,no,"In the game ""Sonic the Hedgehog (1991)"" how many chaos emeralds could you collect?",6,8 | 7 | 9,opentdb
 Games,intermediate,multiple,no,"In World of Warcraft lore,  how many siblings does Sylvanas Windrunner have?",3,2 | 4 | 1,opentdb
-Games,advanced,multiple,no,"Which of the Master levels in ""Super Monkey Ball"" is also used in the arcade version of the game, simply named ""Monkey Ball""?",MASTER 9 - Bridge Master,MASTER 3 - Stamina Master | MASTER 10 - Monkey Master | MASTER 6 - Roll Master,opentdb
+Games,advanced,multiple,yes,"Which of the Master levels in ""Super Monkey Ball"" is also used in the arcade version of the game, simply named ""Monkey Ball""?",MASTER 9 - Bridge Master,MASTER 3 - Stamina Master | MASTER 10 - Monkey Master | MASTER 6 - Roll Master,opentdb
 Games,advanced,multiple,yes,Which of these weapon classes DO NOT appear in the first Monster Hunter game?,Bow,Hammer | Heavy Bowgun | Light Bowgun,opentdb
 Games,basic,multiple,no,In what city in the dystopia alternate future of Half-Life 2 do you first start in?,City 17,City 18 | City 6 | City 45,opentdb
 Games,intermediate,multiple,yes,"Which of these songs does NOT play during the Ruins segments of the 2015 game ""Undertale""?",Another Medium,Anticipation | Unnecessary Tension | Ruins,opentdb
@@ -2310,7 +2310,7 @@ Games,advanced,multiple,no,What is the name of the virus that infected New York 
 Games,basic,boolean,no,The end credits sequence in Grand Theft Auto 5 is over half an hour long.,True,False,opentdb
 Games,advanced,multiple,yes,"In World of Warcraft lore, which of the following is known as the God of Spiders in the troll's loa beliefs?",Elortha no Shadra,Bwonsamdi | Hakkar | Shirvallah,opentdb
 Games,advanced,boolean,no,"The Paradox Interactive game ""Stellaris"" was released in 2016.",True,False,opentdb
-Games,basic,multiple,no,Which of 2 Valve Games are set in the same universe?,Half-life and Portal,Portal and Left 4 Dead | Half-life and Left 4 Dead | Half-life and Counter Strike,opentdb
+Games,basic,multiple,yes,Which of 2 Valve Games are set in the same universe?,Half-life and Portal,Portal and Left 4 Dead | Half-life and Left 4 Dead | Half-life and Counter Strike,opentdb
 Games,intermediate,multiple,no,"What is the name of the currency in the ""Animal Crossing"" series?",Bells,Sea Shells | Leaves | Bugs,opentdb
 Games,intermediate,multiple,no,"Which weapon that was cut from the game ""Half Life 2"" was going to replace the crowbar?",Ice Axe,Fire Axe | Wrench | Hunting Knife,opentdb
 Games,advanced,multiple,no,"In the SHMUP series, ""Gradius"", what is the name of the antagonist faction you fight against?",Bacterion,Bydo | Belsar | ORN Empire,opentdb
@@ -3814,7 +3814,7 @@ Geography,intermediate,boolean,no,The Sonoran Desert is located in eastern Afric
 Geography,basic,boolean,no,Ottawa is the capital of Canada.,True,False,opentdb
 Geography,intermediate,multiple,yes,Which of the following is not a megadiverse country - one that harbors a high number of the earth's endemic species?,Thailand,Peru | Mexico | South Africa,opentdb
 Geography,intermediate,boolean,no,"The longest place named in the United States is Lake Chargoggagoggmanchauggagoggchaubunagungamaugg, located near Webster, MA.",True,False,opentdb
-Geography,advanced,multiple,no,The emblem on the flag of the Republic of Tajikistan features a sunrise over mountains below what symbol?,Crown,Bird | Sickle | Tree,opentdb
+Geography,advanced,multiple,yes,The emblem on the flag of the Republic of Tajikistan features a sunrise over mountains below what symbol?,Crown,Bird | Sickle | Tree,opentdb
 Geography,intermediate,multiple,no,Kuala Lumpur is the capital of which country?,Malaysia,Indonesia | Singapore | Thailand,opentdb
 Geography,intermediate,boolean,no,Italy and Ireland are the only countries in Europe that start with the letter I.,False,True,opentdb
 Geography,basic,boolean,no,Toronto is the capital city of the North American country of Canada.,False,True,opentdb
@@ -4063,7 +4063,7 @@ Geography,intermediate,multiple,no,What is the only country in the world with a 
 Geography,intermediate,multiple,no,Where is the Volga River?,Russia,Bulgaria | India | Sweden,opentdb
 Geography,basic,multiple,no,Which area of Eastern Europe is famous for its association with vampires?,Transylvania,Silesia | Macedonia | Slovakia,opentdb
 Geography,intermediate,boolean,no,"There exists an island named ""Java"".",True,False,opentdb
-Geography,intermediate,multiple,no,Which islands below have been claimed by both Japan and Russia?,Kuril Islands,Paracel Islands | Chagos Islands | Spratly Islands,opentdb
+Geography,intermediate,multiple,yes,Which islands below have been claimed by both Japan and Russia?,Kuril Islands,Paracel Islands | Chagos Islands | Spratly Islands,opentdb
 Geography,intermediate,boolean,no,The third largest country (by square kilometres) in South America is Colombia.,False,True,opentdb
 Geography,advanced,multiple,no,In which city is the Big Nickel located in Canada?,"Sudbury, Ontario","Calgary, Alberta | Halifax, Nova Scotia | Victoria, British Columbia",opentdb
 Geography,intermediate,multiple,no,Where are the Nazca Lines located?,Peru,Brazil | Colombia | Ecuador,opentdb
@@ -4237,7 +4237,7 @@ Geography,intermediate,multiple,no,How many independent countries are there with
 "History, Politics and Myths",advanced,multiple,no,What age was King Henry V when he died?,35,62 | 87 | 73,opentdb
 "History, Politics and Myths",advanced,multiple,no,Who was the last emperor of Mexico?,Ferdinand Maximilian,Andrés Manuel López Obrador | Napoleon III | Agustín de Iturbide,opentdb
 "History, Politics and Myths",intermediate,multiple,no,On what day did Germany invade Poland?,"September 1, 1939","December 7, 1941 | June 22, 1941 | July 7, 1937",opentdb
-"History, Politics and Myths",intermediate,multiple,no,Which of his six wives was Henry VIII married to the longest?,Catherine of Aragon,Anne Boleyn | Jane Seymour | Catherine Parr,opentdb
+"History, Politics and Myths",intermediate,multiple,yes,Which of his six wives was Henry VIII married to the longest?,Catherine of Aragon,Anne Boleyn | Jane Seymour | Catherine Parr,opentdb
 "History, Politics and Myths",intermediate,multiple,no,"During what war did the ""Cuban Missile Crisis"" occur?",Cold War,World War I | World War II | Revolutionary War,opentdb
 "History, Politics and Myths",basic,multiple,no,What year did World War II end?,1945,1943 | 1947 | 1950,opentdb
 "History, Politics and Myths",advanced,multiple,no,Who assassinated President James A. Garfield?,Charles Guiteau,Sirhan Sirhan | Leon Czolgosz | John Wilkes Booth,opentdb
@@ -4400,7 +4400,7 @@ Geography,intermediate,multiple,no,How many independent countries are there with
 "History, Politics and Myths",advanced,multiple,no,The son of which pope supposedly held a lecherous fête involving 50 courtesans in the papal palace?,Alexander VI,Innocent V | Urban II | Pius III,opentdb
 "History, Politics and Myths",advanced,boolean,no,The man that shot Alexander Hamilton was named Aaron Burr.,True,False,opentdb
 "History, Politics and Myths",basic,multiple,yes,These two countries held a commonwealth from the 16th to 18th century.,Poland and Lithuania,Hutu and Rwanda | North Korea and South Korea | Bangladesh and Bhutan,opentdb
-"History, Politics and Myths",intermediate,multiple,no,The gunpowder plot was a well-known failed assassination attempt against which of England's then reigning monarchs?,James I,Elizabeth I | Charles II | Charles I,opentdb
+"History, Politics and Myths",intermediate,multiple,yes,The gunpowder plot was a well-known failed assassination attempt against which of England's then reigning monarchs?,James I,Elizabeth I | Charles II | Charles I,opentdb
 "History, Politics and Myths",basic,multiple,no,Who discovered Penicillin?,Alexander Flemming,Marie Curie | Alfred Nobel | Louis Pasteur,opentdb
 "History, Politics and Myths",intermediate,multiple,no,"What Russian automatic gas-operated assault rifle was developed in the Soviet Union in 1947, and is still popularly used today?",AK-47,RPK | M16 | MG 42,opentdb
 "History, Politics and Myths",advanced,multiple,no,"Who invented the ""Flying Shuttle"" in 1738; one of the key developments in the industrialization of weaving?",John Kay,James Hargreaves | Richard Arkwright | John Deere,opentdb
@@ -5015,7 +5015,7 @@ Tech and Vehicles,basic,multiple,no,Which buzzword did Apple Inc. use to describ
 "Movies, TV and Comics",intermediate,multiple,yes,The main antagonist of the second part of JoJo's Bizarre Adventure is which of the following?,Kars,Erina Joestar | Santana | Wired Beck,opentdb
 "Movies, TV and Comics",intermediate,multiple,yes,"In ""JoJo's Bizarre Adventure"", which of the following Stands does NOT have a time-based ability?",20th Century Boy,Made in Heaven | Star Platinum | The World,opentdb
 "Movies, TV and Comics",advanced,boolean,no,"Throughout the entirety of ""Dragon Ball Z"", Goku only kills two characters: a miniboss named Yakon and Kid Buu.",True,False,opentdb
-"Movies, TV and Comics",intermediate,multiple,no,"Which of the stands from ""JoJo's Bizarre Adventure"" mimics the likeness of a tomato?",Pearl Jam,Red Hot Chili Pepper | Cream Starter | Nut King Call,opentdb
+"Movies, TV and Comics",intermediate,multiple,yes,"Which of the stands from ""JoJo's Bizarre Adventure"" mimics the likeness of a tomato?",Pearl Jam,Red Hot Chili Pepper | Cream Starter | Nut King Call,opentdb
 "Movies, TV and Comics",intermediate,multiple,yes,Which of the following films was NOT directed by Hayao Miyazaki?,Wolf Children,Princess Mononoke | Spirited Away | Kiki's Delivery Service,opentdb
 "Movies, TV and Comics",advanced,multiple,no,"In what year did the manga ""Ping Pong"" begin serialization?",1996,2014 | 2010 | 2003,opentdb
 "Movies, TV and Comics",basic,multiple,no,Who was a voice actor for the English dubbing of HOWL'S MOVING CASTLE (2004)?,Christian Bale,Matt Damon | Joseph Gordon-Levitt | Willem Dafoe,opentdb
@@ -5169,7 +5169,7 @@ Tech and Vehicles,basic,multiple,no,Which buzzword did Apple Inc. use to describ
 "Movies, TV and Comics",advanced,multiple,no,Who was the Author of the manga Monster Hunter Orage?,Hiro Mashima,Shin Yamamoto | Keiichi Hikami | Hirohiko Araki,opentdb
 "Movies, TV and Comics",advanced,multiple,no,"What is the last line muttered in the anime film ""The End of Evangelion""?","""How disgusting.""","""Idiot, I won't let you kill me!"" | ""Nothing."" | ""Goddammit, Shinji.""",opentdb
 "Movies, TV and Comics",basic,multiple,no,"What's the English Dub Name of ""Smile Precure""?",Glitter Force,Sparkle Girls | Fairy Tale Patrol | Power Princesses,opentdb
-"Movies, TV and Comics",intermediate,multiple,no,"In ""To Love-Ru: Darkness"", which of the girls attempt making a harem for Rito Yuuki?",Momo Deviluke,Yami (Golden Darkness) | Haruna Sairenji | Mea Kurosaki,opentdb
+"Movies, TV and Comics",intermediate,multiple,yes,"In ""To Love-Ru: Darkness"", which of the girls attempt making a harem for Rito Yuuki?",Momo Deviluke,Yami (Golden Darkness) | Haruna Sairenji | Mea Kurosaki,opentdb
 "Movies, TV and Comics",intermediate,multiple,no,"The character Momonga from the ""Overlord"" series orders his servants to call him by what name?",Ainz Ooal Gown,Master | Yggdrasil | Kugane Maruyama,opentdb
 "Movies, TV and Comics",basic,boolean,no,"In Kill La Kill, the weapon of the main protagonist is a katana.",False,True,opentdb
 "Movies, TV and Comics",intermediate,multiple,no,Which studio animated Soul Eater?,Bones,Kyoto Animation | xebec | Production I.G,opentdb
@@ -5457,7 +5457,7 @@ General and Celebrities,advanced,multiple,no,What is the name of the narrow chan
 General and Celebrities,advanced,multiple,no,"Which country contains the highest waterfall in the world, Angel Falls?",Venezuela,Brazil | Guyana | Colombia,generated
 General and Celebrities,advanced,multiple,no,What is the study of fungi called?,Mycology,Lichenology | Phycology | Bryology,generated
 General and Celebrities,advanced,multiple,no,Which Roman emperor made Christianity legal with the Edict of Milan in 313?,Constantine,Diocletian | Nero | Augustus,generated
-General and Celebrities,advanced,multiple,no,What is the hardest mineral on the Mohs scale below diamond?,Corundum,Topaz | Quartz | Feldspar,generated
+General and Celebrities,advanced,multiple,yes,What is the hardest mineral on the Mohs scale below diamond?,Corundum,Topaz | Quartz | Feldspar,generated
 General and Celebrities,advanced,multiple,no,Which lake is the deepest in the world?,Lake Baikal,Lake Tanganyika | Caspian Sea | Lake Superior,generated
 General and Celebrities,advanced,boolean,no,Mount Everest is located in the Alps.,False,True,generated
 General and Celebrities,basic,boolean,no,A tomato plant is a member of the nightshade family.,True,False,generated
@@ -6445,7 +6445,7 @@ Geography,basic,multiple,no,Crete is part of which country?,Greece,Turkey | Ital
 Geography,intermediate,multiple,no,Madagascar lies off the coast of which continent?,Africa,Asia | Australia | South America,generated
 Geography,basic,multiple,no,In which ocean are the Hawaiian Islands?,Pacific Ocean,Atlantic Ocean | Indian Ocean | Arctic Ocean,generated
 Geography,intermediate,multiple,no,Which is the largest lake in Africa by surface area?,Lake Victoria,Lake Tanganyika | Lake Malawi | Lake Chad,generated
-Geography,intermediate,multiple,no,Which of the Great Lakes has the largest surface area?,Lake Superior,Lake Michigan | Lake Huron | Lake Erie,generated
+Geography,intermediate,multiple,yes,Which of the Great Lakes has the largest surface area?,Lake Superior,Lake Michigan | Lake Huron | Lake Erie,generated
 Geography,intermediate,multiple,no,Which Great Lake lies entirely within the United States?,Lake Michigan,Lake Erie | Lake Ontario | Lake Huron,generated
 Geography,basic,multiple,no,Niagara Falls lies on the river that links which two Great Lakes?,Erie and Ontario,Huron and Erie | Superior and Michigan | Michigan and Huron,generated
 Geography,intermediate,multiple,no,Lake Titicaca lies on the border of Peru and which other country?,Bolivia,Chile | Ecuador | Argentina,generated
@@ -8411,7 +8411,7 @@ Music,intermediate,multiple,no,Which Polish composer was known for his nocturnes
 "Movies, TV and Comics",intermediate,multiple,no,Which actor won Best Supporting Actor for Good Will Hunting (1997)?,Robin Williams,Matt Damon | Ben Affleck | Stellan Skarsgard,generated
 "Movies, TV and Comics",basic,multiple,no,Which 1992 film stars Whitney Houston as a singer protected by a bodyguard?,The Bodyguard,Waiting to Exhale | Sparkle | Cinderella,generated
 "Movies, TV and Comics",intermediate,multiple,no,Which actor played the bodyguard Frank Farmer in The Bodyguard (1992)?,Kevin Costner,Mel Gibson | Harrison Ford | Patrick Swayze,generated
-"Movies, TV and Comics",intermediate,multiple,no,Which 1994 film stars Keanu Reeves as a cop on a bus that cannot drop below 50 mph?,Speed,Point Break | Chain Reaction | The Matrix,generated
+"Movies, TV and Comics",intermediate,multiple,yes,Which 1994 film stars Keanu Reeves as a cop on a bus that cannot drop below 50 mph?,Speed,Point Break | Chain Reaction | The Matrix,generated
 "Movies, TV and Comics",intermediate,multiple,no,"Which 1991 film has the line ""Hasta la vista, baby""?",Terminator 2: Judgment Day,The Terminator | Total Recall | Commando,generated
 "Movies, TV and Comics",intermediate,multiple,no,Who directed Terminator 2: Judgment Day?,James Cameron,Ridley Scott | John McTiernan | Paul Verhoeven,generated
 "Movies, TV and Comics",intermediate,multiple,no,Which 1987 film stars Arnold Schwarzenegger hunting an alien in the jungle?,Predator,Commando | Total Recall | Raw Deal,generated
@@ -9736,7 +9736,7 @@ Art and Books,advanced,multiple,no,"What is the name of the detective who pursue
 "Movies, TV and Comics",basic,multiple,no,What is the name of the Pokemon professor in Pallet Town?,Professor Oak,Professor Elm | Professor Birch | Professor Rowan,generated
 "Movies, TV and Comics",basic,multiple,no,"What is the name of Goku's best friend, the short bald fighter trained at the Orin Temple in ""Dragon Ball""?",Krillin,Yamcha | Tien | Piccolo,generated
 "Movies, TV and Comics",basic,multiple,no,"What color is Piccolo in ""Dragon Ball""?",Green,Blue | Red | Purple,generated
-"Movies, TV and Comics",basic,multiple,no,Which of Luffy's sworn brothers originally ate the Flame-Flame Fruit?,Ace,Sabo | Shanks | Law,generated
+"Movies, TV and Comics",basic,multiple,yes,Which of Luffy's sworn brothers originally ate the Flame-Flame Fruit?,Ace,Sabo | Shanks | Law,generated
 "Movies, TV and Comics",basic,multiple,no,"What is the name of the Soul Reaper sword in ""Bleach""?",Zanpakuto,Katana Prime | Kunai | Shikai Blade,generated
 "Movies, TV and Comics",basic,multiple,no,Which Studio Ghibli film features a young witch who delivers packages?,Kiki's Delivery Service,Howl's Moving Castle | Spirited Away | Ponyo,generated
 "Movies, TV and Comics",basic,multiple,no,Which Studio Ghibli film features a goldfish girl who wants to be human?,Ponyo,Spirited Away | Princess Mononoke | The Cat Returns,generated

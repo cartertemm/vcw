@@ -31,7 +31,7 @@ CATEGORY_MAP = {
 	"Sports": "Sports",
 }
 DIFFICULTY_MAP = {"easy": "basic", "medium": "intermediate", "hard": "advanced"}
-NEEDS_CHOICES = re.compile(r"\b(these|following|not|isn['’]t|wasn['’]t|except|closest to)\b", re.IGNORECASE)
+NEEDS_CHOICES = re.compile(r"\b(these|following|below|which of|not|isn['’]t|wasn['’]t|except|closest to)\b", re.IGNORECASE)
 
 
 def convert(row, source):
