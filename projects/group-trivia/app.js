@@ -5,6 +5,7 @@
 		createGame, activeTeams, turnTeams, points, undo, setCredit,
 		reveal, answerSolo, answerTurn, skip, advance, standings,
 	} = globalThis.Trivia;
+	const { createClock, beep, buzzer } = globalThis.TriviaAudio;
 	const GAME_KEY = "group-trivia-game";
 	const USED_KEY = "group-trivia-used";
 	const OFF_BY_DEFAULT = "NSFW";
@@ -25,6 +26,7 @@
 		random: Math.random,
 	};
 	let game = JSON.parse(localStorage.getItem(GAME_KEY));
+	const clock = createClock(beep);
 	let timerId;
 	let announceId;
 
@@ -104,7 +106,7 @@
 	}
 
 	function update(next) {
-		clearInterval(timerId);
+		stopTimer();
 		announce("");
 		game = next;
 		save();
@@ -123,6 +125,11 @@
 		return isSolo() || (game.settings.steal && game.question.showChoices);
 	}
 
+	function stopTimer() {
+		clearInterval(timerId);
+		clock.stop();
+	}
+
 	function startTimer() {
 		const { timer } = game.settings;
 		if (!timer || game.phase === "revealed" || game.finished) {
@@ -134,13 +141,15 @@
 			const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 			byId("timer").textContent = `Time left: ${left}`;
 			if (left === 0) {
-				clearInterval(timerId);
+				stopTimer();
+				buzzer();
 				timeUp();
 			} else if (left <= TIMER_WARNING_SECONDS && !warned) {
 				warned = true;
 				announce(`${plural(left, "second")} left.`);
 			}
 		};
+		clock.start(timer * 1000);
 		tick();
 		timerId = setInterval(tick, TIMER_TICK_MS);
 	}
@@ -320,7 +329,7 @@
 	}
 
 	function showStart() {
-		clearInterval(timerId);
+		stopTimer();
 		announce("");
 		if (localStorage.getItem(GAME_KEY)) {
 			switchTo(savedView, byId("resume"));
