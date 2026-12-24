@@ -59,6 +59,22 @@ test("choices hold the answer, and needsChoices overrides hidden choices", () =>
 	assert.equal(needed.question.showChoices, true);
 });
 
+test("choices are shuffled", () => {
+	const context = { ...makeContext([makeEntry("a")]), random: () => 0 };
+	assert.notEqual(createGame(makeOptions(), context).question.choices[0], "right");
+});
+
+test("solo always shows choices and never steals", () => {
+	const { settings } = createGame(makeOptions({ mode: "solo", showChoices: false, steal: true }), makeContext());
+	assert.equal(settings.showChoices, true);
+	assert.equal(settings.steal, false);
+});
+
+test("intermediate questions are worth 2 points", () => {
+	const context = makeContext([makeEntry("a", { difficulty: "intermediate" })]);
+	assert.deepEqual(setCredit(reveal(createGame(makeOptions(), context)), [1]).scores, [0, 2]);
+});
+
 test("solo counts right answers by category and treats a timeout as wrong", () => {
 	const context = makeContext();
 	let state = createGame(makeOptions({ mode: "solo", count: 2 }), context);
@@ -88,6 +104,15 @@ test("undo returns to the previous question", () => {
 	assert.equal(back.question.id, scored.question.id);
 	assert.equal(back.phase, "revealed");
 	assert.deepEqual(back.credited, [0]);
+});
+
+test("undo brings back a skipped question and its points", () => {
+	const context = makeContext();
+	const scored = setCredit(reveal(createGame(makeOptions(), context)), [0]);
+	const back = undo(skip(scored, context));
+	assert.equal(back.question.id, scored.question.id);
+	assert.deepEqual(back.scores, [1, 0]);
+	assert.deepEqual(undo(back).scores, [0, 0]);
 });
 
 test("steal gives the next team one try", () => {
@@ -121,6 +146,17 @@ test("only tied leaders play the tiebreaker", () => {
 	state = advance(setCredit(reveal(state), [2]), context);
 	assert.equal(state.finished, true);
 	assert.equal(standings(state)[0].team, 2);
+});
+
+test("a steal tiebreaker starts with the first tied team", () => {
+	const context = makeContext();
+	let state = createGame(makeOptions({ steal: true, teams: 5 }), context);
+	for (let turn = 0; turn < 10; turn++) {
+		const scores = turn < 3;
+		state = advance(answerTurn(scores ? state : answerTurn(state, "a"), scores ? "right" : "b"), context);
+	}
+	assert.deepEqual(state.tied, [0, 1, 2]);
+	assert.equal(turnTeams(state).current, 0);
 });
 
 test("a steal tiebreaker gives each tied team a turn before it ends", () => {

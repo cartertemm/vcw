@@ -122,7 +122,7 @@
 	}
 
 	function skip(state, context) {
-		return deal(withCredit(state, []), context);
+		return deal(withCredit(remember(state), []), context);
 	}
 
 	function advance(state, context) {
