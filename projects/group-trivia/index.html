@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Group Trivia</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main>
+		<h1>Group Trivia</h1>
+		<div id="status" role="status"></div>
+		<section id="saved" hidden>
+			<h2>Game in progress</h2>
+			<button type="button" id="resume">Resume</button>
+			<button type="button" id="start-over">Start over</button>
+		</section>
+		<form id="setup" hidden>
+			<fieldset>
+				<legend>Mode</legend>
+				<label><input type="radio" name="mode" value="solo" checked> Solo</label>
+				<label><input type="radio" name="mode" value="teams"> Teams</label>
+			</fieldset>
+			<fieldset id="team-options" hidden>
+				<legend>Team options</legend>
+				<label>Number of teams
+					<select name="teams">
+						<option>2</option>
+						<option>3</option>
+						<option>4</option>
+						<option>5</option>
+						<option>6</option>
+						<option>7</option>
+						<option>8</option>
+					</select>
+				</label>
+				<label><input type="checkbox" name="showChoices" checked> Show answer choices</label>
+				<label><input type="checkbox" name="steal"> Steal: teams take turns, and the next team can steal a miss</label>
+			</fieldset>
+			<fieldset id="categories">
+				<legend>Categories</legend>
+			</fieldset>
+			<fieldset>
+				<legend>Difficulty</legend>
+				<label><input type="checkbox" name="difficulties" value="basic" checked> Basic (1 point)</label>
+				<label><input type="checkbox" name="difficulties" value="intermediate" checked> Intermediate (2 points)</label>
+				<label><input type="checkbox" name="difficulties" value="advanced" checked> Advanced (3 points)</label>
+			</fieldset>
+			<fieldset>
+				<legend>Game length</legend>
+				<label>Number of questions
+					<select name="count">
+						<option>10</option>
+						<option selected>20</option>
+						<option>30</option>
+					</select>
+				</label>
+				<label>Timer
+					<select name="timer">
+						<option value="0">Off</option>
+						<option value="15">15 seconds</option>
+						<option value="30">30 seconds</option>
+						<option value="60">60 seconds</option>
+					</select>
+				</label>
+			</fieldset>
+			<button type="submit">Start</button>
+			<p>Some questions come from <a href="https://opentdb.com/">Open Trivia DB</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+		</form>
+		<section id="game" hidden></section>
+	</main>
+	<script src="data.js"></script>
+	<script src="game.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>

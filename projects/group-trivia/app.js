@@ -1,0 +1,335 @@
+(function () {
+	"use strict";
+
+	const {
+		createGame, activeTeams, turnTeams, points, undo, setCredit,
+		reveal, answerSolo, answerTurn, skip, advance, standings,
+	} = globalThis.Trivia;
+	const GAME_KEY = "group-trivia-game";
+	const USED_KEY = "group-trivia-used";
+	const OFF_BY_DEFAULT = "NSFW";
+	const TIMER_WARNING_SECONDS = 5;
+	const TIMER_TICK_MS = 250;
+
+	const byId = (id) => document.getElementById(id);
+	const setup = byId("setup");
+	const gameView = byId("game");
+	const savedView = byId("saved");
+	const context = {
+		pool: globalThis.TRIVIA_QUESTIONS,
+		used: new Set(JSON.parse(localStorage.getItem(USED_KEY) ?? "[]")),
+		random: Math.random,
+	};
+	let game = JSON.parse(localStorage.getItem(GAME_KEY));
+	let timerId;
+
+	function el(tag, props = {}, ...children) {
+		const node = Object.assign(document.createElement(tag), props);
+		node.append(...children);
+		return node;
+	}
+
+	function button(text, onclick, props = {}) {
+		return el("button", { type: "button", textContent: text, onclick, ...props });
+	}
+
+	function plural(count, word) {
+		return `${count} ${word}${count === 1 ? "" : "s"}`;
+	}
+
+	function teamName(team) {
+		return `Team ${team + 1}`;
+	}
+
+	function joinNames(teams) {
+		return teams.map(teamName).join(" and ");
+	}
+
+	function announce(message) {
+		byId("status").textContent = message;
+	}
+
+	function show(view) {
+		[setup, gameView, savedView].forEach((section) => {
+			section.hidden = section !== view;
+		});
+	}
+
+	function save() {
+		localStorage.setItem(USED_KEY, JSON.stringify([...context.used]));
+		if (game.finished) {
+			localStorage.removeItem(GAME_KEY);
+		} else {
+			localStorage.setItem(GAME_KEY, JSON.stringify(game));
+		}
+	}
+
+	function update(next, message = "") {
+		game = next;
+		save();
+		render();
+		announce(message);
+	}
+
+	function isSolo() {
+		return game.settings.mode === "solo";
+	}
+
+	function gameMarksAnswers() {
+		return isSolo() || (game.settings.steal && game.question.showChoices);
+	}
+
+	function startTimer() {
+		clearInterval(timerId);
+		const { timer } = game.settings;
+		if (!timer || game.phase === "revealed" || game.finished) {
+			return;
+		}
+		const deadline = Date.now() + timer * 1000;
+		let warned = false;
+		const tick = () => {
+			const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+			byId("timer").textContent = `Time left: ${left}`;
+			if (left === 0) {
+				clearInterval(timerId);
+				timeUp();
+			} else if (left <= TIMER_WARNING_SECONDS && !warned) {
+				warned = true;
+				announce(`${plural(left, "second")} left.`);
+			}
+		};
+		tick();
+		timerId = setInterval(tick, TIMER_TICK_MS);
+	}
+
+	function timeUp() {
+		if (isSolo()) {
+			chooseSolo(null);
+		} else {
+			announce("Time's up!");
+		}
+	}
+
+	function chooseSolo(choice) {
+		const message = choice === null ? "Time's up!" : choice === game.question.answer ? "Right!" : "Wrong.";
+		update(answerSolo(game, choice), message);
+	}
+
+	function chooseForTeam(choice) {
+		const next = answerTurn(game, choice);
+		let message = "Wrong. Nobody gets the points.";
+		if (next.phase === "steal") {
+			message = `Wrong. ${teamName(turnTeams(next).stealing)} can steal.`;
+		} else if (next.credited.length > 0) {
+			message = `Right! ${teamName(next.credited[0])} gets ${plural(points(next), "point")}.`;
+		}
+		update(next, message);
+	}
+
+	function credit(teams) {
+		game = setCredit(game, teams);
+		save();
+		byId("scores").replaceWith(renderScores());
+		byId("undo").disabled = false;
+		announce(teams.length ? `${plural(points(game), "point")} for ${joinNames(teams)}.` : "No points.");
+	}
+
+	function goNext() {
+		const wasTied = game.tied !== null;
+		const next = advance(game, context);
+		update(next, next.tied && !wasTied ? `Tied! ${joinNames(next.tied)} play a tiebreaker.` : "");
+	}
+
+	function renderScores() {
+		if (isSolo()) {
+			const right = Object.values(game.results).reduce((sum, result) => sum + result.right, 0);
+			return el("p", { id: "scores" }, `${right} right so far`);
+		}
+		const items = game.scores.map((score, team) => el("li", {}, `${teamName(team)}: ${score}`));
+		return el("section", { id: "scores" }, el("h3", {}, "Scores"), el("ul", {}, ...items));
+	}
+
+	function choiceNote(choice) {
+		if (game.phase === "revealed" && choice === game.question.answer) {
+			return " (right answer)";
+		}
+		return game.picked.includes(choice) ? " (wrong)" : "";
+	}
+
+	function renderChoices() {
+		const { choices, showChoices } = game.question;
+		if (!showChoices) {
+			return [];
+		}
+		if (!gameMarksAnswers() || game.phase === "revealed") {
+			return [el("ul", {}, ...choices.map((choice) => el("li", {}, choice + choiceNote(choice))))];
+		}
+		const choose = isSolo() ? chooseSolo : chooseForTeam;
+		const buttons = choices.map((choice) => button(choice + choiceNote(choice), () => choose(choice), {
+			disabled: game.picked.includes(choice),
+		}));
+		if (!isSolo()) {
+			buttons.push(button("No answer", () => choose(null)));
+		}
+		return [el("div", { className: "choices" }, ...buttons)];
+	}
+
+	function renderTurn() {
+		if (!game.settings.steal) {
+			return [];
+		}
+		const { current, stealing } = turnTeams(game);
+		if (game.phase === "steal") {
+			return [el("p", {}, `${teamName(stealing)} can steal`)];
+		}
+		const backup = gameMarksAnswers() ? "" : ` ${teamName(stealing)} then gives a different answer to steal.`;
+		return [el("p", {}, `${teamName(current)}'s turn.${backup}`)];
+	}
+
+	function renderCredit() {
+		if (gameMarksAnswers()) {
+			return [];
+		}
+		const { steal } = game.settings;
+		const { current, stealing } = turnTeams(game);
+		const teams = steal ? [current, stealing] : activeTeams(game);
+		const inputs = teams.map((team) => el("input", {
+			type: steal ? "radio" : "checkbox",
+			name: "credit",
+			value: team,
+			checked: game.credited.includes(team),
+		}));
+		const labels = inputs.map((input, index) => el("label", {}, input, ` ${teamName(teams[index])}`));
+		if (steal) {
+			const nobody = el("input", { type: "radio", name: "credit", checked: game.credited.length === 0 });
+			labels.push(el("label", {}, nobody, " No one"));
+		}
+		const onchange = () => credit(teams.filter((_, index) => inputs[index].checked));
+		return [el("fieldset", { onchange }, el("legend", {}, "Who got it right?"), ...labels)];
+	}
+
+	function renderActions() {
+		const actions = [];
+		if (game.phase === "revealed") {
+			actions.push(button("Next", goNext, { className: "primary" }));
+		} else if (!gameMarksAnswers()) {
+			actions.push(button("Reveal", () => update(reveal(game)), { className: "primary" }));
+		}
+		if (!isSolo()) {
+			actions.push(
+				button("Skip", () => update(skip(game, context), "Skipped.")),
+				button("Undo", () => update(undo(game), "Undone."), { id: "undo", disabled: game.history.length === 0 }),
+			);
+		}
+		actions.push(button("Leave game", showStart));
+		return el("div", {}, ...actions);
+	}
+
+	function renderQuestion() {
+		const { question, phase } = game;
+		const place = game.tied ? "Tiebreaker" : `Question ${game.number} of ${game.total}`;
+		const prefix = question.type === "boolean" ? "True or false: " : "";
+		const heading = el("h2", { tabIndex: -1 }, prefix + question.question);
+		const answer = el("h3", { tabIndex: -1 }, `Answer: ${question.answer}`);
+		const revealed = phase === "revealed";
+		gameView.replaceChildren(
+			el("p", {}, `${place}. ${question.category}, ${question.difficulty}, ${plural(points(game), "point")}.`),
+			...renderTurn(),
+			heading,
+			el("p", { id: "timer" }),
+			...renderChoices(),
+			...(revealed ? [answer, ...renderCredit()] : []),
+			renderActions(),
+			renderScores(),
+		);
+		(revealed ? answer : heading).focus();
+	}
+
+	function renderSoloEnd() {
+		const results = Object.entries(game.results);
+		const right = results.reduce((sum, [, result]) => sum + result.right, 0);
+		const percent = Math.round(right / game.total * 100);
+		const items = results.map(([category, result]) => el("li", {}, `${category}: ${result.right} of ${result.asked}`));
+		return [`You got ${right} of ${game.total} right (${percent}%)`, el("ul", {}, ...items)];
+	}
+
+	function renderTeamsEnd() {
+		const ranked = standings(game);
+		const items = ranked.map(({ team, score }) => el("li", {}, `${teamName(team)}: ${plural(score, "point")}`));
+		return [`${teamName(ranked[0].team)} wins!`, el("ol", {}, ...items)];
+	}
+
+	function renderEnd() {
+		const [title, list] = isSolo() ? renderSoloEnd() : renderTeamsEnd();
+		const heading = el("h2", { tabIndex: -1 }, title);
+		const actions = [button("New game", showStart, { className: "primary" })];
+		if (!isSolo()) {
+			actions.push(button("Undo", () => update(undo(game), "Undone.")));
+		}
+		gameView.replaceChildren(heading, list, ...actions);
+		heading.focus();
+	}
+
+	function render() {
+		show(gameView);
+		if (game.finished) {
+			renderEnd();
+		} else {
+			renderQuestion();
+		}
+		startTimer();
+	}
+
+	function showStart() {
+		clearInterval(timerId);
+		announce("");
+		if (localStorage.getItem(GAME_KEY)) {
+			show(savedView);
+			byId("resume").focus();
+		} else {
+			show(setup);
+			setup.elements.mode[0].focus();
+		}
+	}
+
+	function readSetup() {
+		const form = new FormData(setup);
+		return {
+			mode: form.get("mode"),
+			categories: form.getAll("categories"),
+			difficulties: form.getAll("difficulties"),
+			count: Number(form.get("count")),
+			timer: Number(form.get("timer")),
+			teams: Number(form.get("teams")),
+			showChoices: form.has("showChoices"),
+			steal: form.has("steal"),
+		};
+	}
+
+	const categories = [...new Set(context.pool.map((entry) => entry.category))];
+	byId("categories").append(...categories.map((category) => el("label", {},
+		el("input", { type: "checkbox", name: "categories", value: category, defaultChecked: category !== OFF_BY_DEFAULT }),
+		` ${category}`)));
+
+	function showTeamOptions() {
+		byId("team-options").hidden = setup.elements.mode.value !== "teams";
+	}
+
+	setup.addEventListener("change", showTeamOptions);
+	setup.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const options = readSetup();
+		if (options.categories.length === 0 || options.difficulties.length === 0) {
+			announce("Pick at least one category and one difficulty.");
+			return;
+		}
+		update(createGame(options, context));
+	});
+	byId("resume").addEventListener("click", () => update(game));
+	byId("start-over").addEventListener("click", () => {
+		localStorage.removeItem(GAME_KEY);
+		showStart();
+	});
+	showTeamOptions();
+	showStart();
+})();

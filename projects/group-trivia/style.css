@@ -1,0 +1,111 @@
+:root {
+	color-scheme: dark;
+	--background: #17132b;
+	--panel: #251f42;
+	--text: #f6f3ff;
+	--accent: #ffd166;
+	--accent-text: #1b1533;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	background: var(--background);
+	color: var(--text);
+	font: 1.125rem/1.5 system-ui, sans-serif;
+}
+
+main {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 1rem;
+}
+
+h2 {
+	font-size: clamp(1.5rem, 5vw, 2.25rem);
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+fieldset {
+	margin: 0 0 1rem;
+	border: 0;
+	border-radius: 0.75rem;
+	padding: 1rem;
+	background: var(--panel);
+}
+
+legend {
+	float: left;
+	width: 100%;
+	font-weight: bold;
+}
+
+label {
+	display: block;
+	clear: both;
+	padding: 0.5rem 0;
+}
+
+input {
+	width: 1.25rem;
+	height: 1.25rem;
+	vertical-align: middle;
+	accent-color: var(--accent);
+}
+
+select,
+button {
+	min-height: 2.75rem;
+	border: 2px solid var(--accent);
+	border-radius: 0.5rem;
+	padding: 0.5rem 1rem;
+	background: var(--panel);
+	color: var(--text);
+	font: inherit;
+}
+
+button {
+	margin: 0 0.5rem 0.5rem 0;
+	cursor: pointer;
+}
+
+button.primary,
+button[type="submit"] {
+	background: var(--accent);
+	color: var(--accent-text);
+	font-weight: bold;
+}
+
+button:disabled {
+	border-style: dashed;
+	cursor: default;
+}
+
+:focus-visible {
+	outline: 3px solid var(--text);
+	outline-offset: 3px;
+}
+
+a {
+	color: var(--accent);
+}
+
+.choices button {
+	display: block;
+	width: 100%;
+	text-align: left;
+}
+
+#status {
+	min-height: 1.5em;
+	color: var(--accent);
+	font-weight: bold;
+}
