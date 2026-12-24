@@ -16,3 +16,15 @@ test("every question can be played", () => {
 test("question ids are unique", () => {
 	assert.equal(new Set(questions.map((entry) => entry.id)).size, questions.length);
 });
+
+test("every category has enough questions at every difficulty", () => {
+	const byCategory = Object.groupBy(questions, (entry) => entry.category);
+	assert.equal(Object.keys(byCategory).length, 12);
+	for (const [category, entries] of Object.entries(byCategory)) {
+		assert.ok(entries.length >= 500, `${category}: ${entries.length}`);
+		for (const difficulty of ["basic", "intermediate", "advanced"]) {
+			const count = entries.filter((entry) => entry.difficulty === difficulty).length;
+			assert.ok(count >= 150, `${category} ${difficulty}: ${count}`);
+		}
+	}
+});
