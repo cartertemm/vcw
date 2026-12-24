@@ -17,6 +17,10 @@
 	display: none !important;
 }
 
+html {
+	scroll-padding-top: 4rem;
+}
+
 body {
 	margin: 0;
 	background: var(--background);

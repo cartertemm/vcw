@@ -75,8 +75,8 @@
 		game = next;
 		save();
 		render();
-		const isNewQuestion = !game.finished && game.phase === "question";
-		announce(isNewQuestion ? `${message} ${placeText()} ${turnText()}`.trim() : message);
+		const isAsking = !game.finished && game.phase !== "revealed";
+		announce(isAsking ? `${message} ${placeText()} ${turnText()}`.trim() : message);
 	}
 
 	function isSolo() {
@@ -127,7 +127,7 @@
 		const next = answerTurn(game, choice);
 		let message = "Wrong. Nobody gets the points.";
 		if (next.phase === "steal") {
-			message = `Wrong. ${teamName(turnTeams(next).stealing)} can steal.`;
+			message = "Wrong.";
 		} else if (next.credited.length > 0) {
 			message = `Right! ${teamName(next.credited[0])} gets ${plural(points(next), "point")}.`;
 		}
