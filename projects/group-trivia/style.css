@@ -5,6 +5,8 @@
 	--text: #f6f3ff;
 	--accent: #ffd166;
 	--accent-text: #1b1533;
+	--right: #7ee2a8;
+	--wrong: #ffa3a3;
 }
 
 * {
@@ -104,7 +106,19 @@ a {
 	text-align: left;
 }
 
+.right {
+	color: var(--right);
+}
+
+.wrong {
+	color: var(--wrong);
+	text-decoration: line-through;
+}
+
 #status {
+	position: sticky;
+	top: 0;
+	background: var(--background);
 	min-height: 1.5em;
 	color: var(--accent);
 	font-weight: bold;

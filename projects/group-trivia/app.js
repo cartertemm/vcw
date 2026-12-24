@@ -10,6 +10,8 @@
 	const OFF_BY_DEFAULT = "NSFW";
 	const TIMER_WARNING_SECONDS = 5;
 	const TIMER_TICK_MS = 250;
+	const ANNOUNCE_DELAY_MS = 150;
+	const nameList = new Intl.ListFormat("en");
 
 	const byId = (id) => document.getElementById(id);
 	const setup = byId("setup");
@@ -22,6 +24,7 @@
 	};
 	let game = JSON.parse(localStorage.getItem(GAME_KEY));
 	let timerId;
+	let announceId;
 
 	function el(tag, props = {}, ...children) {
 		const node = Object.assign(document.createElement(tag), props);
@@ -42,11 +45,15 @@
 	}
 
 	function joinNames(teams) {
-		return teams.map(teamName).join(" and ");
+		return nameList.format(teams.map(teamName));
 	}
 
 	function announce(message) {
-		byId("status").textContent = message;
+		clearTimeout(announceId);
+		byId("status").textContent = "";
+		announceId = setTimeout(() => {
+			byId("status").textContent = message;
+		}, ANNOUNCE_DELAY_MS);
 	}
 
 	function show(view) {
@@ -68,7 +75,8 @@
 		game = next;
 		save();
 		render();
-		announce(message);
+		const isNewQuestion = !game.finished && game.phase === "question";
+		announce(isNewQuestion ? `${message} ${placeText()} ${turnText()}`.trim() : message);
 	}
 
 	function isSolo() {
@@ -135,9 +143,7 @@
 	}
 
 	function goNext() {
-		const wasTied = game.tied !== null;
-		const next = advance(game, context);
-		update(next, next.tied && !wasTied ? `Tied! ${joinNames(next.tied)} play a tiebreaker.` : "");
+		update(advance(game, context));
 	}
 
 	function renderScores() {
@@ -149,11 +155,13 @@
 		return el("section", { id: "scores" }, el("h3", {}, "Scores"), el("ul", {}, ...items));
 	}
 
-	function choiceNote(choice) {
+	function markChoice(choice) {
 		if (game.phase === "revealed" && choice === game.question.answer) {
-			return " (right answer)";
+			return { textContent: `${choice} (right answer)`, className: "right" };
 		}
-		return game.picked.includes(choice) ? " (wrong)" : "";
+		return game.picked.includes(choice)
+			? { textContent: `${choice} (wrong)`, className: "wrong" }
+			: { textContent: choice };
 	}
 
 	function renderChoices() {
@@ -162,10 +170,11 @@
 			return [];
 		}
 		if (!gameMarksAnswers() || game.phase === "revealed") {
-			return [el("ul", {}, ...choices.map((choice) => el("li", {}, choice + choiceNote(choice))))];
+			return [el("ul", {}, ...choices.map((choice) => el("li", markChoice(choice))))];
 		}
 		const choose = isSolo() ? chooseSolo : chooseForTeam;
-		const buttons = choices.map((choice) => button(choice + choiceNote(choice), () => choose(choice), {
+		const buttons = choices.map((choice) => button(choice, () => choose(choice), {
+			...markChoice(choice),
 			disabled: game.picked.includes(choice),
 		}));
 		if (!isSolo()) {
@@ -174,16 +183,20 @@
 		return [el("div", { className: "choices" }, ...buttons)];
 	}
 
-	function renderTurn() {
-		if (!game.settings.steal) {
-			return [];
+	function placeText() {
+		return game.tied ? `Tiebreaker: ${joinNames(game.tied)}.` : `Question ${game.number} of ${game.total}.`;
+	}
+
+	function turnText() {
+		if (!game.settings.steal || game.phase === "revealed") {
+			return "";
 		}
 		const { current, stealing } = turnTeams(game);
 		if (game.phase === "steal") {
-			return [el("p", {}, `${teamName(stealing)} can steal`)];
+			return `${teamName(stealing)} can steal.`;
 		}
 		const backup = gameMarksAnswers() ? "" : ` ${teamName(stealing)} then gives a different answer to steal.`;
-		return [el("p", {}, `${teamName(current)}'s turn.${backup}`)];
+		return `${teamName(current)}'s turn.${backup}`;
 	}
 
 	function renderCredit() {
@@ -227,14 +240,14 @@
 
 	function renderQuestion() {
 		const { question, phase } = game;
-		const place = game.tied ? "Tiebreaker" : `Question ${game.number} of ${game.total}`;
+		const worth = isSolo() ? "" : `, ${plural(points(game), "point")}`;
 		const prefix = question.type === "boolean" ? "True or false: " : "";
 		const heading = el("h2", { tabIndex: -1 }, prefix + question.question);
 		const answer = el("h3", { tabIndex: -1 }, `Answer: ${question.answer}`);
 		const revealed = phase === "revealed";
 		gameView.replaceChildren(
-			el("p", {}, `${place}. ${question.category}, ${question.difficulty}, ${plural(points(game), "point")}.`),
-			...renderTurn(),
+			el("p", {}, `${placeText()} ${question.category}, ${question.difficulty}${worth}.`),
+			el("p", {}, turnText()),
 			heading,
 			el("p", { id: "timer" }),
 			...renderChoices(),
@@ -288,7 +301,7 @@
 			byId("resume").focus();
 		} else {
 			show(setup);
-			setup.elements.mode[0].focus();
+			setup.querySelector("[name=mode]:checked").focus();
 		}
 	}
 
@@ -319,7 +332,9 @@
 	setup.addEventListener("submit", (event) => {
 		event.preventDefault();
 		const options = readSetup();
-		if (options.categories.length === 0 || options.difficulties.length === 0) {
+		const empty = ["categories", "difficulties"].find((name) => options[name].length === 0);
+		if (empty) {
+			byId(empty).querySelector("input").focus();
 			announce("Pick at least one category and one difficulty.");
 			return;
 		}
