@@ -171,7 +171,7 @@
 			return el("p", { id: "scores" }, `${right} right so far`);
 		}
 		const items = game.scores.map((score, team) => el("li", {}, `${teamName(team)}: ${score}`));
-		return el("section", { id: "scores" }, el("h3", {}, "Scores"), el("ul", {}, ...items));
+		return el("div", { id: "scores" }, el("h3", {}, "Scores"), el("ul", {}, ...items));
 	}
 
 	function markChoice(choice) {
@@ -276,7 +276,7 @@
 	}
 
 	function renderQuestion() {
-		const { question, phase } = game;
+		const { question, phase, settings } = game;
 		const worth = isSolo() ? "" : `, ${plural(points(game), "point")}`;
 		const prefix = question.type === "boolean" ? "True or false: " : "";
 		const revealed = phase === "revealed";
@@ -285,7 +285,8 @@
 			el("p", {}, `${placeText()} ${question.category}, ${question.difficulty}${worth}.`),
 			...renderStealHint(),
 		];
-		const choices = [el("p", { id: "timer" }), ...renderChoices()];
+		const timer = settings.timer && !revealed ? [el("p", { id: "timer" })] : [];
+		const choices = [...timer, ...renderChoices()];
 		const controls = [renderActions(), renderScores()];
 		if (revealed) {
 			const answer = el("h3", {}, `${newsText()}Answer: ${question.answer}`);
