@@ -104,6 +104,12 @@ a {
 	color: var(--accent);
 }
 
+.switching > form,
+.switching > section:not(#game),
+.switching > #game > * + * {
+	opacity: 0;
+}
+
 .choices button {
 	display: block;
 	width: 100%;

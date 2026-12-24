@@ -11,9 +11,11 @@
 	const TIMER_WARNING_SECONDS = 5;
 	const TIMER_TICK_MS = 250;
 	const ANNOUNCE_DELAY_MS = 150;
+	const FOCUS_HEAD_START_MS = 100;
 	const nameList = new Intl.ListFormat("en");
 
 	const byId = (id) => document.getElementById(id);
+	const main = document.querySelector("main");
 	const setup = byId("setup");
 	const gameView = byId("game");
 	const savedView = byId("saved");
@@ -56,10 +58,40 @@
 		}, ANNOUNCE_DELAY_MS);
 	}
 
-	function show(view) {
-		[setup, gameView, savedView].forEach((section) => {
-			section.hidden = section !== view;
+	// Screen readers read part of the new screen before the focused text if the old screen
+	// goes away before they have caught up with the focus change.
+	function switchTo(view, target, finish = () => {}) {
+		view.hidden = false;
+		target.focus({ preventScroll: true });
+		main.classList.add("switching");
+		setTimeout(() => {
+			[setup, gameView, savedView].forEach((section) => {
+				section.hidden = section !== view;
+			});
+			finish();
+			main.classList.remove("switching");
+			window.scrollTo(0, 0);
+		}, FOCUS_HEAD_START_MS);
+	}
+
+	function showGame(before, target, after) {
+		target.tabIndex = -1;
+		gameView.prepend(target);
+		switchTo(gameView, target, () => {
+			while (target.nextSibling) {
+				target.nextSibling.remove();
+			}
+			target.before(...before);
+			target.after(...after);
+			startTimer();
 		});
+	}
+
+	function ignoreClicksWhileSwitching(event) {
+		if (main.classList.contains("switching")) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 	}
 
 	function save() {
@@ -71,12 +103,16 @@
 		}
 	}
 
-	function update(next, message = "") {
+	function update(next) {
+		clearInterval(timerId);
+		announce("");
 		game = next;
 		save();
-		render();
-		const isAsking = !game.finished && game.phase !== "revealed";
-		announce(isAsking ? `${message} ${placeText()} ${turnText()}`.trim() : message);
+		if (game.finished) {
+			renderEnd();
+		} else {
+			renderQuestion();
+		}
 	}
 
 	function isSolo() {
@@ -88,7 +124,6 @@
 	}
 
 	function startTimer() {
-		clearInterval(timerId);
 		const { timer } = game.settings;
 		if (!timer || game.phase === "revealed" || game.finished) {
 			return;
@@ -112,26 +147,10 @@
 
 	function timeUp() {
 		if (isSolo()) {
-			chooseSolo(null);
+			update(answerSolo(game, null));
 		} else {
 			announce("Time's up!");
 		}
-	}
-
-	function chooseSolo(choice) {
-		const message = choice === null ? "Time's up!" : choice === game.question.answer ? "Right!" : "Wrong.";
-		update(answerSolo(game, choice), message);
-	}
-
-	function chooseForTeam(choice) {
-		const next = answerTurn(game, choice);
-		let message = "Wrong. Nobody gets the points.";
-		if (next.phase === "steal") {
-			message = "Wrong.";
-		} else if (next.credited.length > 0) {
-			message = `Right! ${teamName(next.credited[0])} gets ${plural(points(next), "point")}.`;
-		}
-		update(next, message);
 	}
 
 	function credit(teams) {
@@ -172,7 +191,7 @@
 		if (!gameMarksAnswers() || game.phase === "revealed") {
 			return [el("ul", {}, ...choices.map((choice) => el("li", markChoice(choice))))];
 		}
-		const choose = isSolo() ? chooseSolo : chooseForTeam;
+		const choose = (choice) => update(isSolo() ? answerSolo(game, choice) : answerTurn(game, choice));
 		const buttons = choices.map((choice) => button(choice, () => choose(choice), {
 			...markChoice(choice),
 			disabled: game.picked.includes(choice),
@@ -187,16 +206,34 @@
 		return game.tied ? `Tiebreaker: ${joinNames(game.tied)}.` : `Question ${game.number} of ${game.total}.`;
 	}
 
-	function turnText() {
-		if (!game.settings.steal || game.phase === "revealed") {
+	function newsText() {
+		const { phase, picked, credited, question, settings } = game;
+		if (phase === "question") {
+			return settings.steal ? `${teamName(turnTeams(game).current)}'s turn. ` : "";
+		}
+		if (phase === "steal") {
+			return `Wrong. ${teamName(turnTeams(game).stealing)} can steal. `;
+		}
+		if (!gameMarksAnswers()) {
 			return "";
 		}
-		const { current, stealing } = turnTeams(game);
-		if (game.phase === "steal") {
-			return `${teamName(stealing)} can steal.`;
+		if (!isSolo()) {
+			return credited.length > 0
+				? `Right! ${teamName(credited[0])} gets ${plural(points(game), "point")}. `
+				: "Wrong. Nobody gets the points. ";
 		}
-		const backup = gameMarksAnswers() ? "" : ` ${teamName(stealing)} then gives a different answer to steal.`;
-		return `${teamName(current)}'s turn.${backup}`;
+		if (picked[0] === null) {
+			return "Time's up! ";
+		}
+		return picked[0] === question.answer ? "Right! " : "Wrong. ";
+	}
+
+	function renderStealHint() {
+		if (!game.settings.steal || gameMarksAnswers() || game.phase === "revealed") {
+			return [];
+		}
+		const { current, stealing } = turnTeams(game);
+		return [el("p", {}, `${teamName(current)} answers. ${teamName(stealing)} then gives a different answer to steal.`)];
 	}
 
 	function renderCredit() {
@@ -230,8 +267,8 @@
 		}
 		if (!isSolo()) {
 			actions.push(
-				button("Skip", () => update(skip(game, context), "Skipped.")),
-				button("Undo", () => update(undo(game), "Undone."), { id: "undo", disabled: game.history.length === 0 }),
+				button("Skip", () => update(skip(game, context))),
+				button("Undo", () => update(undo(game)), { id: "undo", disabled: game.history.length === 0 }),
 			);
 		}
 		actions.push(button("Leave game", showStart));
@@ -242,20 +279,20 @@
 		const { question, phase } = game;
 		const worth = isSolo() ? "" : `, ${plural(points(game), "point")}`;
 		const prefix = question.type === "boolean" ? "True or false: " : "";
-		const heading = el("h2", { tabIndex: -1 }, prefix + question.question);
-		const answer = el("h3", { tabIndex: -1 }, `Answer: ${question.answer}`);
 		const revealed = phase === "revealed";
-		gameView.replaceChildren(
+		const heading = el("h2", {}, (revealed ? "" : newsText()) + prefix + question.question);
+		const intro = [
 			el("p", {}, `${placeText()} ${question.category}, ${question.difficulty}${worth}.`),
-			el("p", {}, turnText()),
-			heading,
-			el("p", { id: "timer" }),
-			...renderChoices(),
-			...(revealed ? [answer, ...renderCredit()] : []),
-			renderActions(),
-			renderScores(),
-		);
-		(revealed ? answer : heading).focus();
+			...renderStealHint(),
+		];
+		const choices = [el("p", { id: "timer" }), ...renderChoices()];
+		const controls = [renderActions(), renderScores()];
+		if (revealed) {
+			const answer = el("h3", {}, `${newsText()}Answer: ${question.answer}`);
+			showGame([...intro, heading, ...choices], answer, [...renderCredit(), ...controls]);
+		} else {
+			showGame(intro, heading, [...choices, ...controls]);
+		}
 	}
 
 	function renderSoloEnd() {
@@ -274,34 +311,20 @@
 
 	function renderEnd() {
 		const [title, list] = isSolo() ? renderSoloEnd() : renderTeamsEnd();
-		const heading = el("h2", { tabIndex: -1 }, title);
 		const actions = [button("New game", showStart, { className: "primary" })];
 		if (!isSolo()) {
-			actions.push(button("Undo", () => update(undo(game), "Undone.")));
+			actions.push(button("Undo", () => update(undo(game))));
 		}
-		gameView.replaceChildren(heading, list, ...actions);
-		heading.focus();
-	}
-
-	function render() {
-		show(gameView);
-		if (game.finished) {
-			renderEnd();
-		} else {
-			renderQuestion();
-		}
-		startTimer();
+		showGame([], el("h2", {}, title), [list, ...actions]);
 	}
 
 	function showStart() {
 		clearInterval(timerId);
 		announce("");
 		if (localStorage.getItem(GAME_KEY)) {
-			show(savedView);
-			byId("resume").focus();
+			switchTo(savedView, byId("resume"));
 		} else {
-			show(setup);
-			setup.querySelector("[name=mode]:checked").focus();
+			switchTo(setup, setup.querySelector("[name=mode]:checked"));
 		}
 	}
 
@@ -328,6 +351,7 @@
 		byId("team-options").hidden = setup.elements.mode.value !== "teams";
 	}
 
+	main.addEventListener("click", ignoreClicksWhileSwitching, true);
 	setup.addEventListener("change", showTeamOptions);
 	setup.addEventListener("submit", (event) => {
 		event.preventDefault();
