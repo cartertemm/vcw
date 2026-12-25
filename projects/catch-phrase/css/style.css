@@ -29,6 +29,10 @@ body {
 	min-height: 100dvh;
 }
 
+#app[hidden] {
+	display: none;
+}
+
 button {
 	font: inherit;
 	font-size: 1.25rem;
