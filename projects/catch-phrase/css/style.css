@@ -106,6 +106,15 @@ button:disabled {
 	color: #94a3b8;
 }
 
+footer {
+	padding: 0 1rem 1rem;
+	text-align: center;
+}
+
+footer a {
+	color: inherit;
+}
+
 .visually-hidden {
 	position: absolute;
 	width: 1px;

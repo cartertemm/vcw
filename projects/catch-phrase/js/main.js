@@ -3,9 +3,21 @@ import { CATEGORIES, createDeck, loadWordLists } from './words.js';
 import { createGame } from './game.js';
 import { createAudio, createRoundTimer } from './audio.js';
 
+const app = document.getElementById('app');
+const footer = document.querySelector('footer');
+let playStarted = false;
+
+function updateFooter() {
+	footer.hidden = app.hidden || playStarted;
+}
+
+function startPlay() {
+	playStarted = true;
+	updateFooter();
+}
+
 function setupGate() {
 	const gate = document.getElementById('install-gate');
-	const app = document.getElementById('app');
 	if (isIOS() && !isIOSStandalone()) {
 		gate.hidden = false;
 		const continueButton = document.getElementById('continue-anyway');
@@ -13,9 +25,11 @@ function setupGate() {
 		continueButton.addEventListener('click', () => {
 			gate.hidden = true;
 			app.hidden = false;
+			updateFooter();
 		});
 	} else {
 		app.hidden = false;
+		updateFooter();
 	}
 }
 
@@ -91,6 +105,9 @@ async function init() {
 	document.addEventListener('pointerdown', () => audio.unlock(), { once: true });
 	document.addEventListener('keydown', () => audio.unlock(), { once: true });
 
+	for (const id of ['timer', 'team1', 'team2']) {
+		document.getElementById(id).addEventListener('click', startPlay);
+	}
 	document.getElementById('timer').addEventListener('click', () => game.pressTimer());
 	document.getElementById('next').addEventListener('click', () => game.pressNext());
 	document.getElementById('team1').addEventListener('click', () => game.pressTeam(0));

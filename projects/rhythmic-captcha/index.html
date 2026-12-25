@@ -197,6 +197,14 @@
 			color: #aaa;
 		}
 
+		footer {
+			text-align: center;
+		}
+
+		footer a {
+			color: inherit;
+		}
+
 		.sr-only {
 			position: absolute;
 			width: 1px;
@@ -247,6 +255,10 @@
 	<button id="submit-btn" disabled>Submit</button>
 
 	<div id="status" aria-live="assertive" role="status"></div>
+
+	<footer>
+		<p>Check out <a href="https://ctemm.me/vibed/">more of Carter's AI experiments</a>.</p>
+	</footer>
 
 	<script>
 		// --- Configuration ---
@@ -317,6 +329,7 @@
 		const statusEl = document.getElementById('status');
 		const difficultyFieldset = document.getElementById('difficulty-fieldset');
 		const metronomeEl = document.getElementById('metronome');
+		const footer = document.querySelector('footer');
 
 		// --- Utility ---
 		function randInt(min, max) {
@@ -717,6 +730,7 @@
 
 		// --- Event Handlers ---
 		playBtn.addEventListener('click', async () => {
+			footer.hidden = true;
 			ensureAudioCtx();
 			currentPattern = generatePattern();
 			userTaps = [];
@@ -774,6 +788,7 @@
 			if (e.key === 'Escape') {
 				e.preventDefault();
 				setState(STATE.IDLE);
+				footer.hidden = false;
 				stopMetronome();
 				setStatus('Reset. Choose a difficulty and press Play Rhythm.', 'info');
 				currentPattern = null;

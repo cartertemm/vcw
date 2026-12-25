@@ -7,9 +7,11 @@ import { paragraph, showScreen } from "./screen.js";
 
 const MODES = [classic, duel, survival];
 const app = document.getElementById("app");
+const moreLink = document.getElementById("more");
 const deck = makeDeck(JOBS);
 
 function showMenu() {
+	moreLink.hidden = false;
 	showScreen(app, {
 		heading: "Choose a mode",
 		buttons: MODES.map(mode => ({ label: mode.meta.title, onClick: () => showInstructions(mode) }))
@@ -17,6 +19,7 @@ function showMenu() {
 }
 
 function showInstructions(mode) {
+	moreLink.hidden = true;
 	showScreen(app, {
 		heading: mode.meta.title,
 		body: [paragraph(mode.meta.description)],

@@ -62,7 +62,15 @@ button {
 	color: var(--text);
 }
 
-button:focus-visible {
+footer {
+	margin-top: 2rem;
+}
+
+footer a {
+	color: var(--text);
+}
+
+button:focus-visible, a:focus-visible {
 	outline: 3px solid var(--gold);
 	outline-offset: 2px;
 }

@@ -4,6 +4,7 @@ const STATUS_CLEAR_MS = 3000;
 
 const app = document.getElementById("app");
 const statusEl = document.getElementById("status");
+const footer = document.querySelector("footer");
 let game = loadGame() ?? createGame();
 let statusTimer;
 
@@ -24,6 +25,7 @@ function announce(text) {
 function show(html) {
 	statusEl.textContent = "";
 	app.innerHTML = html;
+	footer.hidden = currentScreen(game) !== "start";
 	window.scrollTo(0, 0);
 	const heading = app.querySelector("h1");
 	heading.tabIndex = -1;

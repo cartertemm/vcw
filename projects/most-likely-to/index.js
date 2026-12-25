@@ -14,6 +14,8 @@ const CATEGORIES = [
 
 const app = document.getElementById("app");
 const statusEl = document.getElementById("status");
+const footer = document.querySelector("footer");
+let onStartScreen = false;
 
 function setupGate() {
 	const gate = document.getElementById("install-gate");
@@ -24,10 +26,15 @@ function setupGate() {
 		continueButton.addEventListener("click", () => {
 			gate.hidden = true;
 			app.hidden = false;
+			updateFooter();
 		});
 	} else {
 		app.hidden = false;
 	}
+}
+
+function updateFooter() {
+	footer.hidden = app.hidden || !onStartScreen;
 }
 
 function confirmQuit() {
@@ -47,6 +54,8 @@ function renderError() {
 }
 
 function renderMenu(prompts) {
+	onStartScreen = true;
+	updateFooter();
 	app.innerHTML = `
 		<h1>Most Likely To</h1>
 		<div>
@@ -63,6 +72,8 @@ function renderMenu(prompts) {
 }
 
 function renderSetup(category, prompts, previousNamesText = "", previousTargetScoreText = "5", errorMessage = "") {
+	onStartScreen = false;
+	updateFooter();
 	app.innerHTML = `
 		<h2>${category.label}</h2>
 		<label for="player-names">Player names (one per line)</label>

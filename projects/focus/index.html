@@ -66,6 +66,8 @@
 		@media (prefers-reduced-motion: reduce) {
 			*, *::before, *::after { transition: none !important; animation: none !important; }
 		}
+		footer { margin-top: 2rem; }
+		footer a { color: inherit; }
 		#first-run-panel {
 			background: #0f3460;
 			padding: 0.75rem 1rem;
@@ -185,6 +187,9 @@
 		<!-- content added in Task 14 -->
 		<form method="dialog"><button type="submit">Close</button></form>
 	</dialog>
+	<footer>
+		<p>Check out <a href="https://ctemm.me/vibed/">more of Carter's AI experiments</a>.</p>
+	</footer>
 	<script>
 		const PRESETS = [
 			{ id: 'creativity',   name: 'Creativity',   band: 'Theta',      hz: 6.0,  technique: 'binaural',   soundscape: 'forest-wind', eq: 'warm'    },

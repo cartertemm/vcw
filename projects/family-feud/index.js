@@ -24,6 +24,7 @@ const STRIKE_CALLS = [null, "That's a strike.", "That's strike two."];
 
 const app = document.getElementById("app");
 const statusEl = document.getElementById("status");
+const footer = document.querySelector("footer");
 const localAudio = createAudio();
 const live = createLiveLink();
 // Once a spectator screen is watching, sounds play there instead of here.
@@ -34,6 +35,7 @@ const audio = Object.fromEntries(Object.keys(localAudio).map(name => [
 audio.unlock = localAudio.unlock;
 
 let pool = null;
+let onStartScreen = false;
 let showHiddenAnswers = false;
 let lastFastMoneyView = null;
 
@@ -46,10 +48,15 @@ function setupGate() {
 		continueButton.addEventListener("click", () => {
 			gate.hidden = true;
 			app.hidden = false;
+			updateFooter();
 		});
 	} else {
 		app.hidden = false;
 	}
+}
+
+function updateFooter() {
+	footer.hidden = app.hidden || !onStartScreen;
 }
 
 function confirmQuit() {
@@ -78,6 +85,8 @@ function points(n) {
 function show(html, focusSelector = "h1, h2", activeTeam = null) {
 	document.body.dataset.team = activeTeam ?? "";
 	app.innerHTML = html;
+	onStartScreen = false;
+	updateFooter();
 	focusElement(app.querySelector(focusSelector));
 	const quitButton = app.querySelector('[data-action="quit"]');
 	if (quitButton) {
@@ -197,6 +206,8 @@ function renderMenu() {
 		<button type="button" data-action="instructions">Instructions</button>
 		${live.available ? `<button type="button" data-action="watch">Watch on a TV</button>` : ""}
 	`);
+	onStartScreen = true;
+	updateFooter();
 	live.setView({ screen: "lobby" });
 	on("watch", () => renderWatchEntry());
 	on("new", () => {

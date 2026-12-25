@@ -17,6 +17,7 @@
 
 	const byId = (id) => document.getElementById(id);
 	const main = document.querySelector("main");
+	const footer = document.querySelector("footer");
 	const setup = byId("setup");
 	const gameView = byId("game");
 	const savedView = byId("saved");
@@ -70,6 +71,7 @@
 			[setup, gameView, savedView].forEach((section) => {
 				section.hidden = section !== view;
 			});
+			footer.hidden = view === gameView;
 			finish();
 			main.classList.remove("switching");
 			window.scrollTo(0, 0);

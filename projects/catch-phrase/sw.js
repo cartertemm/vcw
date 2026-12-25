@@ -1,4 +1,4 @@
-const CACHE_NAME = 'catch-phrase-v4';
+const CACHE_NAME = 'catch-phrase-v5';
 const ASSETS = [
 	'.',
 	'index.html',

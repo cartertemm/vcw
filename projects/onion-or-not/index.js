@@ -6,6 +6,7 @@ import * as survival from "./modes/survival.js";
 
 const MODES = [classic, duel, survival];
 const app = document.getElementById("app");
+const footer = document.querySelector("footer");
 
 async function main() {
 	renderLoading();
@@ -30,6 +31,7 @@ function renderError() {
 }
 
 function renderMenu(deck) {
+	footer.hidden = false;
 	app.innerHTML = `
 		<h1>Onion or Not</h1>
 		<div>
@@ -45,6 +47,7 @@ function renderMenu(deck) {
 }
 
 function renderInstructions(mode, deck) {
+	footer.hidden = true;
 	app.innerHTML = `
 		<h2>${mode.meta.title}</h2>
 		<p>${mode.meta.description}</p>

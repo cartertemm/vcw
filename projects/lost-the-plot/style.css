@@ -51,9 +51,14 @@ button[data-action="read"] {
 
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+a:focus-visible {
 	outline: 3px solid var(--text);
 	outline-offset: 2px;
+}
+
+a {
+	color: var(--accent);
 }
 
 fieldset {

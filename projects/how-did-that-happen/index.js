@@ -3,6 +3,7 @@ const PACKS = { clean: cleanCases, nsfw: nsfwCases };
 const HEADING_HEAD_START_MS = 100;
 
 const app = document.getElementById("app");
+const footer = document.querySelector("footer");
 let game = loadGame() ?? createGame();
 
 function setGame(nextGame) {
@@ -18,7 +19,7 @@ function createPage(html) {
 
 // Screen readers read part of the new page before the heading if the old page goes away
 // before they have caught up with the focus change.
-function showPage(page) {
+function showPage(page, isStart = false) {
 	const heading = page.querySelector("h1");
 	heading.tabIndex = -1;
 	const isFirstPage = !app.hasChildNodes();
@@ -27,6 +28,7 @@ function showPage(page) {
 	window.scrollTo(0, 0);
 	if (isFirstPage) {
 		app.append(...page.childNodes);
+		footer.hidden = !isStart;
 		return;
 	}
 	app.classList.add("switching");
@@ -35,6 +37,7 @@ function showPage(page) {
 			heading.nextSibling.remove();
 		}
 		app.append(...page.childNodes);
+		footer.hidden = !isStart;
 		app.classList.remove("switching");
 	}, HEADING_HEAD_START_MS);
 }
@@ -76,7 +79,7 @@ function renderStart() {
 		setGame(startGame(game, form.elements.pack.value, form.elements.mode.value));
 		renderQuestion();
 	});
-	showPage(page);
+	showPage(page, true);
 }
 
 function fillHeading(page, text) {

@@ -40,6 +40,12 @@ h2 {
 	overflow-wrap: anywhere;
 }
 
+footer {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 0 1rem 1rem;
+}
+
 fieldset {
 	margin: 0 0 1rem;
 	border: 0;

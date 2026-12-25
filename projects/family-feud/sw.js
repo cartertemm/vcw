@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-feud-v2';
+const CACHE_NAME = 'family-feud-v3';
 const ASSETS = [
 	'.',
 	'index.html',

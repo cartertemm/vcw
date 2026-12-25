@@ -5,7 +5,8 @@ body {
 	padding: 1rem;
 }
 
-main {
+main,
+footer {
 	max-width: 50rem;
 	margin: 0 auto;
 }
